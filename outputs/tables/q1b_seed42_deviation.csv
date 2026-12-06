@@ -1,0 +1,7 @@
+﻿Method,Split,n,>50K (n),>50K rate (%),Deviation (pp),|Deviation| (pp)
+stratified,train,29304,7012,23.9285,0.0003,0.0003
+stratified,val,9769,2337,23.9226,-0.0056,0.0056
+stratified,test,9769,2338,23.9328,0.0047,0.0047
+random,train,29304,6985,23.8363,-0.0918,0.0918
+random,val,9769,2412,24.6903,0.7622,0.7622
+random,test,9769,2290,23.4415,-0.4867,0.4867

@@ -1,0 +1,7 @@
+﻿Family,Intended models,Numeric branch,Categorical branch,Output columns,Representation,Fit time train (s),Smoke test fit+predict (s)
+linear,Logistic Regression (and other linear models),SimpleImputer(median) → StandardScaler,SimpleImputer(most_frequent) → OneHotEncoder(handle_unknown='ignore'),105,sparse,0.196,0.496
+knn,k-Nearest Neighbours,SimpleImputer(median) → StandardScaler (dense),SimpleImputer(most_frequent) → OneHotEncoder(handle_unknown='ignore') (dense),105,dense,0.137,2.273
+tree,"Decision Tree, Random Forest, AdaBoost, Gradient Boosting",SimpleImputer(median) (no scaling),SimpleImputer(most_frequent) → OneHotEncoder(handle_unknown='ignore'),105,sparse,0.139,0.373
+nb_gaussian,Gaussian Naive Bayes,SimpleImputer(median) → StandardScaler (dense),SimpleImputer(most_frequent) → OneHotEncoder(handle_unknown='ignore') (dense),105,dense,0.132,0.292
+nb_discrete,Bernoulli / Multinomial / Complement Naive Bayes,"SimpleImputer(median) → KBinsDiscretizer(quantile, one-hot); capital-gain/-loss: zero indicator + quantile bins of non-zero values (one-hot)",SimpleImputer(most_frequent) → OneHotEncoder(handle_unknown='ignore'),129,sparse,0.172,0.19
+nb_categorical,Categorical Naive Bayes,"SimpleImputer(median) → KBinsDiscretizer(quantile, ordinal); capital-gain/-loss: code 0 = zero, codes 1..k = quantile bins of non-zero values",SimpleImputer(most_frequent) → integer codes (0 reserved for unseen levels),14,dense,0.124,0.17

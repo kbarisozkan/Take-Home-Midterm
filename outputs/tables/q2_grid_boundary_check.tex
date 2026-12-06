@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2b grid-boundary check: position of each selected numeric hyperparameter within its final grid (lower/upper = the optimum lies on the edge of the searched range).}
+\label{tab:q2_grid_boundary_check}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llllll}
+\toprule
+Model & Hyperparameter & Selected & Grid min & Grid max & At grid boundary \\
+\midrule
+Logistic Regression & C & 10 & 0.001 & 100 & no (interior) \\
+Naive Bayes & alpha (CategoricalNB) & 1e-08 & 1e-08 & 5 & lower edge \\
+Naive Bayes & n\_bins & 120 & 3 & 120 & upper edge \\
+k-NN & n\_neighbors & 51 & 5 & 101 & no (interior) \\
+\bottomrule
+\end{tabular}}
+\end{table}

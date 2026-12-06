@@ -1,0 +1,14 @@
+﻿Model,Hyperparameter,Selected,Original grid,Extension,At boundary (original ∪ extension)
+Decision tree,criterion,entropy,"gini, entropy, log_loss",–,n/a (categorical)
+Decision tree,max_depth,None,"4, 6, 8, 10, 12, 16, None",–,upper edge
+Decision tree,min_samples_leaf,1,"1, 5, 10, 20, 50, 100",–,lower edge
+Decision tree,ccp_alpha,0.0003,"0, 0.0001, 0.0003, 0.001",–,no (interior)
+Random forest,n_estimators,200,"50, 100, 200, 500",200,no (interior)
+Random forest,max_depth,20,"10, 20, None","20, None",no (interior)
+Random forest,max_features,0.5,"sqrt, 0.25, 0.5","0.75, 1",no (interior)
+AdaBoost,base tree max_depth,3,"1, 2",3,upper edge
+AdaBoost,n_estimators,778,"50, 100, 200, 400",staged 1–800,no (interior)
+AdaBoost,learning_rate,1,"0.05, 0.1, 0.5, 1","1, 1.5",no (interior)
+Gradient boosting,n_estimators,505,"100, 200, 400",staged 1–800,no (interior)
+Gradient boosting,learning_rate,0.05,"0.05, 0.1, 0.2","0.05, 0.1",lower edge
+Gradient boosting,max_depth,5,"2, 3, 4","5, 6",no (interior)

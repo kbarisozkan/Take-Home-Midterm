@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1a potentially problematic predictors with measured evidence.}
+\label{tab:q1a_problematic_predictors}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.18\linewidth}p{0.25\linewidth}p{0.52\linewidth}}
+\toprule
+Predictor(s) & Issue & Measured evidence \\
+\midrule
+fnlwgt & CPS final sampling weight (survey-design variable, not a personal attribute) & 28523 unique values (58.4\% of rows); Spearman rho with target = -0.0059; point-biserial r = -0.0063; skewness = 1.44 \\
+education / education-num & Redundant encodings of the same variable & 16 education levels, 16 education-num values, 16 distinct pairs $\rightarrow$ exact 1:1 mapping \\
+capital-gain & Zero-inflated, heavy right tail & 91.74\% zeros; skewness = 11.89; max = 99999; value 99999 in 244 rows; $>$50K rate: 61.7\% if $>$0 vs 20.5\% if 0 \\
+capital-loss & Zero-inflated, heavy right tail & 95.33\% zeros; skewness = 4.57; max = 4356; $>$50K rate: 50.1\% if $>$0 vs 22.6\% if 0 \\
+native-country & High cardinality with rare levels & 41 levels; 'United-States' = 91.3\% of observed values; 9 levels with $<$30 rows (smallest: Holand-Netherlands = 1); 857 missing \\
+relationship / marital-status / sex & Strongly associated categorical predictors & Cramér's V: relationship$\times$marital-status = 0.488; relationship$\times$sex = 0.646 \\
+workclass / occupation (missingness) & Missingness associated with the target & 2809 rows with either missing; $>$50K rate 9.4\% (missing) vs 24.8\% (observed) \\
+sex, race & Protected/sensitive attributes & $>$50K rate by sex: Female 10.9\%, Male 30.4\%; race shares: White 85.5\%, Black 9.6\%, Asian-Pac-Islander 3.1\%, Amer-Indian-Eskimo 1.0\%, Other 0.8\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

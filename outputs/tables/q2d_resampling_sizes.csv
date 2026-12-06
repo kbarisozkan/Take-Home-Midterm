@@ -1,0 +1,9 @@
+﻿Model,Intervention,Fold-0 training rows,Fold-0 training >50K share (%)
+Logistic Regression,none,23443,23.93
+Logistic Regression,class_weight='balanced' / uniform NB prior,23443,23.93
+Logistic Regression,random oversampling (training rows only),35668,50.0
+Naive Bayes,none,23443,23.93
+Naive Bayes,class_weight='balanced' / uniform NB prior,23443,23.93
+Naive Bayes,random oversampling (training rows only),35668,50.0
+k-NN,none,23443,23.93
+k-NN,random oversampling (training rows only),35668,50.0

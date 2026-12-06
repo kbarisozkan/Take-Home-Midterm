@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3a feature summary on the training split (IQR outliers: outside [Q1−1.5·IQR, Q3+1.5·IQR]).}
+\label{tab:q3a_feature_summary}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+Feature & Missing & Min & Q1 & Median & Q3 & Max & Mean & SD & Skewness & IQR outliers (n) & IQR outliers (\%) & Rows at max (n) \\
+\midrule
+MedInc & 0 & 0.500 & 2.562 & 3.552 & 4.740 & 15.000 & 3.870 & 1.888 & 1.589 & 408 & 3.295 & 28 \\
+HouseAge & 0 & 1.000 & 18.000 & 29.000 & 37.000 & 52.000 & 28.586 & 12.608 & 0.068 & 0 & 0.000 & 775 \\
+AveRooms & 0 & 0.889 & 4.443 & 5.223 & 6.046 & 61.812 & 5.412 & 2.077 & 9.176 & 290 & 2.342 & 1 \\
+AveBedrms & 0 & 0.375 & 1.006 & 1.050 & 1.101 & 11.411 & 1.093 & 0.362 & 14.724 & 837 & 6.759 & 1 \\
+Population & 0 & 3.000 & 790.000 & 1170.000 & 1726.000 & 35682.000 & 1427.290 & 1140.979 & 5.821 & 712 & 5.749 & 1 \\
+AveOccup & 0 & 0.692 & 2.427 & 2.816 & 3.280 & 599.714 & 3.033 & 7.074 & 76.919 & 435 & 3.513 & 1 \\
+Latitude & 0 & 32.560 & 33.930 & 34.260 & 37.720 & 41.950 & 35.642 & 2.131 & 0.447 & 0 & 0.000 & 2 \\
+Longitude & 0 & -124.350 & -121.800 & -118.500 & -118.010 & -114.310 & -119.580 & 2.005 & -0.283 & 0 & 0.000 & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table}

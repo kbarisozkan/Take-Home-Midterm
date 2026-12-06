@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "method": "stratified two-stage train_test_split: 20% test, then 25% of the rest as validation",
+  "fractions": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2
+  },
+  "sizes": {
+    "train": 29304,
+    "val": 9769,
+    "test": 9769
+  },
+  "positives": {
+    "train": 7012,
+    "val": 2337,
+    "test": 2338
+  },
+  "dataset_file": "data/processed/adult.csv",
+  "dataset_sha256": "293a15cbf6f07a4b7b4da54e8a874a01133791a0aad8f23e09b4ddadc529b52d"
+}

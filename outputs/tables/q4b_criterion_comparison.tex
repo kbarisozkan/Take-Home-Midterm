@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4b split criterion comparison for the single decision tree: best configuration within each criterion (5-fold CV), CV Macro-F1 of each criterion at the overall-best max_depth/min_samples_leaf/ccp_alpha, and validation metrics of the within-criterion best tree refitted on the training split.}
+\label{tab:q4b_criterion_comparison}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.22\linewidth}llllllll}
+\toprule
+Criterion & Best params (within criterion) & CV Macro-F1 (best) & CV Macro-F1 @overall-best params & Train-fold Macro-F1 (best) & Val Macro-F1 & Val ROC-AUC & Leaves & Depth & Mean fit time (s) \\
+\midrule
+gini & max\_depth=16, min\_samples\_leaf=1, ccp\_alpha=0.0001 & 0.7901 $\pm$ 0.0018 & 0.7873 & 0.8220 & 0.7886 & 0.9082 & 140 & 16 & 0.80 \\
+entropy & max\_depth=None, min\_samples\_leaf=1, ccp\_alpha=0.0003 & 0.7950 $\pm$ 0.0025 & 0.7950 & 0.8049 & 0.7987 & 0.9120 & 88 & 17 & 1.01 \\
+log\_loss & max\_depth=None, min\_samples\_leaf=1, ccp\_alpha=0.0003 & 0.7950 $\pm$ 0.0025 & 0.7950 & 0.8049 & 0.7987 & 0.9120 & 88 & 17 & 0.88 \\
+\bottomrule
+\end{tabular}}
+\end{table}

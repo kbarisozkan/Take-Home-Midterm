@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3b position of each CV-selected hyperparameter in its grid (max_depth=None = unlimited, treated as the largest value).}
+\label{tab:q3b_grid_boundary_check}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llllll}
+\toprule
+Model & Hyperparameter & Selected & Grid min & Grid max & At grid boundary \\
+\midrule
+Ridge & alpha & 0.5623 & 0.0001 & 1e+04 & no (interior) \\
+Lasso & alpha & 0.0005623 & 1e-06 & 10 & no (interior) \\
+Decision tree & max\_depth & 20 & 3 & None (unlimited) & no (interior) \\
+Decision tree & min\_samples\_leaf & 20 & 1 & 100 & no (interior) \\
+Random forest & max\_depth & None (unlimited) & 10 & None (unlimited) & upper edge \\
+Random forest & max\_features & 0.33 & 0.33 & 1 & lower edge \\
+Random forest & min\_samples\_leaf & 1 & 1 & 5 & lower edge \\
+\bottomrule
+\end{tabular}}
+\end{table}

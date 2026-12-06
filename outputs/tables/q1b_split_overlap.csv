@@ -1,0 +1,3 @@
+﻿Split,n,Rows whose exact feature vector also occurs in train,Share (%)
+val,9769,13,0.133
+test,9769,15,0.154

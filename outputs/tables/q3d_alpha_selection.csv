@@ -1,0 +1,3 @@
+﻿Model,Grid,Selected alpha,CV RMSE (USD),Non-zero coefficients,At grid boundary
+Ridge,"33 values, 1e-04 … 1e+04",0.5623,71840.02985506871,8,no (interior)
+Lasso,"29 values, 1e-06 … 1e+01",0.0005623,71839.41374695949,8,no (interior)

@@ -1,0 +1,79 @@
+Q4b – depth-3 decision tree (criterion=entropy), fitted on the training split
+
+|--- marital-status = Married-civ-spouse <= 0.500
+|   |--- capital-gain <= 7055.500
+|   |   |--- education-num <= 12.500
+|   |   |   |--- weights: [12278.000, 299.000] class: 0
+|   |   |--- education-num >  12.500
+|   |   |   |--- weights: [2641.000, 460.000] class: 0
+|   |--- capital-gain >  7055.500
+|   |   |--- age <= 20.500
+|   |   |   |--- weights: [4.000, 1.000] class: 0
+|   |   |--- age >  20.500
+|   |   |   |--- weights: [7.000, 256.000] class: 1
+|--- marital-status = Married-civ-spouse >  0.500
+|   |--- education-num <= 11.500
+|   |   |--- capital-gain <= 5095.500
+|   |   |   |--- weights: [6010.000, 2490.000] class: 0
+|   |   |--- capital-gain >  5095.500
+|   |   |   |--- weights: [8.000, 407.000] class: 1
+|   |--- education-num >  11.500
+|   |   |--- capital-gain <= 5095.500
+|   |   |   |--- weights: [1341.000, 2471.000] class: 1
+|   |   |--- capital-gain >  5095.500
+|   |   |   |--- weights: [3.000, 628.000] class: 1
+
+
+Decision paths (rule, n, class distribution)
+
+[depth-3 tree, leaf 3, depth 3] IF marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5
+    n=12577, <=50K=12278, >50K=299, P(>50K)=0.024 -> predict <=50K
+
+[depth-3 tree, leaf 4, depth 3] IF marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num > 12.5
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num > 12.5
+    n=3101, <=50K=2641, >50K=460, P(>50K)=0.148 -> predict <=50K
+
+[depth-3 tree, leaf 6, depth 3] IF marital-status ≠ Married-civ-spouse AND capital-gain > 7056 AND age ≤ 20.5
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain > 7056 AND age ≤ 20.5
+    n=5, <=50K=4, >50K=1, P(>50K)=0.200 -> predict <=50K
+
+[depth-3 tree, leaf 7, depth 3] IF marital-status ≠ Married-civ-spouse AND capital-gain > 7056 AND age > 20.5
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain > 7056 AND age > 20.5
+    n=263, <=50K=7, >50K=256, P(>50K)=0.973 -> predict >50K
+
+[depth-3 tree, leaf 10, depth 3] IF marital-status = Married-civ-spouse AND education-num ≤ 11.5 AND capital-gain ≤ 5096
+    full path: marital-status = Married-civ-spouse AND education-num ≤ 11.5 AND capital-gain ≤ 5096
+    n=8500, <=50K=6010, >50K=2490, P(>50K)=0.293 -> predict <=50K
+
+[depth-3 tree, leaf 11, depth 3] IF marital-status = Married-civ-spouse AND education-num ≤ 11.5 AND capital-gain > 5096
+    full path: marital-status = Married-civ-spouse AND education-num ≤ 11.5 AND capital-gain > 5096
+    n=415, <=50K=8, >50K=407, P(>50K)=0.981 -> predict >50K
+
+[depth-3 tree, leaf 13, depth 3] IF marital-status = Married-civ-spouse AND education-num > 11.5 AND capital-gain ≤ 5096
+    full path: marital-status = Married-civ-spouse AND education-num > 11.5 AND capital-gain ≤ 5096
+    n=3812, <=50K=1341, >50K=2471, P(>50K)=0.648 -> predict >50K
+
+[depth-3 tree, leaf 14, depth 3] IF marital-status = Married-civ-spouse AND education-num > 11.5 AND capital-gain > 5096
+    full path: marital-status = Married-civ-spouse AND education-num > 11.5 AND capital-gain > 5096
+    n=631, <=50K=3, >50K=628, P(>50K)=0.995 -> predict >50K
+
+[selected tree (5 largest leaves), leaf 7, depth 7] IF marital-status ∉ {Married-civ-spouse, Married-AF-spouse} AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age ≤ 28.5 AND capital-loss ≤ 2392 AND hours-per-week ≤ 59
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age ≤ 28.5 AND capital-loss ≤ 2392 AND hours-per-week ≤ 59 AND marital-status ≠ Married-AF-spouse
+    n=5443, <=50K=5431, >50K=12, P(>50K)=0.002 -> predict <=50K
+
+[selected tree (5 largest leaves), leaf 18, depth 8] IF marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age > 28.5 AND hours-per-week ≤ 41.5 AND capital-loss ≤ 2218 AND occupation ≠ Other-service AND relationship = Not-in-family
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age > 28.5 AND hours-per-week ≤ 41.5 AND capital-loss ≤ 2218 AND occupation ≠ Other-service AND relationship = Not-in-family
+    n=2244, <=50K=2154, >50K=90, P(>50K)=0.040 -> predict <=50K
+
+[selected tree (5 largest leaves), leaf 17, depth 8] IF marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age > 28.5 AND hours-per-week ≤ 41.5 AND capital-loss ≤ 2218 AND occupation ≠ Other-service AND relationship ≠ Not-in-family
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age > 28.5 AND hours-per-week ≤ 41.5 AND capital-loss ≤ 2218 AND occupation ≠ Other-service AND relationship ≠ Not-in-family
+    n=2193, <=50K=2158, >50K=35, P(>50K)=0.016 -> predict <=50K
+
+[selected tree (5 largest leaves), leaf 101, depth 17] IF marital-status = Married-civ-spouse AND 8.5 < education-num ≤ 9.5 AND capital-gain ≤ 2994 AND capital-loss ≤ 1532 AND 35.5 < age ≤ 60.5 AND hours-per-week > 34.5 AND occupation ∉ {Other-service, Exec-managerial, Farming-fishing}
+    full path: marital-status = Married-civ-spouse AND education-num ≤ 11.5 AND capital-gain ≤ 5096 AND education-num > 8.5 AND capital-loss ≤ 1782 AND age > 35.5 AND hours-per-week > 34.5 AND occupation ≠ Other-service AND occupation ≠ Exec-managerial AND occupation ≠ Farming-fishing AND education-num ≤ 9.5 AND age ≤ 60.5 AND capital-loss ≤ 1532 AND capital-gain ≤ 4447 AND capital-gain ≤ 4225 AND capital-gain ≤ 3120 AND capital-gain ≤ 2994
+    n=1619, <=50K=1020, >50K=599, P(>50K)=0.370 -> predict <=50K
+
+[selected tree (5 largest leaves), leaf 19, depth 7] IF marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age > 28.5 AND hours-per-week ≤ 41.5 AND capital-loss ≤ 2218 AND occupation = Other-service
+    full path: marital-status ≠ Married-civ-spouse AND capital-gain ≤ 7056 AND education-num ≤ 12.5 AND age > 28.5 AND hours-per-week ≤ 41.5 AND capital-loss ≤ 2218 AND occupation = Other-service
+    n=971, <=50K=966, >50K=5, P(>50K)=0.005 -> predict <=50K

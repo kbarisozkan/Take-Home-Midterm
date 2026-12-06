@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2b hyperparameter search spaces (GridSearchCV, identical 5 folds of the training split, selection metric: mean CV Macro-F1).}
+\label{tab:q2_search_spaces}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lll p{0.42\linewidth}rr}
+\toprule
+Model & Preprocessing family & Tuned & Grid & Candidates & CV fits (5 folds) \\
+\midrule
+Dummy & linear & strategy & most\_frequent & 1 & 5 \\
+Logistic Regression & linear & C; class\_weight & C $\in$ [0.001, 0.01, 0.1, 1.0, 10.0, 100.0]; class\_weight $\in$ \{None, balanced\} & 12 & 60 \\
+Naive Bayes -- Gaussian & nb\_gaussian & var\_smoothing & [1e-11, 1e-09, 1e-07, 1e-05, 0.001, 0.01, 0.1, 0.3, 1.0, 3.0] & 10 & 50 \\
+Naive Bayes -- Bernoulli & nb\_discrete & alpha; n\_bins (representation) & alpha $\in$ [1e-08, 1e-06, 0.0001, 0.001, 0.01, 0.1, 0.5, 1.0, 2.0, 5.0]; n\_bins $\in$ [3, 5, 10, 20, 40, 60, 80, 120] & 80 & 400 \\
+Naive Bayes -- Categorical & nb\_categorical & alpha; n\_bins (representation) & alpha $\in$ [1e-08, 1e-06, 0.0001, 0.001, 0.01, 0.1, 0.5, 1.0, 2.0, 5.0]; n\_bins $\in$ [3, 5, 10, 20, 40, 60, 80, 120] & 80 & 400 \\
+k-NN & knn & n\_neighbors; weights; p & k $\in$ [5, 15, 25, 51, 75, 101]; weights $\in$ \{uniform, distance\}; p $\in$ \{1 (Manhattan), 2 (Euclidean)\} & 24 & 120 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4c random forest on the validation split by max_features (n_estimators=200, max_depth=20; refitted on the training split): mean pairwise Pearson correlation of the individual trees' predicted P(>50K), single-tree error (1 − accuracy at 0.5) and ensemble error. 1.0 = bagging of unpruned trees (all 105 columns per split), not part of the tuning grid.}
+\label{tab:q4c_rf_tree_correlation}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+max\_features & Features per split & Trees & Mean pairwise corr. of tree P($>$50K) & SD of pairwise corr. & Mean single-tree error & SD single-tree error & Ensemble error & Mean single-tree Macro-F1 & Ensemble Macro-F1 & Error reduction (single − ensemble) \\
+\midrule
+sqrt & 10 & 200 & 0.6506 & 0.0225 & 0.1701 & 0.0055 & 0.1334 & 0.7548 & 0.7990 & 0.0368 \\
+0.25 & 26 & 200 & 0.6406 & 0.0155 & 0.1701 & 0.0041 & 0.1339 & 0.7606 & 0.8014 & 0.0362 \\
+0.5 (selected) & 52 & 200 & 0.6263 & 0.0132 & 0.1719 & 0.0037 & 0.1327 & 0.7605 & 0.8039 & 0.0393 \\
+1.0 & 105 & 200 & 0.6249 & 0.0123 & 0.1728 & 0.0039 & 0.1335 & 0.7603 & 0.8036 & 0.0393 \\
+\bottomrule
+\end{tabular}}
+\end{table}

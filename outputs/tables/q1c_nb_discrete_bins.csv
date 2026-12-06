@@ -1,0 +1,7 @@
+﻿Numeric feature,Method,Requested bins,Effective bins (excl. zero code),Bin edges (training split),Training rows per code
+age,quantile bins (KBinsDiscretizer),5,5,"17, 26, 33, 41, 51, 90","5767, 5246, 6076, 6271, 5944"
+fnlwgt,quantile bins (KBinsDiscretizer),5,5,"12285, 106698, 158592, 196638, 260346, 1.45544e+06","5857, 5863, 5862, 5861, 5861"
+education-num,quantile bins (KBinsDiscretizer),5,4,"1, 9, 10, 13, 16","3869, 9536, 8596, 7303"
+hours-per-week,quantile bins (KBinsDiscretizer),5,4,"1, 35, 40, 50, 99","5018, 1949, 16427, 5910"
+capital-gain,zero indicator + quantile bins of non-zero values,5,5,"0 | 114, 3103, 5013, 7688, 15024, 99999","26908, 423, 528, 461, 437, 547"
+capital-loss,zero indicator + quantile bins of non-zero values,5,5,"0 | 213, 1628, 1887, 1902, 2002, 4356","27909, 275, 280, 136, 420, 284"

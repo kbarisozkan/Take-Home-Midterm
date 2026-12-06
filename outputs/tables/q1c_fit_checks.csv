@@ -1,0 +1,24 @@
+﻿Family,Check,Max |difference|
+linear,[num] numeric imputer medians == training-split medians,0.0
+linear,scaler mean == training-split mean,0.0
+linear,scaled numeric columns: max |mean| on train (≈0 expected),1.610020394979206e-16
+linear,scaled numeric columns: max |mean| on validation (not forced to 0),0.023966786508833337
+linear,encoder categories == observed training levels (count difference),0.0
+knn,[num] numeric imputer medians == training-split medians,0.0
+knn,scaler mean == training-split mean,0.0
+knn,scaled numeric columns: max |mean| on train (≈0 expected),1.610020394979206e-16
+knn,scaled numeric columns: max |mean| on validation (not forced to 0),0.023966786508833337
+knn,encoder categories == observed training levels (count difference),0.0
+tree,[num] numeric imputer medians == training-split medians,0.0
+tree,encoder categories == observed training levels (count difference),0.0
+nb_gaussian,[num] numeric imputer medians == training-split medians,0.0
+nb_gaussian,scaler mean == training-split mean,0.0
+nb_gaussian,scaled numeric columns: max |mean| on train (≈0 expected),1.610020394979206e-16
+nb_gaussian,scaled numeric columns: max |mean| on validation (not forced to 0),0.023966786508833337
+nb_gaussian,encoder categories == observed training levels (count difference),0.0
+nb_discrete,[num] numeric imputer medians == training-split medians,0.0
+nb_discrete,[num_zi] numeric imputer medians == training-split medians,0.0
+nb_discrete,encoder categories == observed training levels (count difference),0.0
+nb_categorical,[num] numeric imputer medians == training-split medians,0.0
+nb_categorical,[num_zi] numeric imputer medians == training-split medians,0.0
+nb_categorical,encoder categories == observed training levels (count difference),0.0

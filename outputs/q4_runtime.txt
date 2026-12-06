@@ -1,0 +1,10 @@
+Q4a tuning: 4736.8 s
+Q4f validation+OOF: 335.1 s
+Q4b tree: 6.7 s
+Q4c random forest: 266.8 s
+Q4d staged: 1014.9 s
+Q4e importance: 500.4 s
+total: 6860.6 s
+extension search + re-evaluation: 4105.2 s
+extension Q4e importance: 1199.3 s
+extension total: 5304.5 s

@@ -1,0 +1,8 @@
+﻿Model,Rel. drop 1σ noise,n_robu (noise),Score (noise robustness),Rank (noise),"Score (MCAR, frozen)","Rank (MCAR, frozen)",Note
+DT,17.6%,0.305,0.569,1,0.508,3,"post-hoc, after test; frozen selection unchanged"
+LR,14.4%,0.467,0.562,2,0.483,4,"post-hoc, after test; frozen selection unchanged"
+GB,22.6%,0.044,0.514,3,0.589,2,"post-hoc, after test; frozen selection unchanged"
+NB,23.5%,0.0,0.512,4,0.712,1,"post-hoc, after test; frozen selection unchanged"
+AdaBoost,19.8%,0.192,0.471,5,0.433,6,"post-hoc, after test; frozen selection unchanged"
+RF,19.8%,0.188,0.414,6,0.477,5,"post-hoc, after test; frozen selection unchanged"
+kNN,4.1%,1.0,0.403,7,0.307,7,"post-hoc, after test; frozen selection unchanged"

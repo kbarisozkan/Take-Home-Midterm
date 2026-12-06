@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q5e bootstrap CI of the selected model's Macro-F1 on the test split (n=9,769; loaded once, after the selection was frozen) (B = 10,000 row resamples, seed 42, percentile 95\% CI).}
+\label{tab:q5e_test_bootstrap_ci}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Model & Threshold & Macro-F1 & Bootstrap mean & Bootstrap SD & 95\% CI low & 95\% CI high \\
+\midrule
+Naive Bayes & OOF t = 0.74 & 0.8049 & 0.8049 & 0.0049 & 0.7954 & 0.8142 \\
+Naive Bayes & 0.5 & 0.8057 & 0.8057 & 0.0046 & 0.7966 & 0.8145 \\
+\bottomrule
+\end{tabular}}
+\end{table}

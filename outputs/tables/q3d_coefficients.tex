@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3d coefficients fitted on the full Q3 training split (standardised features; USD per 1 SD; intercept in USD).}
+\label{tab:q3d_coefficients}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Feature & OLS & Ridge (alpha=0.562) & Lasso (alpha=0.000562) & Ridge − OLS & Lasso − OLS \\
+\midrule
+MedInc & 86,025 & 86,023 & 85,769 & -2 & -256 \\
+HouseAge & 12,001 & 12,006 & 12,043 & 6 & 43 \\
+AveRooms & -28,039 & -28,030 & -27,477 & 9 & 562 \\
+AveBedrms & 31,209 & 31,195 & 30,640 & -14 & -569 \\
+Population & -957 & -956 & -888 & 2 & 69 \\
+AveOccup & -2,616 & -2,616 & -2,574 & -1 & 41 \\
+Latitude & -88,821 & -88,763 & -88,173 & 59 & 648 \\
+Longitude & -86,191 & -86,132 & -85,510 & 59 & 681 \\
+(intercept) & 206,808 & 206,808 & 206,808 & 0 & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,7 @@
+{
+  "source": "sklearn.datasets.fetch_california_housing (StatLib, 1990 U.S. census; Pace & Barry, 1997)",
+  "n_rows": 20640,
+  "target": "MedHouseVal",
+  "target_unit": "100,000 USD",
+  "sha256": "22e35693bc1326b6bc81728e267e0971ce75402ad43920ecac25bed3cecd67c8"
+}

@@ -1,0 +1,7 @@
+Q5a: 1.4 s
+fit: 271.3 s
+Q5b: 367.5 s
+Q5c: 21.1 s
+Q5d: 2.3 s
+Q5e test: 11.3 s
+total: 686.8 s

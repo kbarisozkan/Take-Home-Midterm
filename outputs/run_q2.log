@@ -1,0 +1,15 @@
+[Q2b] dummy: 1 candidates, best CV Macro-F1 = 0.4320 (6.0s)
+[Q2b] logreg: 12 candidates, best CV Macro-F1 = 0.7776 (8.4s)
+[Q2b] naive_bayes: 170 candidates, best CV Macro-F1 = 0.7960 (91.6s)
+[Q2b] knn: 24 candidates, best CV Macro-F1 = 0.7676 (504.1s)
+[Q2c] validation metrics and threshold analysis written
+[Q2] configs written to outputs\models\q2_final_configs.json
+[Q2d] imbalance interventions written
+[Q2e] error analysis written
+
+Model | CV Macro-F1 (mean ± SD) | Val Macro-F1 @0.5 | Val Macro-F1 @OOF threshold
+Dummy (most frequent) | 0.4320 ± 0.0000 | 0.4321 | 
+Logistic Regression | 0.7776 ± 0.0093 | 0.7818 | 0.7976
+Naive Bayes | 0.7960 ± 0.0050 | 0.8021 | 0.8091
+k-NN | 0.7676 ± 0.0074 | 0.7716 | 0.7804
+Timings (s): Q2a/b tuning=613.1, Q2c validation+OOF=20.9, Q2d imbalance=51.6, Q2e errors=1.5, total=687.1

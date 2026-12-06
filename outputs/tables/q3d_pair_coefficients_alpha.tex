@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3d coefficients of the correlated pairs AveRooms/AveBedrms and Latitude/Longitude along alpha (USD per 1 SD; full training split).}
+\label{tab:q3d_pair_coefficients_alpha}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrr}
+\toprule
+Model & alpha & AveRooms & AveBedrms & Latitude & Longitude \\
+\midrule
+Lasso & 1e-06 & -28,038 & 31,208 & -88,820 & -86,190 \\
+Lasso & 3.16e-05 & -28,008 & 31,177 & -88,785 & -86,152 \\
+Lasso & 0.000562 (selected) & -27,477 & 30,640 & -88,173 & -85,510 \\
+Lasso & 0.0178 & -10,348 & 13,178 & -68,690 & -64,925 \\
+Lasso & 0.316 & 0 & 0 & 0 & 0 \\
+Lasso & 10 & 0 & 0 & 0 & 0 \\
+Ridge & 0.0001 & -28,039 & 31,209 & -88,821 & -86,191 \\
+Ridge & 0.00316 & -28,039 & 31,209 & -88,821 & -86,190 \\
+Ridge & 0.178 & -28,036 & 31,204 & -88,803 & -86,172 \\
+Ridge & 0.562 (selected) & -28,030 & 31,195 & -88,763 & -86,132 \\
+Ridge & 5.62 & -27,947 & 31,072 & -88,240 & -85,605 \\
+Ridge & 316 & -22,241 & 23,938 & -65,908 & -62,923 \\
+Ridge & 1e+04 & 4,966 & -3,123 & -11,550 & -7,645 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1a anomaly and consistency checks (all rows).}
+\label{tab:q1a_audit_anomalies}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.38\linewidth}rrp{0.38\linewidth}}
+\toprule
+Check & Rows (n) & Rows (\%) & Detail \\
+\midrule
+capital-gain = 99999 (maximum, repeated value) & 244 & 0.500 & next-largest value = 41310; $>$50K rate in these rows = 100.0\% \\
+capital-gain $>$ 0 and capital-loss $>$ 0 & 0 & 0.000 & both non-zero in the same record \\
+age = 90 (maximum value) & 55 & 0.113 & count at age 89 = 2, at 88 = 6 \\
+hours-per-week = 99 (maximum value) & 137 & 0.280 & count at 98 = 14 \\
+hours-per-week $<$ 5 & 223 & 0.457 & very low weekly hours \\
+relationship = Husband and sex = Female & 1 & 0.002 & relationship/sex inconsistency \\
+relationship = Wife and sex = Male & 3 & 0.006 & relationship/sex inconsistency \\
+relationship in \{Husband, Wife\} but marital-status not Married-*-spouse & 0 & 0.000 & relationship/marital-status inconsistency \\
+occupation missing but workclass observed & 10 & 0.020 & workclass values: Never-worked=10 \\
+workclass and occupation both missing & 2799 & 5.731 & workclass missing total = 2799 \\
+age $<$ 20 and education-num $\geq$ 13 (Bachelors or higher) & 3 & 0.006 & rare age/education combination (flagged for review) \\
+\bottomrule
+\end{tabular}}
+\end{table}

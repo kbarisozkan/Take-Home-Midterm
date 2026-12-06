@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4e group permutation on the validation split (10 row permutations shared by the joint and the individual permutations; drop in Macro-F1 from the unpermuted validation score).}
+\label{tab:q4e_group_permutation}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrp{0.27\linewidth}rrr}
+\toprule
+Model & Group & Joint drop & Joint drop SD & Individual drops & Sum of individual drops & Joint $-$ sum & Max individual drop \\
+\midrule
+Decision tree & \{education, education-num\} & 0.0648 & 0.0035 & education: 0.0059; education-num: 0.0645 & 0.0704 & -0.0056 & 0.0645 \\
+Decision tree & \{relationship, marital-status, sex\} & 0.1207 & 0.0030 & relationship: 0.0032; marital-status: 0.1181; sex: 0.0000 & 0.1214 & -0.0006 & 0.1181 \\
+Random forest & \{education, education-num\} & 0.0568 & 0.0018 & education: 0.0017; education-num: 0.0507 & 0.0524 & 0.0044 & 0.0507 \\
+Random forest & \{relationship, marital-status, sex\} & 0.1105 & 0.0040 & relationship: 0.0123; marital-status: 0.0838; sex: 0.0006 & 0.0966 & 0.0139 & 0.0838 \\
+AdaBoost & \{education, education-num\} & 0.0517 & 0.0031 & education: 0.0034; education-num: 0.0585 & 0.0619 & -0.0102 & 0.0585 \\
+AdaBoost & \{relationship, marital-status, sex\} & 0.0989 & 0.0034 & relationship: 0.0067; marital-status: 0.0947; sex: 0.0003 & 0.1017 & -0.0028 & 0.0947 \\
+Gradient boosting & \{education, education-num\} & 0.0495 & 0.0024 & education: -0.0014; education-num: 0.0487 & 0.0474 & 0.0021 & 0.0487 \\
+Gradient boosting & \{relationship, marital-status, sex\} & 0.1128 & 0.0030 & relationship: 0.0095; marital-status: 0.0994; sex: 0.0069 & 0.1158 & -0.0030 & 0.0994 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1d controlled leakage demonstration: 5-fold stratified CV on the training split (n=29304), identical folds for every procedure, mean $\pm$ SD over folds. Rows marked INVALID are deliberately wrong and used only to demonstrate leakage.}
+\label{tab:q1d_leakage_results}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.13\linewidth}p{0.25\linewidth}p{0.1\linewidth}lllll}
+\toprule
+Scenario & Procedure & Status & ROC-AUC & PR-AUC & Accuracy & Macro-F1 & $\Delta$ROC-AUC (paired, mean $\pm$ SD) \\
+\midrule
+A: scaling + feature selection & A0 in-fold preprocessing, all features & VALID & 0.9042 $\pm$ 0.0054 & 0.7604 $\pm$ 0.0142 & 0.8494 $\pm$ 0.0075 & 0.7776 $\pm$ 0.0102 & +0.0119 $\pm$ 0.0030 (vs A1) \\
+A: scaling + feature selection & A1 in-fold preprocessing + SelectKBest(k=10) & VALID & 0.8923 $\pm$ 0.0033 & 0.7288 $\pm$ 0.0113 & 0.8393 $\pm$ 0.0042 & 0.7605 $\pm$ 0.0063 & reference \\
+A: scaling + feature selection & A2 preprocessing + SelectKBest(k=10) fitted on all rows & INVALID -- demonstration only & 0.8919 $\pm$ 0.0039 & 0.7278 $\pm$ 0.0120 & 0.8384 $\pm$ 0.0060 & 0.7587 $\pm$ 0.0097 & -0.0004 $\pm$ 0.0008 (vs A1) \\
+B: pure-noise features (null control) & B1 in-fold scaling + SelectKBest(k=20) of 2000 noise features & VALID & 0.4977 $\pm$ 0.0061 & 0.2408 $\pm$ 0.0039 & 0.7607 $\pm$ 0.0001 & 0.4320 $\pm$ 0.0000 & reference \\
+B: pure-noise features (null control) & B2 scaling + SelectKBest(k=20) fitted on all rows & INVALID -- demonstration only & 0.5441 $\pm$ 0.0086 & 0.2681 $\pm$ 0.0094 & 0.7607 $\pm$ 0.0001 & 0.4320 $\pm$ 0.0000 & +0.0464 $\pm$ 0.0110 (vs B1) \\
+C: target-derived feature & C1 A0 + TargetEncoder(fnlwgt) fitted in-fold & VALID & 0.9048 $\pm$ 0.0052 & 0.7615 $\pm$ 0.0135 & 0.8493 $\pm$ 0.0075 & 0.7779 $\pm$ 0.0109 & reference \\
+C: target-derived feature & C2 A0 + mean target per fnlwgt value computed on all rows & INVALID -- demonstration only & 0.9881 $\pm$ 0.0009 & 0.9653 $\pm$ 0.0025 & 0.9458 $\pm$ 0.0017 & 0.9250 $\pm$ 0.0025 & +0.0833 $\pm$ 0.0058 (vs C1) \\
+\bottomrule
+\end{tabular}}
+\end{table}

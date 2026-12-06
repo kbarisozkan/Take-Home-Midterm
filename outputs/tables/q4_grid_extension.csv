@@ -1,0 +1,4 @@
+﻿Model,Extension grid,Candidates (combos × stages),Best extension candidate,Extension CV Macro-F1,Original-grid CV Macro-F1,Adopted,Search time (s)
+Gradient boosting,"learning_rate ∈ {0.05, 0.1}; max_depth ∈ {5, 6}; n_estimators: staged 1–800",3200,"learning_rate=0.05, max_depth=5, n_estimators=505",0.8131 ± 0.0053,0.8120 ± 0.0043,yes,1776
+AdaBoost,"base tree max_depth ∈ {3}; learning_rate ∈ {1, 1.5}; n_estimators: staged 1–800",1600,"base_max_depth=3, learning_rate=1, n_estimators=778",0.8055 ± 0.0082,0.7932 ± 0.0044,yes,680
+Random forest,"max_features ∈ {0.75, 1}; max_depth ∈ {20, None}; n_estimators ∈ {200}",4,"max_features=1, max_depth=20, n_estimators=200",0.7926 ± 0.0082,0.7948 ± 0.0081,no,333

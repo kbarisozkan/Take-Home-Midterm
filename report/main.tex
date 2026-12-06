@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,array,longtable}
+\usepackage{graphicx}
+\usepackage{adjustbox}   % generated tables: \adjustbox{max width=\linewidth} (scripts/fix_table_layout.py)
+\usepackage{amsmath,amssymb}
+\usepackage{verbatim}
+\usepackage{xcolor}
+\usepackage[strings]{underscore}   % generated table captions contain plain underscores (e.g. max_depth)
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}   % lets lines with long \texttt names break instead of overflowing
+% Unicode symbols that appear in generated tables (not covered by inputenc's utf8 defaults)
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\neq}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\leq}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\geq}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{03C3}{\ensuremath{\sigma}}
+
+\graphicspath{{../outputs/figures/}}
+\newcommand{\tablepath}{../outputs/tables}
+\input{generated/q1_numbers.tex}
+\input{generated/q2_numbers.tex}
+\input{generated/q3_numbers.tex}
+\input{generated/q4_numbers.tex}
+\input{generated/q5_numbers.tex}
+\input{interpretation.tex}
+
+\title{CENG 463 -- Machine Learning\\Take-Home Midterm Report}
+\author{Kamil Barış Özkan -- Student ID 280202018}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Repository:} \url{https://github.com/kbarisozkan/Take-Home-Midterm}\\
+\textbf{Global random seed:} \Seed\ (all splits, folds, estimators and resampling).
+
+\tableofcontents
+\newpage
+
+% =====================================================================
+\section{Introduction, Research Questions, and Datasets}
+% =====================================================================
+\subsection{Research questions}
+\begin{enumerate}
+  \item[Q1] How can the data pipeline and evaluation protocol be built so that reported results are trustworthy, and how large is the effect of deliberate leakage?
+  \item[Q2] How do Logistic Regression, Naive Bayes and $k$-NN compare with a majority baseline on the same split, and how do representation, class imbalance and the decision threshold affect them?
+  \item[Q3] How do model complexity and regularisation affect a continuous-target regression task (California Housing)?
+  \item[Q4] How do a single decision tree, bagging and boosting compare on the Adult split?
+  \item[Q5] Which finalised candidate is selected under robustness, uncertainty and multi-criteria analysis, and how does it perform on the untouched test split?
+\end{enumerate}
+
+\subsection{Classification dataset (Q1, Q2, Q4, Q5)}
+UCI Adult (Census Income) \cite{kohavi1996,uci_adult}, obtained through OpenML (id 1590, version 2) \cite{openml}.
+The OpenML version combines the original \texttt{adult.data} and \texttt{adult.test} files:
+$n=\NRows$ rows, 14 predictors (6 numeric, 8 categorical) and the binary target
+\texttt{income\_gt\_50k} (1 if annual income $>$50K USD).
+Class distribution: \NNeg\ ($\leq$50K) vs.\ \NPos\ ($>$50K), i.e.\ \PosRatePct\% positives
+(imbalance ratio \ImbalanceRatio:1).
+All values coded as \texttt{'?'} are treated as missing (\texttt{NaN}).
+
+\subsection{Regression dataset (Q3)}
+California Housing \cite{pace1997} (\texttt{sklearn.datasets.fetch\_california\_housing}): $n=\QthreeNTotal$ block groups
+of the 1990 U.S. census, 8 numeric features, target \texttt{MedHouseVal} (median house value). The target is stored
+in units of 100{,}000 USD; all target values, MAE and RMSE in this report are converted to USD ($\times 100{,}000$).
+Q3 uses its own random 60/20/20 split (seed \Seed): \QthreeNTrain\ / \QthreeNVal\ / \QthreeNTest\ rows
+(indices in \texttt{data/splits/q3/}).
+
+% =====================================================================
+\section{Data Audit, Preprocessing, and Leakage Controls}
+% =====================================================================
+\subsection{Dataset audit (Q1a)}
+Tables~\ref{tab:q1a_audit_overview}--\ref{tab:q1a_problematic_predictors} summarise the audit,
+computed on all rows before any split and without fitting any transformation.
+Missing values occur only in \texttt{workclass} (\MissWorkclass), \texttt{occupation} (\MissOccupation)
+and \texttt{native-country} (\MissCountry): \MissingCells\ cells in \MissingRows\ rows (\MissingRowsPct\%).
+There are \DupRows\ exact duplicate rows (features and target) and \ConflictGroups\ groups of identical
+feature vectors with different labels. \texttt{capital-gain} takes the value 99999 in \CapGainMax\ rows;
+\texttt{fnlwgt} has \FnlwgtUniquePct\% unique values and a Spearman correlation of \FnlwgtSpearman\ with the target.
+
+\input{\tablepath/q1a_audit_overview.tex}
+\input{\tablepath/q1a_audit_columns.tex}
+\input{\tablepath/q1a_audit_anomalies.tex}
+\input{\tablepath/q1a_problematic_predictors.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q1a_numeric_distributions.pdf}
+  \caption{Q1a: distributions of the numeric features by class (densities; log scale for capital gain/loss).}
+  \label{fig:q1a_numeric}
+\end{figure}
+
+\InterpQoneA
+
+\subsection{Leakage-safe preprocessing (Q1c)}
+\begin{sloppypar}
+Preprocessing is a \texttt{ColumnTransformer} inside a scikit-learn \texttt{Pipeline}
+(\texttt{src/preprocessing.py}). Numeric columns: \texttt{SimpleImputer(median)} followed by
+\texttt{StandardScaler} where the model family requires it; categorical columns:
+\texttt{SimpleImputer(most\_frequent)} followed by \texttt{OneHotEncoder(handle\_unknown='ignore')}.
+The variant is selected by a \texttt{family} argument (Table~\ref{tab:q1c_transform_matrix}): no scaling for
+trees, a dense scaled representation for Gaussian NB and $k$-NN, quantile-binned one-hot numerics for
+Bernoulli NB (\texttt{nb\_discrete}) and the same bins as integer codes for Categorical NB
+(\texttt{nb\_categorical}). Because \texttt{capital-gain} and \texttt{capital-loss} are mostly zero, plain
+quantile binning collapses them into a single bin; both discrete variants therefore use a zero/non-zero code plus
+quantile bins learned on the non-zero training values only (\texttt{ZeroInflatedBinner},
+Table~\ref{tab:q1c_nb_discrete_bins}). In \texttt{nb\_categorical}, categorical levels unseen during fitting are
+mapped to a reserved code 0. All statistics are learned on the training split (or training folds) only
+(Table~\ref{tab:q1c_fit_checks}). The linear variant produces \OneHotColumns\ columns.
+\end{sloppypar}
+
+\input{\tablepath/q1c_transform_matrix.tex}
+\input{\tablepath/q1c_pipeline_variants.tex}
+\input{\tablepath/q1c_nb_discrete_bins.tex}
+\input{\tablepath/q1c_unseen_categories.tex}
+\input{\tablepath/q1c_fit_checks.tex}
+
+\InterpQoneC
+
+\subsection{Controlled leakage demonstration (Q1d)}
+All procedures use the same 5-fold stratified CV folds of the training split (seed \Seed) and
+\texttt{LogisticRegression(C=1)}. Procedures labelled \textbf{INVALID -- demonstration only} are
+deliberately wrong and are not used anywhere else in the study.
+\begin{itemize}
+  \item A2 (INVALID): imputation, scaling, one-hot encoding and \texttt{SelectKBest(k=10)} fitted once on all
+        training rows, including each held-out fold. ROC-AUC \LeakAtwoAUC\ vs.\ \LeakAoneAUC\ for the valid A1
+        (paired difference \LeakAtwoDelta).
+  \item B2 (INVALID): the same selection procedure on 2000 pure-noise features. ROC-AUC \LeakBtwoAUC\ vs.\
+        \LeakBoneAUC\ for the valid B1 (paired difference \LeakBtwoDelta).
+  \item C2 (INVALID): a target-derived feature (mean target per \texttt{fnlwgt} value, computed on all training rows).
+        ROC-AUC \LeakCtwoAUC\ vs.\ \LeakConeAUC\ for the valid in-fold \texttt{TargetEncoder} C1
+        (paired difference \LeakCtwoDelta).
+\end{itemize}
+
+\input{\tablepath/q1d_leakage_results.tex}
+\input{\tablepath/q1d_leakage_details.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{q1d_leakage_auc.pdf}
+  \caption{Q1d: ROC-AUC on each held-out fold for valid and INVALID (demonstration only) procedures.}
+  \label{fig:q1d}
+\end{figure}
+
+\InterpQoneD
+
+% =====================================================================
+\section{Methods and Experimental Design (Questions 1--5)}
+% =====================================================================
+\subsection{Partitioning (Q1b)}
+A stratified two-stage split (20\% test, then 25\% of the remainder as validation; seed \Seed) gives
+train/validation/test sizes of \NTrain/\NVal/\NTest\ with \PosTrain/\PosVal/\PosTest\ positives.
+Row indices are stored in \texttt{data/splits/} together with the SHA-256 hash of the data snapshot and are
+reused by Q1, Q2, Q4 and Q5. At seed \Seed, ordinary random sampling deviates from the full-data
+positive rate by \RandValDevFortyTwo\ pp (validation) and \RandTestDevFortyTwo\ pp (test). Over \NSeeds\ seeds,
+the maximum deviation across the three splits is at most \StratMaxDevAllSeeds\ pp with stratification,
+whereas random sampling has a mean of \RandMeanMaxDev\ pp, a worst case of \RandWorstDev\ pp, and exceeds 0.5 pp
+in \RandShareGtHalf\% of seeds.
+
+\input{\tablepath/q1b_split_sizes.tex}
+\input{\tablepath/q1b_seed42_deviation.tex}
+\input{\tablepath/q1b_multiseed_deviation.tex}
+\input{\tablepath/q1b_sample_size_deviation.tex}
+\input{\tablepath/q1b_split_overlap.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q1b_stratified_vs_random.pdf}
+  \caption{Q1b: class-proportion deviation of stratified vs.\ ordinary random splits across seeds (left) and dataset sizes (right).}
+  \label{fig:q1b}
+\end{figure}
+
+\InterpQoneB
+
+\subsection{Experimental protocol (Q1e)}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q1e_protocol_diagram.pdf}
+  \caption{Q1e: experimental protocol shared by all questions.}
+  \label{fig:q1e}
+\end{figure}
+
+\subsection{Classification algorithms (Q2)}
+\paragraph{Models and representations.} Four model families are compared on the fixed split
+(Table~\ref{tab:q2_search_spaces}): a majority-class \texttt{DummyClassifier}, \texttt{LogisticRegression}
+(linear preprocessing: imputation, standardisation, one-hot), Naive Bayes in three representations
+(\texttt{GaussianNB} on standardised numerics and dense one-hot columns; \texttt{BernoulliNB} on binned one-hot
+columns; \texttt{CategoricalNB} on integer codes; for both discrete variants the number of quantile bins is part of the grid),
+and $k$-NN (standardised numerics and one-hot columns, dense). Every model is a single scikit-learn \texttt{Pipeline},
+so all preprocessing is refitted inside each training fold.
+
+\paragraph{Tuning protocol.} Each family is tuned with \texttt{GridSearchCV} on the training split
+(n = \NTrain) using the five folds saved in Q1d (\texttt{data/splits/train\_cv5\_folds.csv}, passed as
+\texttt{PredefinedSplit}); all \NCandidatesTotal\ candidates use the same folds. The selection metric is mean CV
+Macro-F1 (\texttt{refit='f1\_macro'}); Accuracy, balanced accuracy, ROC-AUC and PR-AUC are recorded for every
+candidate. The finalized candidate of each family is refitted on the full training split and evaluated once on the
+validation split (n = \NVal). The complete \texttt{cv\_results\_} are stored in
+\texttt{outputs/tables/q2\_cv\_results\_<family>.csv}, the finalized configurations in
+\texttt{outputs/models/q2\_final\_configs.json}.
+
+\paragraph{Threshold analysis.} Out-of-fold probabilities on the training split (same five folds) are used to select
+the threshold on $P(>50K)$ that maximises OOF Macro-F1 over $\{0.05, 0.06, \dots, 0.95\}$; the selected threshold is
+then applied unchanged to the validation split. Validation labels are not used to choose thresholds.
+
+\paragraph{Imbalance interventions.} With all other hyperparameters fixed at the selected values, each non-dummy
+model is trained (i) without re-weighting, (ii) with \texttt{class\_weight='balanced'} (Logistic Regression) or a
+uniform class prior (Naive Bayes; not applicable to $k$-NN), and (iii) with random oversampling of the minority class
+applied only to the training folds (CV) or the training split (validation).
+
+\paragraph{Error analysis.} The non-dummy candidate with the highest mean CV Macro-F1 (\ErrModel) is analysed on the
+validation split at threshold 0.5.
+\subsection{Regression (Q3)}
+\paragraph{Audit (Q3a).} All audit statistics are computed on the Q3 training split only. In the training split,
+\QthreeCapped\ targets (\QthreeCappedPct\%) equal the upper cap 5.00001 (500{,}001 USD); target skewness \QthreeTargetSkew.
+
+\input{\tablepath/q3a_audit_overview.tex}
+\input{\tablepath/q3a_target_summary.tex}
+\input{\tablepath/q3a_feature_summary.tex}
+\input{\tablepath/q3a_high_corr_pairs.tex}
+\input{\tablepath/q3a_vif.tex}
+\input{\tablepath/q3a_extreme_counts.tex}
+\input{\tablepath/q3a_extreme_rows.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3a_target_distribution.pdf}
+  \caption{Q3a: target distribution (USD) and normal Q--Q plot, training split.}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.7\linewidth]{q3a_correlation_heatmap.pdf}
+  \caption{Q3a: Pearson correlation matrix of features and target, training split.}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3a_feature_boxplots.pdf}
+  \caption{Q3a: feature box plots with IQR outliers, training split.}
+\end{figure}
+
+\InterpQthreeA
+
+\paragraph{Models and protocol (Q3b).} \texttt{DummyRegressor(mean)}, OLS, Ridge, Lasso (all linear models with
+\texttt{StandardScaler} inside the pipeline), \texttt{DecisionTreeRegressor} and \texttt{RandomForestRegressor}
+(no scaling). Every model is evaluated with the same saved 5-fold \texttt{KFold} (shuffle, seed \Seed) of the Q3
+training split; Ridge/Lasso $\alpha$ and the tree/forest hyperparameters are tuned with \texttt{GridSearchCV} on
+those folds (selection metric: mean CV RMSE; Table~\ref{tab:q3b_search_spaces}). Each tuned model is refitted on
+the training split and evaluated on the validation split.
+
+\paragraph{Selection rule and test evaluation (Q3f).} The family with the lowest validation RMSE (ties: lower CV RMSE)
+is selected; all models are refitted on the training split only. The rule, the hyperparameters and the CV/validation
+metrics were written to \texttt{outputs/models/q3\_frozen\_selection.json} before the Q3 test split was loaded; the test
+split was then used once to evaluate every frozen model (Section~\ref{sec:final}).
+\subsection{Trees and ensembles (Q4)}
+Same fixed split, same 5 saved folds (\texttt{PredefinedSplit}) and Macro-F1 as the selection metric as in Q2.
+All models use the \texttt{tree} preprocessing family (median imputation of numerics, most-frequent imputation and
+one-hot encoding of categoricals, no scaling; dense output, 105 encoded columns), refitted inside every fold.
+\texttt{DecisionTreeClassifier}, \texttt{RandomForestClassifier}, \texttt{AdaBoostClassifier} (base learner: decision
+tree of depth 1--2) and \texttt{GradientBoostingClassifier} are tuned with \texttt{GridSearchCV}
+(Table~\ref{tab:q4_search_spaces}; \QfourNCandidates\ candidates in total, all with \texttt{random\_state=42}),
+refitted on the training split and evaluated once on the validation split. Reference: the non-tree Q2 candidate with
+the best CV Macro-F1 (Naive Bayes, \texttt{q2\_final\_configs.json}), re-scored on the same folds. For every finalized
+model the decision threshold is chosen with the Q2 rule (argmax of out-of-fold Macro-F1 over 0.05--0.95, training split
+only). OOF and validation probabilities: \texttt{outputs/predictions/q4\_\{oof,val\}\_proba.csv}; finalized
+configurations: \texttt{outputs/models/q4\_final\_configs.json}. The test split is not loaded in Q4.
+After the full Q4 run, the hyperparameters selected on a grid edge were re-examined with a targeted extension on
+the same folds (gradient boosting: learning\_rate $\in\{0.05, 0.1\}$, max\_depth $\in\{5, 6\}$, up to 800 stages;
+AdaBoost: base depth 3, learning\_rate $\in\{1.0, 1.5\}$, up to 800 stages; random forest: max\_features
+$\in\{0.75, 1.0\}$, max\_depth $\in\{20, \text{None}\}$, 200 trees). For the boosting models the number of stages is
+chosen by staged CV (\texttt{staged\_predict} on the held-out fold, argmax of the mean fold Macro-F1 over
+combinations $\times$ stages). A finalized configuration is replaced only if the extension's best candidate has a
+higher mean CV Macro-F1 (Table~\ref{tab:q4_grid_extension}); replaced models are refitted, re-evaluated on the
+validation split and receive new OOF probabilities and thresholds.
+
+\subsection{Robustness and model selection (Q5)}
+Candidates: Logistic Regression, Naive Bayes and $k$-NN (\texttt{q2\_final\_configs.json}) and the decision tree,
+random forest, AdaBoost and gradient boosting (\texttt{q4\_final\_configs.json}), each with its finalized
+hyperparameters and OOF threshold; nothing is re-tuned in Q5. All models are fitted on the training split only.
+\begin{itemize}
+  \item Q5a: fold-wise Macro-F1 on the 5 saved folds from the saved out-of-fold probabilities, at 0.5 and at the
+  OOF threshold. The OOF threshold was chosen on all OOF rows including the evaluated fold, so the values at the
+  OOF threshold are slightly optimistic.
+  \item Q5b: perturbed copies of the validation split, identical for all models: MCAR missing values in all 14
+  columns at 0--40\,\% (5 masks per rate from $U\sim\mathcal{U}(0,1)$ drawn with seeds 42--46, cell missing if
+  $U<\text{rate}$, so masks are nested across rates) and Gaussian noise $s\cdot\sigma_{\text{train}}\cdot Z$ on the 6
+  numeric columns, $s\in\{0, 0.1, 0.25, 0.5, 1\}$ (5 draws of $Z$, seeds 42--46).
+  \item Q5c: paired bootstrap of $\Delta$Macro-F1 (B = \QfiveNBoot, resampling unit = row, seed 42, percentile
+  95\,\% CI, $P(\Delta>0)$) for gradient boosting vs.\ the second-best CV candidate (\QfiveSecond) and vs.\ Logistic
+  Regression, on validation predictions and on OOF predictions.
+  \item Q5d: five criteria, min-max normalized across the 7 candidates (1 = best): performance (CV Macro-F1 at 0.5),
+  robustness (relative Macro-F1 drop at 40\,\% MCAR), interpretability (fixed scale LR 5, NB 4, DT 3, $k$-NN 2,
+  RF/AdaBoost/GB 1), cost ($\log_{10}$ of measured training + validation inference seconds) and implementation
+  complexity (tuned hyperparameters + fitted pipeline components); base weights 0.40/0.20/0.15/0.15/0.10;
+  sensitivity: each weight $\times0.5$ and $\times1.5$ (renormalized) and 10{,}000 Dirichlet(1) weight vectors.
+  \item Q5e: the selection rule (highest base-weight score), all hyperparameters and thresholds are written to
+  \texttt{outputs/models/q5\_frozen\_selection.json} with a timestamp and its SHA-256
+  (\texttt{q5\_frozen\_selection.sha256}) before the test split is loaded; the test split is then loaded once and all
+  frozen candidates are evaluated (primary metric: Macro-F1 at the OOF threshold).
+\end{itemize}
+
+% =====================================================================
+\section{Validation Scheme, Tuning Grids, Random Seeds, and Computing Environment}
+% =====================================================================
+\begin{sloppypar}
+Global seed \Seed\ (\texttt{src/config.py}); development-time comparisons use \texttt{StratifiedKFold(5, shuffle=True,
+random\_state=\Seed)} on the training split (fold assignment saved in \texttt{data/splits/train\_cv5\_folds.csv}).
+The many-seed sampling study (Q1b) uses \NSeeds\ seeds drawn deterministically from a generator seeded with \Seed.
+\end{sloppypar}
+\input{\tablepath/q2_search_spaces.tex}
+\input{\tablepath/q3b_search_spaces.tex}
+\input{\tablepath/q3b_grid_boundary_check.tex}
+\input{\tablepath/q4_search_spaces.tex}
+\input{\tablepath/q4_grid_boundary_check.tex}
+\input{\tablepath/q4_grid_extension.tex}
+Q5 tunes no hyperparameters; it reuses the finalized Q2/Q4 configurations. Q5 seeds: MCAR masks and noise draws
+42--46, bootstrap and Dirichlet weights 42.
+
+\subsection*{Computing environment}
+{\small\verbatiminput{../outputs/environment.txt}}
+
+% =====================================================================
+\section{Results and Interpretation}
+% =====================================================================
+Q1 results are reported in Sections 2 and 3.
+
+\subsection{Q2: cross-validation results}
+Finalized candidates (Table~\ref{tab:q2_cv_summary}): Logistic Regression with $C=\LRC$,
+\texttt{class\_weight}=\LRClassWeight; Naive Bayes: \NBEstimator\ (\NBRep; \NBParams);
+$k$-NN with $k=\KNNk$, \texttt{weights}=\KNNWeights, $p=\KNNp$.
+Mean CV Macro-F1 ($\pm$ SD over the five folds): Dummy \CvFoneDummy, Logistic Regression \CvFoneLR,
+Naive Bayes \CvFoneNB, $k$-NN \CvFoneKNN.
+The Naive Bayes grid was widened three times because the selected values lay on the grid boundary
+(final grid in Table~\ref{tab:q2_search_spaces}). Position of the selected values in the final grid
+(Table~\ref{tab:q2_grid_boundary_check}): \NBBoundaryNote.
+
+\input{\tablepath/q2_grid_boundary_check.tex}
+
+\input{\tablepath/q2_cv_summary.tex}
+\input{\tablepath/q2_cv_top_logreg.tex}
+\input{\tablepath/q2_cv_top_naive_bayes.tex}
+\input{\tablepath/q2_cv_top_knn.tex}
+\input{\tablepath/q2_nb_representations.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q2b_hyperparameter_sensitivity.pdf}
+  \caption{Q2b: CV Macro-F1 (mean $\pm$ SD over the five folds) across the hyperparameter grids.}
+  \label{fig:q2b}
+\end{figure}
+
+\InterpQtwoCV
+
+\subsection{Q2: validation results}
+Validation Macro-F1 at threshold 0.5: Dummy \ValFoneDummy, Logistic Regression \ValFoneLR, Naive Bayes
+\ValFoneNB, $k$-NN \ValFoneKNN. Validation ROC-AUC / PR-AUC: Logistic Regression \ValAUCLR/\ValAPLR,
+Naive Bayes \ValAUCNB/\ValAPNB, $k$-NN \ValAUCKNN/\ValAPKNN. Recall of the $>$50K class: Logistic Regression
+\ValRecPosLR, Naive Bayes \ValRecPosNB, $k$-NN \ValRecPosKNN, Dummy \ValRecPosDummy.
+
+\input{\tablepath/q2c_validation_metrics.tex}
+\input{\tablepath/q2c_per_class_report.tex}
+\input{\tablepath/q2c_confusion_matrices.tex}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q2c_confusion_matrices.pdf}
+  \caption{Q2c: confusion matrices on the validation split (threshold 0.5).}
+  \label{fig:q2c_cm}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q2c_roc_pr_curves.pdf}
+  \caption{Q2c: ROC and precision--recall curves on the validation split.}
+  \label{fig:q2c_curves}
+\end{figure}
+
+\input{\tablepath/q2c_nb_variants_validation.tex}
+
+\InterpQtwoVal
+
+\subsection{Q2: decision thresholds}
+OOF-selected thresholds: Logistic Regression \ThrLR, Naive Bayes \ThrNB, $k$-NN \ThrKNN. Validation Macro-F1 at
+these thresholds: \ValFoneThrLR, \ValFoneThrNB, \ValFoneThrKNN\ (vs.\ \ValFoneLR, \ValFoneNB, \ValFoneKNN\ at 0.5).
+
+\input{\tablepath/q2c_threshold_analysis.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{q2c_threshold_curves.pdf}
+  \caption{Q2c: out-of-fold Macro-F1 on the training split as a function of the decision threshold.}
+  \label{fig:q2c_thr}
+\end{figure}
+
+\InterpQtwoThr
+
+\subsection{Q2: class imbalance}
+\input{\tablepath/q2d_resampling_sizes.tex}
+\input{\tablepath/q2d_imbalance_cv.tex}
+\input{\tablepath/q2d_imbalance_classwise_validation.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q2d_classwise_errors.pdf}
+  \caption{Q2d: class-wise validation error rates for each imbalance intervention (threshold 0.5).}
+  \label{fig:q2d}
+\end{figure}
+
+\InterpQtwoImb
+\subsection{Q3: model comparison}
+5-fold CV RMSE (USD, training split) / validation RMSE / validation $R^2$:
+Dummy \QthreeCvRmseDummy\ / \QthreeValRmseDummy\ / \QthreeValRtwoDummy;
+OLS \QthreeCvRmseOLS\ / \QthreeValRmseOLS\ / \QthreeValRtwoOLS;
+Ridge \QthreeCvRmseRidge\ / \QthreeValRmseRidge\ / \QthreeValRtwoRidge;
+Lasso \QthreeCvRmseLasso\ / \QthreeValRmseLasso\ / \QthreeValRtwoLasso;
+decision tree (\QthreeTreeParams) \QthreeCvRmseTree\ / \QthreeValRmseTree\ / \QthreeValRtwoTree;
+random forest (\QthreeRFParams) \QthreeCvRmseRF\ / \QthreeValRmseRF\ / \QthreeValRtwoRF.
+Selected model under the frozen rule: \QthreeSelected.
+
+\input{\tablepath/q3e_metrics.tex}
+
+\InterpQthreeModels
+
+\subsection{Q3: complexity curves}
+\input{\tablepath/q3c_complexity_curves.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3c_complexity_curves.pdf}
+  \caption{Q3c: train, 5-fold CV and validation RMSE (USD) for polynomial degree (OLS), tree depth and
+  random-forest training-set size.}
+\end{figure}
+
+\InterpQthreeCurves
+
+\paragraph{Polynomial-degree diagnostic variants.} Added after the Q3f test evaluation; they use only the
+training folds and the validation split and do not change the frozen selection or the Q3f results.
+(i) Polynomial features + Ridge, with $\alpha$ chosen at each degree by an inner 5-fold CV (logspace($-3$, 6, 19))
+inside every outer training fold; (ii) polynomial OLS after clipping each feature to the 1\%/99\% quantiles learned
+on the outer training fold (\texttt{QuantileClipper}). The CV median over the 5 folds is reported next to the mean
+(Table~\ref{tab:q3c_polynomial_variants}; per-fold $\alpha$ values in \texttt{q3c\_polynomial\_variants\_full.csv},
+learned clipping bounds on the full training split in \texttt{q3c\_clip\_bounds.csv}).
+
+\input{\tablepath/q3c_polynomial_variants.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3c_polynomial_variants.pdf}
+  \caption{Q3c: train, 5-fold CV (mean $\pm$ SD and median) and validation RMSE (USD) by polynomial degree for
+  the original OLS curve, Ridge with inner-CV $\alpha$, and OLS with 1\%/99\% clipping.}
+\end{figure}
+
+\InterpQthreePoly
+
+\subsection{Q3: regularisation}
+Selected $\alpha$ (5-fold CV RMSE): Ridge \QthreeAlphaRidge, Lasso \QthreeAlphaLasso\ (\QthreeLassoNonzero\ of 8
+coefficients non-zero).
+
+\input{\tablepath/q3d_alpha_selection.tex}
+\input{\tablepath/q3d_coefficients.tex}
+\input{\tablepath/q3d_lasso_nonzero.tex}
+\input{\tablepath/q3d_pair_coefficients_alpha.tex}
+\input{\tablepath/q3d_pair_bootstrap.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3d_alpha_cv_curves.pdf}
+  \caption{Q3d: CV RMSE as a function of $\alpha$ (Ridge, Lasso).}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3d_coefficient_paths.pdf}
+  \caption{Q3d: coefficient paths and Lasso sparsity (standardised features, USD per 1 SD).}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3d_correlated_pairs.pdf}
+  \caption{Q3d: coefficients of the correlated pairs along $\alpha$ and across bootstrap resamples.}
+\end{figure}
+
+\InterpQthreeReg
+\subsection{Q4: model comparison}
+5-fold CV Macro-F1 / validation Macro-F1 at 0.5 / at the OOF threshold:
+decision tree (\QfourParamsTree) \QfourCvFoneTree\ / \QfourValFoneTree\ / \QfourValFoneThrTree\ ($t=\QfourThrTree$);
+random forest (\QfourParamsRF) \QfourCvFoneRF\ / \QfourValFoneRF\ / \QfourValFoneThrRF\ ($t=\QfourThrRF$);
+AdaBoost (\QfourParamsAda) \QfourCvFoneAda\ / \QfourValFoneAda\ / \QfourValFoneThrAda\ ($t=\QfourThrAda$);
+gradient boosting (\QfourParamsGB) \QfourCvFoneGB\ / \QfourValFoneGB\ / \QfourValFoneThrGB\ ($t=\QfourThrGB$);
+Naive Bayes reference \QfourCvFoneRef\ / \QfourValFoneRef\ / \QfourValFoneThrRef\ ($t=\QfourThrRef$).
+Training time of one refit on the training split (s): tree \QfourTrainTimeTree, random forest \QfourTrainTimeRF,
+AdaBoost \QfourTrainTimeAda, gradient boosting \QfourTrainTimeGB, Naive Bayes \QfourTrainTimeRef.
+Q4 total runtime: \QfourRuntimeMin\ min, targeted grid extension \QfourExtRuntimeMin\ min
+(\texttt{outputs/q4\_runtime.txt}). Configurations replaced by the extension: \QfourExtAdopted\
+(Table~\ref{tab:q4_grid_extension}, Figure~\ref{fig:q4_extension}); all Q4 numbers in this section, the
+comparison table, the importance analyses and the predictions refer to the configurations after the extension.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q4_extension_staged.pdf}
+  \caption{Q4 grid extension: staged CV (5 saved folds) and validation Macro-F1 of the extended gradient-boosting and
+  AdaBoost configurations (dot = stage with the highest mean CV Macro-F1).}
+  \label{fig:q4_extension}
+\end{figure}
+
+\input{\tablepath/q4e_comparison.tex}
+
+\InterpQfourComp
+
+\subsection{Q4b: single decision tree}
+\input{\tablepath/q4b_criterion_comparison.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{q4b_tree_cv.pdf}
+  \caption{Q4b: CV and training-fold Macro-F1 of the decision tree by \texttt{max\_depth} and criterion (best
+  \texttt{min\_samples\_leaf}/\texttt{ccp\_alpha} per depth).}
+\end{figure}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q4b_tree_depth3.pdf}
+  \caption{Q4b: decision tree of depth 3 fitted on the training split (readable feature names; a one-hot test
+  ``column = level $\le 0.5$'' is true when the row does not have that level).}
+\end{figure}
+\input{\tablepath/q4b_leaf_rules.tex}
+Full text export of the depth-3 tree and the decision paths: \texttt{outputs/tables/q4b\_tree\_rules.txt}.
+
+\InterpQfourTree
+
+\subsection{Q4c: random forest}
+\input{\tablepath/q4c_rf_curves.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{q4c_rf_curves.pdf}
+  \caption{Q4c: random-forest Macro-F1 on the training folds, 5-fold CV, OOB and validation versus
+  \texttt{n\_estimators}.}
+\end{figure}
+\input{\tablepath/q4c_rf_tree_correlation.tex}
+
+\InterpQfourRF
+
+\subsection{Q4d: boosting}
+The staged curves below were computed with the original-grid selection (AdaBoost base depth 2, gradient boosting
+max\_depth 4) for every learning rate of the original grid; the extended configurations are shown in
+Figure~\ref{fig:q4_extension}.
+\input{\tablepath/q4d_staged_summary.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q4d_boosting_staged.pdf}
+  \caption{Q4d: staged Macro-F1 of AdaBoost and gradient boosting per learning rate (CV mean over the 5 saved folds
+  and validation; threshold 0.5; other hyperparameters at the grid-search selection). The y-axis is cut below the
+  lowest value after stage 25; the full curves are in \texttt{outputs/tables/q4d\_staged\_curves.csv}.}
+\end{figure}
+
+\InterpQfourBoost
+
+\subsection{Q4e: feature importance}
+\input{\tablepath/q4e_importance.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q4e_importance.pdf}
+  \caption{Q4e: MDI (training fit, one-hot columns summed per original column) and permutation importance on the
+  validation split (10 repeats, Macro-F1).}
+\end{figure}
+\input{\tablepath/q4e_group_permutation.tex}
+\input{\tablepath/q4e_noise_mdi.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q4e_noise_mdi.pdf}
+  \caption{Q4e: noise experiment -- MDI and validation permutation importance including two random columns appended
+  to the training split.}
+\end{figure}
+
+\InterpQfourImp
+
+\subsection{Q5a: fold-wise cross-validation}
+Mean $\pm$ SD of the fold Macro-F1 at 0.5 / at the OOF threshold: LR \QfiveCvHalfLR\ / \QfiveCvThrLR;
+NB \QfiveCvHalfNB\ / \QfiveCvThrNB; $k$-NN \QfiveCvHalfKNN\ / \QfiveCvThrKNN; DT \QfiveCvHalfDT\ / \QfiveCvThrDT;
+RF \QfiveCvHalfRF\ / \QfiveCvThrRF; AdaBoost \QfiveCvHalfAda\ / \QfiveCvThrAda; GB \QfiveCvHalfGB\ / \QfiveCvThrGB.
+The values at the OOF threshold are slightly optimistic (threshold chosen on the same OOF rows).
+\input{\tablepath/q5a_cv_folds.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{q5a_cv_boxplot.pdf}
+  \caption{Q5a: Macro-F1 of each candidate on the 5 saved folds at threshold 0.5 and at its OOF threshold.}
+\end{figure}
+
+\InterpQfiveCV
+
+\subsection{Q5d: multi-criteria comparison and weight sensitivity}
+Base-weight winner: \QfiveWinner\ (score \QfiveWinnerScore). The winner changes in \QfiveOATChanged\ of the
+\QfiveOATTotal\ alternative weightings of Table~\ref{tab:q5d_sensitivity_oat}; \QfiveWinner\ has the highest score in
+a share of \QfiveWinnerDirichlet\ of the 10{,}000 Dirichlet(1) weight draws (Table~\ref{tab:q5d_dirichlet}).
+Scores with base weights: LR \QfiveScoreLR, NB \QfiveScoreNB, $k$-NN \QfiveScoreKNN, DT \QfiveScoreDT, RF \QfiveScoreRF,
+AdaBoost \QfiveScoreAda, GB \QfiveScoreGB.
+\input{\tablepath/q5d_criteria.tex}
+\input{\tablepath/q5d_sensitivity_oat.tex}
+\input{\tablepath/q5d_dirichlet.tex}
+Table~\ref{tab:q5d_posthoc_noise_robustness} repeats the base-weight scoring with the relative Macro-F1 drop under
+1$\sigma$ Gaussian noise as the robustness criterion. It was computed after the test evaluation
+(\texttt{scripts/make\_interpretation\_tables.py}); the frozen selection is unchanged.
+\input{\tablepath/q5d_posthoc_noise_robustness.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q5d_mcda.pdf}
+  \caption{Q5d: base-weight score split by criterion, scores under one-at-a-time weight changes (box = winner) and
+  win frequencies over 10{,}000 Dirichlet(1) weight vectors.}
+\end{figure}
+
+\InterpQfiveMCDA
+
+% =====================================================================
+\section{Error Analysis, Robustness, Uncertainty, and Limitations}
+% =====================================================================
+\subsection{Failure modes that could invalidate results (Q1e)}
+\InterpFailureModes
+\subsection{Q2e: misclassified validation examples}
+\ErrModel\ misclassifies \ErrWrong\ of the \NVal\ validation rows at threshold 0.5 (\ErrFP\ false positives,
+\ErrFN\ false negatives). Table~\ref{tab:q2e_misclassified_examples} lists 24 of them; all misclassified rows are in
+\texttt{outputs/tables/q2e\_misclassified\_all.csv}. Table~\ref{tab:q2e_subgroup_errors} gives error rates by subgroup.
+
+\input{\tablepath/q2e_misclassified_examples.tex}
+\input{\tablepath/q2e_subgroup_errors.tex}
+Training-split counts of the rare levels and feature values referred to below are in
+Table~\ref{tab:q2e_training_level_counts} (\texttt{scripts/make\_interpretation\_tables.py}, training split only).
+\input{\tablepath/q2e_training_level_counts.tex}
+
+\InterpQtwoErr
+
+\subsection{Q3e: residual analysis (validation split)}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q3e_residual_plots.pdf}
+  \caption{Q3e: predicted vs.\ actual and residual vs.\ predicted for the selected model and OLS (validation split).}
+\end{figure}
+\input{\tablepath/q3e_largest_residuals.tex}
+\input{\tablepath/q3e_residuals_by_group.tex}
+
+\InterpQthreeResid
+
+\subsection{Q5b: robustness to missing values and noise (validation split)}
+Relative Macro-F1 drop (OOF threshold) at 40\,\% MCAR / at noise $1\cdot\sigma$: LR \QfiveDropMcarLR\,\% /
+\QfiveDropNoiseLR\,\%; NB \QfiveDropMcarNB\,\% / \QfiveDropNoiseNB\,\%; $k$-NN \QfiveDropMcarKNN\,\% /
+\QfiveDropNoiseKNN\,\%; DT \QfiveDropMcarDT\,\% / \QfiveDropNoiseDT\,\%; RF \QfiveDropMcarRF\,\% / \QfiveDropNoiseRF\,\%;
+AdaBoost \QfiveDropMcarAda\,\% / \QfiveDropNoiseAda\,\%; GB \QfiveDropMcarGB\,\% / \QfiveDropNoiseGB\,\%.
+All values and both thresholds per repetition: \texttt{outputs/tables/q5b\_robustness\_long.csv}.
+\input{\tablepath/q5b_mcar.tex}
+\input{\tablepath/q5b_noise.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q5b_robustness.pdf}
+  \caption{Q5b: validation Macro-F1 (OOF threshold) versus MCAR rate and noise level (mean $\pm$ SD over 5
+  repetitions).}
+\end{figure}
+
+\InterpQfiveRobust
+
+\subsection{Q5c: paired bootstrap of Macro-F1 differences}
+Gradient boosting minus \QfiveSecond\ at the OOF thresholds: validation $\Delta=\QfiveBootValSecondDelta$, 95\,\% CI
+\QfiveBootValSecondCI, $P(\Delta>0)=\QfiveBootValSecondP$; OOF $\Delta=\QfiveBootOofSecondDelta$, CI
+\QfiveBootOofSecondCI, $P(\Delta>0)=\QfiveBootOofSecondP$. Gradient boosting minus Logistic Regression: validation
+$\Delta=\QfiveBootValLrDelta$, CI \QfiveBootValLrCI, $P(\Delta>0)=\QfiveBootValLrP$; OOF $\Delta=\QfiveBootOofLrDelta$,
+CI \QfiveBootOofLrCI, $P(\Delta>0)=\QfiveBootOofLrP$.
+\input{\tablepath/q5c_paired_bootstrap.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q5c_paired_bootstrap.pdf}
+  \caption{Q5c: bootstrap distributions of $\Delta$Macro-F1 at the OOF thresholds.}
+\end{figure}
+
+\InterpQfiveBoot
+
+% =====================================================================
+\section{Final Model-Selection Rationale and Test-Set Evaluation}
+% =====================================================================
+\label{sec:final}
+\subsection{Q3: frozen selection and single test evaluation}
+Test RMSE (USD) / $R^2$ on the Q3 test split ($n=\QthreeNTest$), evaluated once after freezing:
+Dummy \QthreeTestRmseDummy\ / \QthreeTestRtwoDummy;
+OLS \QthreeTestRmseOLS\ / \QthreeTestRtwoOLS;
+Ridge \QthreeTestRmseRidge\ / \QthreeTestRtwoRidge;
+Lasso \QthreeTestRmseLasso\ / \QthreeTestRtwoLasso;
+decision tree \QthreeTestRmseTree\ / \QthreeTestRtwoTree;
+random forest \QthreeTestRmseRF\ / \QthreeTestRtwoRF. Selected model: \QthreeSelected.
+
+\input{\tablepath/q3f_test_results.tex}
+
+\InterpQthreeTest
+
+\subsection{Q5e: frozen selection and single test evaluation (classification)}
+The selection rule, all hyperparameters and OOF thresholds were frozen in
+\texttt{outputs/models/q5\_frozen\_selection.json} at \QfiveFrozenAt\ (SHA-256 prefix \texttt{\QfiveSha}, full hash
+in \texttt{q5\_frozen\_selection.sha256}) before the test split was loaded; the load time is recorded in
+\texttt{outputs/models/q5\_test\_split\_loaded.txt} and \texttt{q5\_test\_results.json}. Selected model: \QfiveWinner.
+Test Macro-F1 of the selected model at its OOF threshold: \QfiveTestFoneThr\ (bootstrap 95\,\% CI \QfiveTestCI);
+at 0.5: \QfiveTestFoneHalf\ (CI \QfiveTestCIHalf); accuracy at the OOF threshold \QfiveTestAcc; ROC-AUC
+\QfiveTestAUC. No model or threshold was changed after the test evaluation. The same evaluation code was first run on
+the validation split (\texttt{outputs/tables/q5e\_val\_*}).
+\input{\tablepath/q5e_test_results.tex}
+\input{\tablepath/q5e_test_bootstrap_ci.tex}
+\input{\tablepath/q5e_test_per_class.tex}
+\input{\tablepath/q5e_test_confusion.tex}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{q5e_test_confusion.pdf}
+  \caption{Q5e: test-split confusion matrices of all frozen candidates at the OOF threshold (top) and at 0.5
+  (bottom).}
+\end{figure}
+
+\InterpQfiveTest
+
+% =====================================================================
+\section{LLM Usage Disclosure}
+% =====================================================================
+Claude Code (Anthropic, model Claude Opus 5.5, \texttt{claude-opus-5-5}) was used to write the project
+scaffolding, the source code of Q1--Q5, the figures and tables generated by that code, and the factual parts of
+this report (measured numbers and descriptions of what was done; no interpretation). Every contribution is logged with date, question, files and description in
+\texttt{LLM\_USAGE\_RECORD.md} in the repository. All reported numbers are produced by the code in the repository.
+% TODO: student statement on verification and own contributions
+
+% =====================================================================
+\section{References and Reproducibility Appendix}
+% =====================================================================
+\subsection*{Reproduction}
+\begin{verbatim}
+python -m venv .venv
+.venv\Scripts\activate            (Linux/macOS: source .venv/bin/activate)
+pip install -r requirements.txt
+python scripts/run_q1.py --fresh
+python scripts/run_q2.py
+python scripts/run_q3.py
+python scripts/run_q4.py
+python scripts/run_q4.py --extend
+python scripts/run_q5.py            (single test load; refuses a rerun)
+python scripts/make_interpretation_tables.py
+python scripts/fix_table_layout.py
+\end{verbatim}
+Repository: \url{https://github.com/kbarisozkan/Take-Home-Midterm}.
+
+\begin{thebibliography}{9}
+\bibitem{kohavi1996} R.~Kohavi. Scaling up the accuracy of Naive-Bayes classifiers: a decision-tree hybrid.
+  In \emph{Proc. KDD}, 1996.
+\bibitem{uci_adult} B.~Becker and R.~Kohavi. Adult [dataset]. UCI Machine Learning Repository, 1996.
+  \url{https://doi.org/10.24432/C5XW20}.
+\bibitem{openml} J.~Vanschoren, J.~N. van Rijn, B.~Bischl and L.~Torgo. OpenML: networked science in machine
+  learning. \emph{SIGKDD Explorations}, 15(2):49--60, 2013.
+\bibitem{pace1997} R.~K. Pace and R.~Barry. Sparse spatial autoregressions. \emph{Statistics \& Probability
+  Letters}, 33(3):291--297, 1997.
+\bibitem{sklearn} F.~Pedregosa et~al. Scikit-learn: machine learning in Python. \emph{JMLR}, 12:2825--2830, 2011.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,36 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1c checks that fitted preprocessing statistics come from the training split.}
+\label{tab:q1c_fit_checks}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.55\linewidth}r}
+\toprule
+Family & Check & Max |difference| \\
+\midrule
+linear & [num] numeric imputer medians == training-split medians & 0 \\
+linear & scaler mean == training-split mean & 0 \\
+linear & scaled numeric columns: max |mean| on train ($\approx$0 expected) & 1.61e-16 \\
+linear & scaled numeric columns: max |mean| on validation (not forced to 0) & 0.024 \\
+linear & encoder categories == observed training levels (count difference) & 0 \\
+knn & [num] numeric imputer medians == training-split medians & 0 \\
+knn & scaler mean == training-split mean & 0 \\
+knn & scaled numeric columns: max |mean| on train ($\approx$0 expected) & 1.61e-16 \\
+knn & scaled numeric columns: max |mean| on validation (not forced to 0) & 0.024 \\
+knn & encoder categories == observed training levels (count difference) & 0 \\
+tree & [num] numeric imputer medians == training-split medians & 0 \\
+tree & encoder categories == observed training levels (count difference) & 0 \\
+nb\_gaussian & [num] numeric imputer medians == training-split medians & 0 \\
+nb\_gaussian & scaler mean == training-split mean & 0 \\
+nb\_gaussian & scaled numeric columns: max |mean| on train ($\approx$0 expected) & 1.61e-16 \\
+nb\_gaussian & scaled numeric columns: max |mean| on validation (not forced to 0) & 0.024 \\
+nb\_gaussian & encoder categories == observed training levels (count difference) & 0 \\
+nb\_discrete & [num] numeric imputer medians == training-split medians & 0 \\
+nb\_discrete & [num\_zi] numeric imputer medians == training-split medians & 0 \\
+nb\_discrete & encoder categories == observed training levels (count difference) & 0 \\
+nb\_categorical & [num] numeric imputer medians == training-split medians & 0 \\
+nb\_categorical & [num\_zi] numeric imputer medians == training-split medians & 0 \\
+nb\_categorical & encoder categories == observed training levels (count difference) & 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,6 @@
+﻿Model,Selected hyperparameters,CV Macro-F1,Val Macro-F1 @0.5,OOF t,Val Macro-F1 @OOF t,Val Accuracy,Val ROC-AUC,Val PR-AUC,Grid search (s),Train time (s),Inference (ms / 1000 rows)
+Decision tree,"ccp_alpha=0.0003, criterion=entropy, max_depth=None, min_samples_leaf=1",0.7950 ± 0.0025,0.7987,0.44,0.7998,0.8615,0.9120,0.7881,760.7,0.73,4.4
+Random forest,"max_depth=20, max_features=0.5, n_estimators=200",0.7948 ± 0.0081,0.8039,0.45,0.8068,0.8673,0.9164,0.8080,1127.6,24.73,151.1
+AdaBoost,"base_max_depth=3, learning_rate=1, n_estimators=778",0.8055 ± 0.0082,0.8149,0.49,0.8164,0.8727,0.9266,0.8268,2198.2,128.65,370.2
+Gradient boosting,"learning_rate=0.05, max_depth=5, n_estimators=505",0.8131 ± 0.0053,0.8210,0.39,0.8215,0.8771,0.9308,0.8335,3632.6,101.21,21.5
+Naive Bayes (Q2 reference),"CategoricalNB, 120 bins, alpha=1e-08",0.7960 ± 0.0050,0.8021,0.74,0.8091,0.8447,0.9222,0.8114,0.9,0.17,3.2

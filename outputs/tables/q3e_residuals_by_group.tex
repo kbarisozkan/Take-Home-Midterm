@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3e validation residuals (actual − predicted, USD) by group for the selected model (Random forest) and OLS. Region cells: 2° latitude $\times$ 2--3° longitude.}\label{tab:q3e_residuals_by_group}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Grouping & Level & n & Mean residual, selected (USD) & MAE, selected (USD) & RMSE, selected (USD) & Mean residual, OLS (USD) & MAE, OLS (USD) \\
+\midrule
+capped target & no & 3921 & -4,073 & 31,864 & 46,232 & -5,699 & 48,850 \\
+capped target & yes (= 500,001 USD) & 207 & 69,188 & 69,188 & 93,078 & 92,548 & 138,263 \\
+region (lat $\times$ long) & (32, 34] $\times$ (-116, -114] & 29 & -35,734 & 35,850 & 44,688 & -19,640 & 38,859 \\
+region (lat $\times$ long) & (32, 34] $\times$ (-118, -116] & 733 & -916 & 33,991 & 48,066 & -3,430 & 47,705 \\
+region (lat $\times$ long) & (32, 34] $\times$ (-120, -118] & 499 & -2,842 & 28,754 & 41,130 & -10,233 & 52,371 \\
+region (lat $\times$ long) & (34, 36] $\times$ (-118, -116] & 239 & -14,670 & 24,213 & 32,624 & -17,598 & 35,269 \\
+region (lat $\times$ long) & (34, 36] $\times$ (-120, -118] & 803 & 7,307 & 39,335 & 57,487 & 19,621 & 64,153 \\
+region (lat $\times$ long) & (34, 36] $\times$ (-122, -120] & 69 & 7,034 & 34,529 & 46,510 & -56,596 & 69,692 \\
+region (lat $\times$ long) & (36, 38] $\times$ (-120, -118] & 166 & -14,870 & 24,610 & 38,216 & -28,448 & 41,161 \\
+region (lat $\times$ long) & (36, 38] $\times$ (-122, -120] & 398 & -2,149 & 32,337 & 48,765 & -17,010 & 47,176 \\
+region (lat $\times$ long) & (36, 38] $\times$ (-125, -122] & 572 & 9,730 & 46,607 & 66,377 & 15,782 & 71,021 \\
+region (lat $\times$ long) & (38, 40] $\times$ (-122, -120] & 337 & -7,147 & 23,457 & 35,615 & 6,958 & 39,087 \\
+region (lat $\times$ long) & (38, 40] $\times$ (-125, -122] & 172 & 726 & 31,745 & 42,080 & -19,768 & 46,239 \\
+region (lat $\times$ long) & (40, 42] $\times$ (-125, -122] & 85 & -7,326 & 16,130 & 20,437 & 2,285 & 42,010 \\
+region (lat $\times$ long) & cells with $<$ 20 rows (pooled) & 26 & -27,138 & 32,677 & 41,383 & 26,326 & 86,529 \\
+MedInc ($\times$10k USD) & (0k, 20k] USD & 473 & -1,882 & 25,499 & 46,286 & -1,956 & 44,234 \\
+MedInc ($\times$10k USD) & (20k, 30k] USD & 1004 & -2,526 & 28,512 & 44,175 & -3,271 & 46,663 \\
+MedInc ($\times$10k USD) & (30k, 40k] USD & 1020 & -2,901 & 32,418 & 48,187 & -4,331 & 51,353 \\
+MedInc ($\times$10k USD) & (40k, 50k] USD & 679 & 1,954 & 36,594 & 51,413 & -2,345 & 59,469 \\
+MedInc ($\times$10k USD) & (50k, 60k] USD & 466 & 241 & 42,442 & 57,495 & 641 & 59,708 \\
+MedInc ($\times$10k USD) & (60k, 80k] USD & 339 & 2,390 & 45,241 & 57,293 & 25,030 & 62,075 \\
+MedInc ($\times$10k USD) & (80k, 160k] USD & 147 & 16,917 & 37,711 & 51,173 & -11,911 & 73,205 \\
+all rows & all & 4128 & -400 & 33,735 & 49,645 & -772 & 53,333 \\
+\bottomrule
+\end{tabular}}
+\end{table}

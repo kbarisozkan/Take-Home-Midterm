@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3d bootstrap (200 resamples of the training rows, seed 42) of the correlated-pair coefficients (USD per 1 SD); last column: correlation across resamples with the partner feature's coefficient.}
+\label{tab:q3d_pair_bootstrap}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Model & Feature & Full-data coef & Bootstrap mean & Bootstrap SD & 2.5\% & 97.5\% & Sign differs from full fit (\%) & Exactly zero (\%) & Corr. with partner coef \\
+\midrule
+OLS & AveRooms & -28,039.18 & -27,689.97 & 3,114.21 & -34,235.15 & -21,845.69 & 0.00 & 0.00 & -0.92 \\
+OLS & AveBedrms & 31,208.69 & 30,856.06 & 3,165.30 & 24,914.75 & 37,755.79 & 0.00 & 0.00 & -0.92 \\
+OLS & Latitude & -88,821.33 & -89,222.34 & 2,334.98 & -93,362.43 & -85,144.77 & 0.00 & 0.00 & 0.89 \\
+OLS & Longitude & -86,190.74 & -86,327.05 & 2,214.41 & -90,379.21 & -82,213.36 & 0.00 & 0.00 & 0.89 \\
+Ridge & AveRooms & -28,029.99 & -27,680.88 & 3,111.36 & -34,220.73 & -21,838.20 & 0.00 & 0.00 & -0.92 \\
+Ridge & AveBedrms & 31,195.04 & 30,842.44 & 3,162.61 & 24,905.09 & 37,736.60 & 0.00 & 0.00 & -0.92 \\
+Ridge & Latitude & -88,762.81 & -89,163.34 & 2,332.30 & -93,297.68 & -85,091.64 & 0.00 & 0.00 & 0.89 \\
+Ridge & Longitude & -86,131.71 & -86,267.57 & 2,212.00 & -90,316.34 & -82,157.50 & 0.00 & 0.00 & 0.89 \\
+Lasso & AveRooms & -27,477.24 & -27,125.82 & 3,075.64 & -33,587.23 & -21,274.06 & 0.00 & 0.00 & -0.92 \\
+Lasso & AveBedrms & 30,639.86 & 30,282.41 & 3,115.49 & 24,407.53 & 37,084.85 & 0.00 & 0.00 & -0.92 \\
+Lasso & Latitude & -88,173.28 & -88,579.03 & 2,326.15 & -92,689.39 & -84,534.29 & 0.00 & 0.00 & 0.89 \\
+Lasso & Longitude & -85,509.84 & -85,649.35 & 2,204.57 & -89,689.21 & -81,528.16 & 0.00 & 0.00 & 0.89 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3f single final evaluation on the Q3 test split (n=4128) of all frozen models (refitted on the training split; selection frozen beforehand). Validation values repeated for reference.}
+\label{tab:q3f_test_results}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Test MAE (USD) & Test RMSE (USD) & Test R² & Val RMSE (USD) & Val R² \\
+\midrule
+Dummy (mean) & 90,530 & 114,481 & -0.0001 & 117,190 & -0.0002 \\
+OLS & 53,330 & 74,953 & 0.5713 & 72,784 & 0.6142 \\
+Ridge & 53,330 & 74,950 & 0.5713 & 72,783 & 0.6142 \\
+Lasso & 53,321 & 74,889 & 0.5720 & 72,765 & 0.6144 \\
+Decision tree & 41,122 & 60,933 & 0.7167 & 61,753 & 0.7223 \\
+Random forest (selected) & 33,563 & 50,433 & 0.8059 & 49,645 & 0.8205 \\
+\bottomrule
+\end{tabular}}
+\end{table}

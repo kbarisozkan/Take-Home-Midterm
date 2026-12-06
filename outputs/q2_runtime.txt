@@ -1,0 +1,5 @@
+Q2a/b tuning: 613.1 s
+Q2c validation+OOF: 20.9 s
+Q2d imbalance: 51.6 s
+Q2e errors: 1.5 s
+total: 687.1 s

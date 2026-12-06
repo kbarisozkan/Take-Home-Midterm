@@ -1,0 +1,671 @@
+{
+  "_meta": {
+    "created": "2026-12-06T00:30:01",
+    "seed": 42,
+    "split": "data/splits/{train,val}_idx.csv (test split not loaded)",
+    "cv": "data/splits/train_cv5_folds.csv (PredefinedSplit)",
+    "selection_metric": "f1_macro",
+    "preprocessing": "tree family (src/preprocessing.py), dense output",
+    "rebuild": "src.q4_models.build_from_config(cfg)"
+  },
+  "tree": {
+    "key": "tree",
+    "display_name": "Decision tree",
+    "prep_family": "tree",
+    "prep_kwargs": {
+      "dense": true
+    },
+    "estimator": "DecisionTreeClassifier",
+    "params": {
+      "ccp_alpha": 0.0003,
+      "criterion": "entropy",
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    "selection": "max mean 5-fold CV Macro-F1 on the training split (GridSearchCV, refit on full training split)",
+    "cv": {
+      "macro_f1_mean": 0.7949834672938271,
+      "macro_f1_std": 0.0025145648945967955,
+      "macro_f1_folds": [
+        0.7957842967550286,
+        0.7909484923489514,
+        0.793886786689629,
+        0.7957149876003751,
+        0.7985827730751512
+      ],
+      "accuracy_mean": 0.8594389535036072,
+      "balanced_accuracy_mean": 0.7789213724944635,
+      "roc_auc_mean": 0.905912183078754,
+      "pr_auc_mean": 0.7775378688829692,
+      "mean_fit_time_s": 1.0123327732086183,
+      "n_candidates": 504,
+      "search_time_s": 760.6630292999989,
+      "refit_time_s": 0.7315447330474854
+    },
+    "timing": {
+      "refit_train_s": 0.7315447330474854,
+      "predict_val_s": 0.043326600000000326,
+      "predict_val_ms_per_1000_rows": 4.435111065615756
+    },
+    "validation": {
+      "Accuracy": 0.8615006653700481,
+      "Macro-F1": 0.7987151229128571,
+      "Balanced accuracy": 0.7832760575070483,
+      "ROC-AUC": 0.9120251253642786,
+      "PR-AUC": 0.788086918373294,
+      "P(<=50K)": 0.8900295136661106,
+      "R(<=50K)": 0.9332615715823466,
+      "F1(<=50K)": 0.9111330049261084,
+      "P(>50K)": 0.7489878542510121,
+      "R(>50K)": 0.6332905434317501,
+      "F1(>50K)": 0.6862972408996059,
+      "TN": 6936,
+      "FP": 496,
+      "FN": 857,
+      "TP": 1480,
+      "FPR": 0.06673842841765339,
+      "FNR": 0.3667094565682499
+    },
+    "threshold": {
+      "default": 0.5,
+      "oof_macro_f1": 0.44,
+      "oof_macro_f1_at_t": 0.8001262565941467,
+      "rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only"
+    },
+    "validation_at_oof_threshold": {
+      "Accuracy": 0.8585320913092436,
+      "Macro-F1": 0.7998069060663702,
+      "Balanced accuracy": 0.7912987898149901,
+      "ROC-AUC": 0.9120251253642786,
+      "PR-AUC": 0.788086918373294,
+      "P(<=50K)": 0.8965652857891977,
+      "R(<=50K)": 0.9202099031216362,
+      "F1(<=50K)": 0.9082337317397078,
+      "P(>50K)": 0.7230266230733302,
+      "R(>50K)": 0.6623876765083441,
+      "F1(>50K)": 0.6913800803930326,
+      "TN": 6839,
+      "FP": 593,
+      "FN": 789,
+      "TP": 1548,
+      "FPR": 0.07979009687836383,
+      "FNR": 0.337612323491656
+    },
+    "grid_boundary": [
+      {
+        "Model": "Decision tree",
+        "Hyperparameter": "criterion",
+        "Selected": "entropy",
+        "Original grid": "gini, entropy, log_loss",
+        "Extension": "\u2013",
+        "At boundary (original \u222a extension)": "n/a (categorical)"
+      },
+      {
+        "Model": "Decision tree",
+        "Hyperparameter": "max_depth",
+        "Selected": "None",
+        "Original grid": "4, 6, 8, 10, 12, 16, None",
+        "Extension": "\u2013",
+        "At boundary (original \u222a extension)": "upper edge"
+      },
+      {
+        "Model": "Decision tree",
+        "Hyperparameter": "min_samples_leaf",
+        "Selected": "1",
+        "Original grid": "1, 5, 10, 20, 50, 100",
+        "Extension": "\u2013",
+        "At boundary (original \u222a extension)": "lower edge"
+      },
+      {
+        "Model": "Decision tree",
+        "Hyperparameter": "ccp_alpha",
+        "Selected": "0.0003",
+        "Original grid": "0, 0.0001, 0.0003, 0.001",
+        "Extension": "\u2013",
+        "At boundary (original \u222a extension)": "no (interior)"
+      }
+    ]
+  },
+  "rf": {
+    "key": "rf",
+    "display_name": "Random forest",
+    "prep_family": "tree",
+    "prep_kwargs": {
+      "dense": true
+    },
+    "estimator": "RandomForestClassifier",
+    "params": {
+      "max_depth": 20,
+      "max_features": 0.5,
+      "n_estimators": 200
+    },
+    "selection": "max mean 5-fold CV Macro-F1 on the training split (GridSearchCV, refit on full training split)",
+    "cv": {
+      "macro_f1_mean": 0.7947947554651261,
+      "macro_f1_std": 0.008074501606766772,
+      "macro_f1_folds": [
+        0.7891044592796854,
+        0.7923413276238507,
+        0.7890664363348449,
+        0.8106346714557588,
+        0.7928268826314906
+      ],
+      "accuracy_mean": 0.8604627103553133,
+      "balanced_accuracy_mean": 0.7767587671377058,
+      "roc_auc_mean": 0.9108574827531205,
+      "pr_auc_mean": 0.7939470529258517,
+      "mean_fit_time_s": 39.880538654327395,
+      "n_candidates": 36,
+      "search_time_s": 1127.6187272999996,
+      "refit_time_s": 24.727084398269653
+    },
+    "timing": {
+      "refit_train_s": 24.727084398269653,
+      "predict_val_s": 1.4765720999985206,
+      "predict_val_ms_per_1000_rows": 151.14874603321942
+    },
+    "validation": {
+      "Accuracy": 0.8673354488688709,
+      "Macro-F1": 0.8038727551973017,
+      "Balanced accuracy": 0.7838840230153477,
+      "ROC-AUC": 0.9163545514130571,
+      "PR-AUC": 0.8080470271455733,
+      "P(<=50K)": 0.8886496072966811,
+      "R(<=50K)": 0.9438912809472552,
+      "F1(<=50K)": 0.9154378180869112,
+      "P(>50K)": 0.7776,
+      "R(>50K)": 0.6238767650834403,
+      "F1(>50K)": 0.6923076923076923,
+      "TN": 7015,
+      "FP": 417,
+      "FN": 879,
+      "TP": 1458,
+      "FPR": 0.056108719052744886,
+      "FNR": 0.3761232349165597
+    },
+    "threshold": {
+      "default": 0.5,
+      "oof_macro_f1": 0.45,
+      "oof_macro_f1_at_t": 0.7986382266128033,
+      "rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only"
+    },
+    "validation_at_oof_threshold": {
+      "Accuracy": 0.8637526870713481,
+      "Macro-F1": 0.8068000531047521,
+      "Balanced accuracy": 0.7975166829949983,
+      "ROC-AUC": 0.9163545514130571,
+      "PR-AUC": 0.8080470271455733,
+      "P(<=50K)": 0.8992278497578851,
+      "R(<=50K)": 0.9245156081808397,
+      "F1(<=50K)": 0.9116964108007696,
+      "P(>50K)": 0.7363721804511278,
+      "R(>50K)": 0.670517757809157,
+      "F1(>50K)": 0.7019036954087347,
+      "TN": 6871,
+      "FP": 561,
+      "FN": 770,
+      "TP": 1567,
+      "FPR": 0.07548439181916039,
+      "FNR": 0.329482242190843
+    },
+    "grid_boundary": [
+      {
+        "Model": "Random forest",
+        "Hyperparameter": "n_estimators",
+        "Selected": "200",
+        "Original grid": "50, 100, 200, 500",
+        "Extension": "200",
+        "At boundary (original \u222a extension)": "no (interior)"
+      },
+      {
+        "Model": "Random forest",
+        "Hyperparameter": "max_depth",
+        "Selected": "20",
+        "Original grid": "10, 20, None",
+        "Extension": "20, None",
+        "At boundary (original \u222a extension)": "no (interior)"
+      },
+      {
+        "Model": "Random forest",
+        "Hyperparameter": "max_features",
+        "Selected": "0.5",
+        "Original grid": "sqrt, 0.25, 0.5",
+        "Extension": "0.75, 1",
+        "At boundary (original \u222a extension)": "no (interior)"
+      }
+    ],
+    "grid_extension": {
+      "grid": "max_features \u2208 {0.75, 1}; max_depth \u2208 {20, None}; n_estimators \u2208 {200}",
+      "kind": "grid",
+      "best_params": {
+        "max_features": 1.0,
+        "max_depth": 20,
+        "n_estimators": 200
+      },
+      "cv_macro_f1_mean": 0.792590267315569,
+      "cv_macro_f1_std": 0.008150717067763224,
+      "cv_macro_f1_folds": [
+        0.7880388750434234,
+        0.789578163667517,
+        0.787427723236948,
+        0.8088212935777097,
+        0.7890852810522475
+      ],
+      "n_candidates": 4,
+      "search_time_s": 332.56945509999787,
+      "adopted": false
+    }
+  },
+  "ada": {
+    "key": "ada",
+    "display_name": "AdaBoost",
+    "prep_family": "tree",
+    "prep_kwargs": {
+      "dense": true
+    },
+    "estimator": "AdaBoostClassifier",
+    "params": {
+      "estimator__max_depth": 3,
+      "learning_rate": 1.0,
+      "n_estimators": 778
+    },
+    "selection": "max mean 5-fold CV Macro-F1 on the training split over the original grid and the targeted extension (q4_grid_extension); refit on the full training split",
+    "cv": {
+      "macro_f1_mean": 0.8054708173291235,
+      "macro_f1_std": 0.008214194586942844,
+      "macro_f1_folds": [
+        0.7968809565066712,
+        0.8032687110782908,
+        0.8024834033041678,
+        0.8211602143617003,
+        0.8035608013947875
+      ],
+      "accuracy_mean": 0.8654449583729553,
+      "balanced_accuracy_mean": 0.7910808028610665,
+      "roc_auc_mean": 0.9207245470265691,
+      "pr_auc_mean": 0.810684066469768,
+      "mean_fit_time_s": 169.17109270095824,
+      "n_candidates": 1632,
+      "search_time_s": 2198.171297699997,
+      "refit_time_s": 128.64524480000182
+    },
+    "timing": {
+      "refit_train_s": 128.64524480000182,
+      "predict_val_s": 3.616907399999036,
+      "predict_val_ms_per_1000_rows": 370.24336165411364
+    },
+    "validation": {
+      "Accuracy": 0.8726584092537619,
+      "Macro-F1": 0.8149002158450283,
+      "Balanced accuracy": 0.7985295462197725,
+      "ROC-AUC": 0.9265673298410511,
+      "PR-AUC": 0.8267854949984577,
+      "P(<=50K)": 0.896972029766487,
+      "R(<=50K)": 0.9406620021528526,
+      "F1(<=50K)": 0.9182976487587022,
+      "P(>50K)": 0.7767088607594936,
+      "R(>50K)": 0.6563970902866924,
+      "F1(>50K)": 0.7115027829313544,
+      "TN": 6991,
+      "FP": 441,
+      "FN": 803,
+      "TP": 1534,
+      "FPR": 0.059337997847147474,
+      "FNR": 0.34360290971330765
+    },
+    "threshold": {
+      "default": 0.5,
+      "oof_macro_f1": 0.49,
+      "oof_macro_f1_at_t": 0.8102171836658947,
+      "rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only"
+    },
+    "validation_at_oof_threshold": {
+      "Accuracy": 0.8617053946156208,
+      "Macro-F1": 0.8163692295105838,
+      "Balanced accuracy": 0.827705816432704,
+      "ROC-AUC": 0.9265673298410511,
+      "PR-AUC": 0.8267854949984577,
+      "P(<=50K)": 0.9228201919065498,
+      "R(<=50K)": 0.8928955866523143,
+      "F1(<=50K)": 0.9076112972714218,
+      "P(>50K)": 0.691233514352211,
+      "R(>50K)": 0.7625160462130937,
+      "F1(>50K)": 0.7251271617497457,
+      "TN": 6636,
+      "FP": 796,
+      "FN": 555,
+      "TP": 1782,
+      "FPR": 0.10710441334768568,
+      "FNR": 0.2374839537869063
+    },
+    "grid_boundary": [
+      {
+        "Model": "AdaBoost",
+        "Hyperparameter": "base tree max_depth",
+        "Selected": "3",
+        "Original grid": "1, 2",
+        "Extension": "3",
+        "At boundary (original \u222a extension)": "upper edge"
+      },
+      {
+        "Model": "AdaBoost",
+        "Hyperparameter": "n_estimators",
+        "Selected": "778",
+        "Original grid": "50, 100, 200, 400",
+        "Extension": "staged 1\u2013800",
+        "At boundary (original \u222a extension)": "no (interior)"
+      },
+      {
+        "Model": "AdaBoost",
+        "Hyperparameter": "learning_rate",
+        "Selected": "1",
+        "Original grid": "0.05, 0.1, 0.5, 1",
+        "Extension": "1, 1.5",
+        "At boundary (original \u222a extension)": "no (interior)"
+      }
+    ],
+    "original_grid_selection": {
+      "params": {
+        "estimator__max_depth": 2,
+        "learning_rate": 1.0,
+        "n_estimators": 400
+      },
+      "cv": {
+        "macro_f1_mean": 0.7932389014851579,
+        "macro_f1_std": 0.004373174550967497,
+        "macro_f1_folds": [
+          0.7902976522525798,
+          0.7917775062436692,
+          0.7905803135860302,
+          0.8019094624299529,
+          0.7916295729135575
+        ],
+        "accuracy_mean": 0.8609404445303687,
+        "balanced_accuracy_mean": 0.7726746258421608,
+        "roc_auc_mean": 0.916280068698984,
+        "pr_auc_mean": 0.8011893503529324,
+        "mean_fit_time_s": 65.5953471660614,
+        "n_candidates": 32,
+        "search_time_s": 1221.8024860999994,
+        "refit_time_s": 47.56904888153076
+      }
+    },
+    "grid_extension": {
+      "grid": "base tree max_depth \u2208 {3}; learning_rate \u2208 {1, 1.5}; n_estimators: staged 1\u2013800",
+      "kind": "staged",
+      "best_params": {
+        "estimator__max_depth": 3,
+        "learning_rate": 1.0,
+        "n_estimators": 778
+      },
+      "cv_macro_f1_mean": 0.8054708173291235,
+      "cv_macro_f1_std": 0.008214194586942844,
+      "cv_macro_f1_folds": [
+        0.7968809565066712,
+        0.8032687110782908,
+        0.8024834033041678,
+        0.8211602143617003,
+        0.8035608013947875
+      ],
+      "n_candidates": 1600,
+      "search_time_s": 680.4648678999984,
+      "adopted": true,
+      "selection": "argmax mean 5-fold CV Macro-F1 over combinations \u00d7 stages (staged_predict)",
+      "cross_validate_vs_staged_max_abs_diff": 0.0
+    }
+  },
+  "gb": {
+    "key": "gb",
+    "display_name": "Gradient boosting",
+    "prep_family": "tree",
+    "prep_kwargs": {
+      "dense": true
+    },
+    "estimator": "GradientBoostingClassifier",
+    "params": {
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "n_estimators": 505
+    },
+    "selection": "max mean 5-fold CV Macro-F1 on the training split over the original grid and the targeted extension (q4_grid_extension); refit on the full training split",
+    "cv": {
+      "macro_f1_mean": 0.8131110074796297,
+      "macro_f1_std": 0.005266144107950549,
+      "macro_f1_folds": [
+        0.811132346432222,
+        0.8096875174404741,
+        0.813238596782641,
+        0.823134058649626,
+        0.8083625180931849
+      ],
+      "accuracy_mean": 0.8714850463496486,
+      "balanced_accuracy_mean": 0.7967604603390308,
+      "roc_auc_mean": 0.9268153412652931,
+      "pr_auc_mean": 0.8229694307590363,
+      "mean_fit_time_s": 138.0686580181122,
+      "n_candidates": 3227,
+      "search_time_s": 3632.579268499998,
+      "refit_time_s": 101.21034329999748
+    },
+    "timing": {
+      "refit_train_s": 101.21034329999748,
+      "predict_val_s": 0.21017510000092443,
+      "predict_val_ms_per_1000_rows": 21.51449483068118
+    },
+    "validation": {
+      "Accuracy": 0.8770600880335756,
+      "Macro-F1": 0.8210303814871529,
+      "Balanced accuracy": 0.803915880534648,
+      "ROC-AUC": 0.9308378852300222,
+      "PR-AUC": 0.8335375013581979,
+      "P(<=50K)": 0.8992695117262591,
+      "R(<=50K)": 0.9441603875134553,
+      "F1(<=50K)": 0.921168362323597,
+      "P(>50K)": 0.788911495422177,
+      "R(>50K)": 0.6636713735558408,
+      "F1(>50K)": 0.7208924006507088,
+      "TN": 7017,
+      "FP": 415,
+      "FN": 786,
+      "TP": 1551,
+      "FPR": 0.05583961248654467,
+      "FNR": 0.3363286264441592
+    },
+    "threshold": {
+      "default": 0.5,
+      "oof_macro_f1": 0.39,
+      "oof_macro_f1_at_t": 0.8178573243889833,
+      "rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only"
+    },
+    "validation_at_oof_threshold": {
+      "Accuracy": 0.8686661889650936,
+      "Macro-F1": 0.8215420961676385,
+      "Balanced accuracy": 0.8250936576061698,
+      "ROC-AUC": 0.9308378852300222,
+      "PR-AUC": 0.8335375013581979,
+      "P(<=50K)": 0.9179013184722034,
+      "R(<=50K)": 0.9086383207750269,
+      "F1(<=50K)": 0.9132463317330448,
+      "P(>50K)": 0.7184908789386402,
+      "R(>50K)": 0.7415489944373128,
+      "F1(>50K)": 0.7298378606022321,
+      "TN": 6753,
+      "FP": 679,
+      "FN": 604,
+      "TP": 1733,
+      "FPR": 0.09136167922497308,
+      "FNR": 0.2584510055626872
+    },
+    "grid_boundary": [
+      {
+        "Model": "Gradient boosting",
+        "Hyperparameter": "n_estimators",
+        "Selected": "505",
+        "Original grid": "100, 200, 400",
+        "Extension": "staged 1\u2013800",
+        "At boundary (original \u222a extension)": "no (interior)"
+      },
+      {
+        "Model": "Gradient boosting",
+        "Hyperparameter": "learning_rate",
+        "Selected": "0.05",
+        "Original grid": "0.05, 0.1, 0.2",
+        "Extension": "0.05, 0.1",
+        "At boundary (original \u222a extension)": "lower edge"
+      },
+      {
+        "Model": "Gradient boosting",
+        "Hyperparameter": "max_depth",
+        "Selected": "5",
+        "Original grid": "2, 3, 4",
+        "Extension": "5, 6",
+        "At boundary (original \u222a extension)": "no (interior)"
+      }
+    ],
+    "original_grid_selection": {
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 4,
+        "n_estimators": 400
+      },
+      "cv": {
+        "macro_f1_mean": 0.8119854265700418,
+        "macro_f1_std": 0.004349831448551009,
+        "macro_f1_folds": [
+          0.8101207280074012,
+          0.8090525728504263,
+          0.8118263459321614,
+          0.8203889866910072,
+          0.8085384993692133
+        ],
+        "accuracy_mean": 0.8709731999513182,
+        "balanced_accuracy_mean": 0.7951532225656577,
+        "roc_auc_mean": 0.9266251953438545,
+        "pr_auc_mean": 0.8195280790891137,
+        "mean_fit_time_s": 101.57965812683105,
+        "n_candidates": 27,
+        "search_time_s": 1625.523647599999,
+        "refit_time_s": 64.9231390953064
+      }
+    },
+    "grid_extension": {
+      "grid": "learning_rate \u2208 {0.05, 0.1}; max_depth \u2208 {5, 6}; n_estimators: staged 1\u2013800",
+      "kind": "staged",
+      "best_params": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 505
+      },
+      "cv_macro_f1_mean": 0.8131110074796297,
+      "cv_macro_f1_std": 0.005266144107950549,
+      "cv_macro_f1_folds": [
+        0.811132346432222,
+        0.8096875174404741,
+        0.813238596782641,
+        0.823134058649626,
+        0.8083625180931849
+      ],
+      "n_candidates": 3200,
+      "search_time_s": 1775.7362295999992,
+      "adopted": true,
+      "selection": "argmax mean 5-fold CV Macro-F1 over combinations \u00d7 stages (staged_predict)",
+      "cross_validate_vs_staged_max_abs_diff": 0.0
+    }
+  },
+  "ref": {
+    "family": "naive_bayes",
+    "display_name": "Naive Bayes (Q2 reference)",
+    "prep_family": "nb_categorical",
+    "prep_kwargs": {
+      "n_bins": 120
+    },
+    "representation": "Categorical: binned codes, 120 bins",
+    "estimator": "CategoricalNB",
+    "params": {
+      "alpha": 1e-08
+    },
+    "selection": "max mean 5-fold CV Macro-F1 on the training split (GridSearchCV, refit on full training split)",
+    "cv": {
+      "macro_f1_mean": 0.7960201074631523,
+      "macro_f1_std": 0.005000599089132518,
+      "macro_f1_folds": [
+        0.7927927536029393,
+        0.8028115419254612,
+        0.7918378800835438,
+        0.8013694428829081,
+        0.7912889188209087
+      ],
+      "accuracy_mean": 0.8384860881176144,
+      "balanced_accuracy_mean": 0.8248275993281566,
+      "roc_auc_mean": 0.9174665682244063,
+      "pr_auc_mean": 0.8017231215445151,
+      "mean_fit_time_s": 0.18871583938598632,
+      "n_candidates": 1,
+      "search_time_s": 0.9188953000011679,
+      "refit_time_s": 0.16988563537597656
+    },
+    "grid_boundary": [
+      {
+        "Hyperparameter": "alpha (CategoricalNB)",
+        "Selected": "1e-08",
+        "At grid boundary": "lower edge"
+      },
+      {
+        "Hyperparameter": "n_bins",
+        "Selected": "120",
+        "At grid boundary": "upper edge"
+      }
+    ],
+    "timing": {
+      "refit_train_s": 0.16988563537597656,
+      "predict_val_s": 0.0315984999997454,
+      "predict_val_ms_per_1000_rows": 3.2345685330888934
+    },
+    "validation": {
+      "Accuracy": 0.8447128672330843,
+      "Macro-F1": 0.8021269218258785,
+      "Balanced accuracy": 0.8279783775119491,
+      "ROC-AUC": 0.9221952117685587,
+      "PR-AUC": 0.811391093392715,
+      "P(<=50K)": 0.9305575775222011,
+      "R(<=50K)": 0.860064585575888,
+      "F1(<=50K)": 0.8939235018530173,
+      "P(>50K)": 0.6413793103448275,
+      "R(>50K)": 0.7958921694480102,
+      "F1(>50K)": 0.7103303417987398,
+      "TN": 6392,
+      "FP": 1040,
+      "FN": 477,
+      "TP": 1860,
+      "FPR": 0.13993541442411195,
+      "FNR": 0.20410783055198972
+    },
+    "threshold": {
+      "default": 0.5,
+      "oof_macro_f1": 0.74,
+      "oof_macro_f1_at_t": 0.802073672477596,
+      "rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only"
+    },
+    "validation_at_oof_threshold": {
+      "Accuracy": 0.8637526870713481,
+      "Macro-F1": 0.8091294353969483,
+      "Balanced accuracy": 0.8032369247832754,
+      "ROC-AUC": 0.9221952117685587,
+      "PR-AUC": 0.811391093392715,
+      "P(<=50K)": 0.9033452333730001,
+      "R(<=50K)": 0.9192680301399354,
+      "F1(<=50K)": 0.9112370790263421,
+      "P(>50K)": 0.7280145058930191,
+      "R(>50K)": 0.6872058194266153,
+      "F1(>50K)": 0.7070217917675545,
+      "TN": 6832,
+      "FP": 600,
+      "FN": 731,
+      "TP": 1606,
+      "FPR": 0.08073196986006459,
+      "FNR": 0.3127941805733847
+    },
+    "key": "ref",
+    "reference": "q2_final_configs.json:naive_bayes"
+  }
+}

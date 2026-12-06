@@ -1,0 +1,6 @@
+﻿Model,Estimator,Grid,Candidates,CV fits
+Decision tree,DecisionTreeClassifier,"criterion ∈ [gini, entropy, log_loss]; max_depth ∈ [4, 6, 8, 10, 12, 16, None]; min_samples_leaf ∈ [1, 5, 10, 20, 50, 100]; ccp_alpha ∈ [0, 0.0001, 0.0003, 0.001]",504,2520
+Random forest,RandomForestClassifier,"n_estimators ∈ [50, 100, 200, 500]; max_depth ∈ [10, 20, None]; max_features ∈ [sqrt, 0.25, 0.5]",36,180
+AdaBoost,AdaBoostClassifier,"base tree max_depth ∈ [1, 2]; n_estimators ∈ [50, 100, 200, 400]; learning_rate ∈ [0.05, 0.1, 0.5, 1]",32,160
+Gradient boosting,GradientBoostingClassifier,"n_estimators ∈ [100, 200, 400]; learning_rate ∈ [0.05, 0.1, 0.2]; max_depth ∈ [2, 3, 4]",27,135
+Naive Bayes (Q2 reference),CategoricalNB,fixed: configuration from q2_final_configs.json,1,5

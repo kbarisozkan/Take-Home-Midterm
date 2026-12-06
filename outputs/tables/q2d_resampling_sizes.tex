@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2d training-set size and class share after each intervention (CV fold 0 shown; held-out rows untouched).}
+\label{tab:q2d_resampling_sizes}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.35\linewidth}rr}
+\toprule
+Model & Intervention & Fold-0 training rows & Fold-0 training $>$50K share (\%) \\
+\midrule
+Logistic Regression & none & 23443 & 23.9300 \\
+Logistic Regression & class\_weight='balanced' / uniform NB prior & 23443 & 23.9300 \\
+Logistic Regression & random oversampling (training rows only) & 35668 & 50.0000 \\
+Naive Bayes & none & 23443 & 23.9300 \\
+Naive Bayes & class\_weight='balanced' / uniform NB prior & 23443 & 23.9300 \\
+Naive Bayes & random oversampling (training rows only) & 35668 & 50.0000 \\
+k-NN & none & 23443 & 23.9300 \\
+k-NN & random oversampling (training rows only) & 35668 & 50.0000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

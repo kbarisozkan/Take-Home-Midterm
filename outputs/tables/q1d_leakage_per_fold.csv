@@ -1,0 +1,36 @@
+﻿Scenario,Procedure,Status,Fold,ROC-AUC,PR-AUC,Accuracy,Macro-F1
+A: scaling + feature selection,"A0 in-fold preprocessing, all features",VALID,0,0.8977951176211201,0.7472098766678928,0.8437126770175738,0.7700666140387664
+A: scaling + feature selection,"A0 in-fold preprocessing, all features",VALID,1,0.9065763711485387,0.7655758195127185,0.8532673605186828,0.781753825540924
+A: scaling + feature selection,"A0 in-fold preprocessing, all features",VALID,2,0.9026226110202353,0.7516935265253109,0.8409827674458283,0.7677592106337242
+A: scaling + feature selection,"A0 in-fold preprocessing, all features",VALID,3,0.9121475775963535,0.7826226525244031,0.8597508957515783,0.7930735810993991
+A: scaling + feature selection,"A0 in-fold preprocessing, all features",VALID,4,0.9019872591164708,0.75471678425806,0.8491467576791809,0.775260737527115
+A: scaling + feature selection,A1 in-fold preprocessing + SelectKBest(k=10),VALID,0,0.888818806844399,0.7233417617896034,0.8331342774270603,0.7510841538961797
+A: scaling + feature selection,A1 in-fold preprocessing + SelectKBest(k=10),VALID,1,0.8917370711418555,0.7291301784129757,0.8426889609281693,0.7636734890230036
+A: scaling + feature selection,A1 in-fold preprocessing + SelectKBest(k=10),VALID,2,0.8938016334592653,0.726866557190556,0.8387647159187852,0.7603917333613319
+A: scaling + feature selection,A1 in-fold preprocessing + SelectKBest(k=10),VALID,3,0.8971902504319752,0.747354034048411,0.8438832963658078,0.7679983450006548
+A: scaling + feature selection,A1 in-fold preprocessing + SelectKBest(k=10),VALID,4,0.8901258792636808,0.7174181739136541,0.8382252559726963,0.7591304261862803
+A: scaling + feature selection,A2 preprocessing + SelectKBest(k=10) fitted on all rows,INVALID – demonstration only,0,0.8869101236950749,0.7183643864925625,0.8285275550247398,0.7424753015342211
+A: scaling + feature selection,A2 preprocessing + SelectKBest(k=10) fitted on all rows,INVALID – demonstration only,1,0.8917285973433202,0.7291342966803241,0.8425183415799352,0.7633470099440396
+A: scaling + feature selection,A2 preprocessing + SelectKBest(k=10) fitted on all rows,INVALID – demonstration only,2,0.8937742801028487,0.7267641657823751,0.8389353352670192,0.760575838237977
+A: scaling + feature selection,A2 preprocessing + SelectKBest(k=10) fitted on all rows,INVALID – demonstration only,3,0.8971899305096778,0.7473592750445808,0.8438832963658078,0.7679983450006548
+A: scaling + feature selection,A2 preprocessing + SelectKBest(k=10) fitted on all rows,INVALID – demonstration only,4,0.8901257192666505,0.7175179497582175,0.8382252559726963,0.7591304261862803
+B: pure-noise features (null control),B1 in-fold scaling + SelectKBest(k=20) of 2000 noise features,VALID,0,0.5004632609670938,0.23479361528896747,0.7606210544275721,0.4320186064541138
+B: pure-noise features (null control),B1 in-fold scaling + SelectKBest(k=20) of 2000 noise features,VALID,1,0.4933356772179848,0.24183920151570817,0.7606210544275721,0.4320186064541138
+B: pure-noise features (null control),B1 in-fold scaling + SelectKBest(k=20) of 2000 noise features,VALID,2,0.5024118941991369,0.24380562064636563,0.7607916737758061,0.4320736434108527
+B: pure-noise features (null control),B1 in-fold scaling + SelectKBest(k=20) of 2000 noise features,VALID,3,0.4892194983682363,0.2393827144624087,0.7607916737758061,0.4320736434108527
+B: pure-noise features (null control),B1 in-fold scaling + SelectKBest(k=20) of 2000 noise features,VALID,4,0.5030640231317307,0.2442683065884901,0.7607508532423208,0.43206047683659626
+B: pure-noise features (null control),B2 scaling + SelectKBest(k=20) fitted on all rows,INVALID – demonstration only,0,0.5300251463968609,0.2523061577079507,0.7606210544275721,0.4320186064541138
+B: pure-noise features (null control),B2 scaling + SelectKBest(k=20) fitted on all rows,INVALID – demonstration only,1,0.5421274094766486,0.2669501487221893,0.7606210544275721,0.4320186064541138
+B: pure-noise features (null control),B2 scaling + SelectKBest(k=20) fitted on all rows,INVALID – demonstration only,2,0.5479482743231324,0.2724838543344611,0.7607916737758061,0.4320736434108527
+B: pure-noise features (null control),B2 scaling + SelectKBest(k=20) fitted on all rows,INVALID – demonstration only,3,0.5494755033897367,0.2754227744251136,0.7607916737758061,0.4320736434108527
+B: pure-noise features (null control),B2 scaling + SelectKBest(k=20) fitted on all rows,INVALID – demonstration only,4,0.5509420945147259,0.273338937737178,0.7607508532423208,0.43206047683659626
+C: target-derived feature,C1 A0 + TargetEncoder(fnlwgt) fitted in-fold,VALID,0,0.8982554207528762,0.7482754852804673,0.8426889609281693,0.768428869930698
+C: target-derived feature,C1 A0 + TargetEncoder(fnlwgt) fitted in-fold,VALID,1,0.9063693226748936,0.7652273356413998,0.8524142637775124,0.7810566815248403
+C: target-derived feature,C1 A0 + TargetEncoder(fnlwgt) fitted in-fold,VALID,2,0.9035647821857029,0.7541244123026758,0.8416652448387647,0.7681060358000437
+C: target-derived feature,C1 A0 + TargetEncoder(fnlwgt) fitted in-fold,VALID,3,0.9124068746182926,0.7831280864422228,0.8599215150998123,0.7945544481534954
+C: target-derived feature,C1 A0 + TargetEncoder(fnlwgt) fitted in-fold,VALID,4,0.903230436043107,0.7569060100223788,0.85,0.7772450798417683
+C: target-derived feature,C2 A0 + mean target per fnlwgt value computed on all rows,INVALID – demonstration only,0,0.9890043670440225,0.9678071799848461,0.9455724279133254,0.9243558504731959
+C: target-derived feature,C2 A0 + mean target per fnlwgt value computed on all rows,INVALID – demonstration only,1,0.9867984614139989,0.9613250081528775,0.9445487118239209,0.9230874212961626
+C: target-derived feature,C2 A0 + mean target per fnlwgt value computed on all rows,INVALID – demonstration only,2,0.9886022082956492,0.9668383828700212,0.9477904794403685,0.9276019469491241
+C: target-derived feature,C2 A0 + mean target per fnlwgt value computed on all rows,INVALID – demonstration only,3,0.987636922744204,0.9644014366732556,0.9438662344309845,0.9223732516541188
+C: target-derived feature,C2 A0 + mean target per fnlwgt value computed on all rows,INVALID – demonstration only,4,0.9883941354048469,0.9659720277027508,0.9474402730375426,0.9275218918517786

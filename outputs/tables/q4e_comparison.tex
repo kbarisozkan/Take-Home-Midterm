@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4e comparison: 5-fold CV Macro-F1 (mean $\pm$ SD, training split) and validation metrics of each finalized model (refit on the training split; Accuracy/ROC-AUC/PR-AUC at threshold 0.5). Train time = single refit on the 29,304 training rows (single-threaded estimator, GridSearchCV refit_time_); inference = predict_proba on the 9,769 validation rows incl. preprocessing.}
+\label{tab:q4e_comparison}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.2\linewidth}llllllllll}
+\toprule
+Model & Selected hyperparameters & CV Macro-F1 & Val Macro-F1 @0.5 & OOF t & Val Macro-F1 @OOF t & Val Accuracy & Val ROC-AUC & Val PR-AUC & Grid search (s) & Train time (s) & Inference (ms / 1000 rows) \\
+\midrule
+Decision tree & ccp\_alpha=0.0003, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.7950 $\pm$ 0.0025 & 0.7987 & 0.44 & 0.7998 & 0.8615 & 0.9120 & 0.7881 & 760.7 & 0.73 & 4.4 \\
+Random forest & max\_depth=20, max\_features=0.5, n\_estimators=200 & 0.7948 $\pm$ 0.0081 & 0.8039 & 0.45 & 0.8068 & 0.8673 & 0.9164 & 0.8080 & 1127.6 & 24.73 & 151.1 \\
+AdaBoost & base\_max\_depth=3, learning\_rate=1, n\_estimators=778 & 0.8055 $\pm$ 0.0082 & 0.8149 & 0.49 & 0.8164 & 0.8727 & 0.9266 & 0.8268 & 2198.2 & 128.65 & 370.2 \\
+Gradient boosting & learning\_rate=0.05, max\_depth=5, n\_estimators=505 & 0.8131 $\pm$ 0.0053 & 0.8210 & 0.39 & 0.8215 & 0.8771 & 0.9308 & 0.8335 & 3632.6 & 101.21 & 21.5 \\
+Naive Bayes (Q2 reference) & CategoricalNB, 120 bins, alpha=1e-08 & 0.7960 $\pm$ 0.0050 & 0.8021 & 0.74 & 0.8091 & 0.8447 & 0.9222 & 0.8114 & 0.9 & 0.17 & 3.2 \\
+\bottomrule
+\end{tabular}}
+\end{table}

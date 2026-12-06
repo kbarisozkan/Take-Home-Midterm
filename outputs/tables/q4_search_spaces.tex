@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4 models and hyperparameter grids (GridSearchCV on the 5 saved folds of the training split, PredefinedSplit; refit on Macro-F1; tree preprocessing family). Base learners use random_state=42.}
+\label{tab:q4_search_spaces}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llp{0.5\linewidth}rr}
+\toprule
+Model & Estimator & Grid & Candidates & CV fits \\
+\midrule
+Decision tree & DecisionTreeClassifier & criterion $\in$ [gini, entropy, log\_loss]; max\_depth $\in$ [4, 6, 8, 10, 12, 16, None]; min\_samples\_leaf $\in$ [1, 5, 10, 20, 50, 100]; ccp\_alpha $\in$ [0, 0.0001, 0.0003, 0.001] & 504 & 2520 \\
+Random forest & RandomForestClassifier & n\_estimators $\in$ [50, 100, 200, 500]; max\_depth $\in$ [10, 20, None]; max\_features $\in$ [sqrt, 0.25, 0.5] & 36 & 180 \\
+AdaBoost & AdaBoostClassifier & base tree max\_depth $\in$ [1, 2]; n\_estimators $\in$ [50, 100, 200, 400]; learning\_rate $\in$ [0.05, 0.1, 0.5, 1] & 32 & 160 \\
+Gradient boosting & GradientBoostingClassifier & n\_estimators $\in$ [100, 200, 400]; learning\_rate $\in$ [0.05, 0.1, 0.2]; max\_depth $\in$ [2, 3, 4] & 27 & 135 \\
+Naive Bayes (Q2 reference) & CategoricalNB & fixed: configuration from q2\_final\_configs.json & 1 & 5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2c per-class precision, recall and F1 on the validation split (threshold 0.5).}
+\label{tab:q2c_per_class_report}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrr}
+\toprule
+Model & Class & Precision & Recall & F1 & Support \\
+\midrule
+Dummy (most frequent) & $<$=50K & 0.7608 & 1.0000 & 0.8641 & 7432 \\
+Dummy (most frequent) & $>$50K & 0.0000 & 0.0000 & 0.0000 & 2337 \\
+Logistic Regression & $<$=50K & 0.8805 & 0.9312 & 0.9052 & 7432 \\
+Logistic Regression & $>$50K & 0.7323 & 0.5982 & 0.6585 & 2337 \\
+Naive Bayes & $<$=50K & 0.9306 & 0.8601 & 0.8939 & 7432 \\
+Naive Bayes & $>$50K & 0.6414 & 0.7959 & 0.7103 & 2337 \\
+k-NN & $<$=50K & 0.8777 & 0.9228 & 0.8996 & 7432 \\
+k-NN & $>$50K & 0.7064 & 0.5909 & 0.6435 & 2337 \\
+\bottomrule
+\end{tabular}}
+\end{table}

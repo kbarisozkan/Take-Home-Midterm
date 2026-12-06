@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3e MAE, RMSE (USD) and R²: 5-fold CV on the Q3 training split (mean $\pm$ SD; best candidate of each grid) and validation split (model refitted on the training split).}
+\label{tab:q3e_metrics}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.2\linewidth}llllll}
+\toprule
+Model & Selected hyperparameters & CV MAE (USD) & CV RMSE (USD) & CV R² & Val MAE (USD) & Val RMSE (USD) & Val R² \\
+\midrule
+Dummy (mean) & -- & 90,935 $\pm$ 1,841 & 115,078 $\pm$ 2,182 & -0.0004 $\pm$ 0.0003 & 92,479 & 117,190 & -0.0002 \\
+OLS & -- & 52,712 $\pm$ 841 & 71,840 $\pm$ 1,769 & 0.6100 $\pm$ 0.0136 & 53,333 & 72,784 & 0.6142 \\
+Ridge & alpha=0.5623 & 52,711 $\pm$ 841 & 71,840 $\pm$ 1,769 & 0.6100 $\pm$ 0.0136 & 53,333 & 72,783 & 0.6142 \\
+Lasso & alpha=0.0005623 & 52,713 $\pm$ 839 & 71,839 $\pm$ 1,760 & 0.6100 $\pm$ 0.0136 & 53,331 & 72,765 & 0.6144 \\
+Decision tree & max\_depth=20, min\_samples\_leaf=20 & 42,019 $\pm$ 1,093 & 61,897 $\pm$ 1,230 & 0.7103 $\pm$ 0.0132 & 41,711 & 61,753 & 0.7223 \\
+Random forest & max\_depth=None, max\_features=0.33, min\_samples\_leaf=1 & 34,090 $\pm$ 612 & 50,453 $\pm$ 1,399 & 0.8077 $\pm$ 0.0056 & 33,735 & 49,645 & 0.8205 \\
+\bottomrule
+\end{tabular}}
+\end{table}

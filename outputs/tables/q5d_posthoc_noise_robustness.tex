@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q5d sensitivity (post-hoc, after test; frozen selection unchanged): base-weight scores with the relative validation Macro-F1 drop under 1σ Gaussian noise (OOF threshold, q5b_noise) as the robustness criterion; the other four criteria, the min-max normalization and the weights are those of q5d_criteria.}
+\label{tab:q5d_posthoc_noise_robustness}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & Rel. drop 1σ noise & n\_robu (noise) & Score (noise robustness) & Rank (noise) & Score (MCAR, frozen) & Rank (MCAR, frozen) \\
+\midrule
+DT & 17.6\% & 0.3050 & 0.5690 & 1 & 0.5080 & 3 \\
+LR & 14.4\% & 0.4670 & 0.5620 & 2 & 0.4830 & 4 \\
+GB & 22.6\% & 0.0440 & 0.5140 & 3 & 0.5890 & 2 \\
+NB & 23.5\% & 0.0000 & 0.5120 & 4 & 0.7120 & 1 \\
+AdaBoost & 19.8\% & 0.1920 & 0.4710 & 5 & 0.4330 & 6 \\
+RF & 19.8\% & 0.1880 & 0.4140 & 6 & 0.4770 & 5 \\
+kNN & 4.1\% & 1.0000 & 0.4030 & 7 & 0.3070 & 7 \\
+\bottomrule
+\end{tabular}}
+\end{table}

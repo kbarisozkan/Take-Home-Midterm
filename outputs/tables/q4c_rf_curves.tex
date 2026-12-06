@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4c random forest (max_depth=20, max_features=0.5): Macro-F1 versus n_estimators on the training folds, 5-fold CV, OOB (full training split) and validation.}
+\label{tab:q4c_rf_curves}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{rrrrrrrr}
+\toprule
+n\_estimators & Train-fold Macro-F1 & CV Macro-F1 & CV SD & Train (full split) & OOB Macro-F1 & Rows without OOB vote & Validation Macro-F1 \\
+\midrule
+10 & 0.9262 & 0.7830 & 0.0049 & 0.9192 & 0.7710 & 316 & 0.7927 \\
+25 & 0.9385 & 0.7885 & 0.0072 & 0.9297 & 0.7872 & 0 & 0.7994 \\
+50 & 0.9427 & 0.7917 & 0.0093 & 0.9332 & 0.7929 & 0 & 0.8012 \\
+100 & 0.9446 & 0.7926 & 0.0083 & 0.9352 & 0.7928 & 0 & 0.8039 \\
+150 & 0.9456 & 0.7929 & 0.0076 & 0.9369 & 0.7937 & 0 & 0.8046 \\
+200 & 0.9462 & 0.7948 & 0.0081 & 0.9372 & 0.7934 & 0 & 0.8039 \\
+300 & 0.9465 & 0.7948 & 0.0077 & 0.9379 & 0.7941 & 0 & 0.8026 \\
+400 & 0.9471 & 0.7943 & 0.0075 & 0.9377 & 0.7937 & 0 & 0.8030 \\
+500 & 0.9471 & 0.7939 & 0.0076 & 0.9374 & 0.7946 & 0 & 0.8015 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,8 @@
+﻿Condition (training split),Rows,>50K,Share >50K
+native-country = Honduras,14,0,0.0%
+native-country = Dominican-Republic,60,1,1.7%
+native-country = Portugal,37,2,5.4%
+capital-gain = 99999,141,141,100.0%
+capital-loss = 1902,198,186,93.9%
+Married-civ-spouse & relationship = Own-child,89,19,21.3%
+"Married-civ-spouse & education in {Prof-school, Doctorate}",629,526,83.6%

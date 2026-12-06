@@ -1,0 +1,144 @@
+{
+  "frozen_at": "2026-12-05T20:40:36",
+  "seed": 42,
+  "selection_rule": "Hyperparameters of each family: lowest mean 5-fold CV RMSE on the Q3 training split. Selected model: the finalized family with the lowest validation RMSE (ties: lower CV RMSE). All finalized models are refitted on the training split only (no refit on train+validation). Decided before the test split is loaded.",
+  "selected_model": "rf",
+  "models": {
+    "dummy": {
+      "display_name": "Dummy (mean)",
+      "params": {
+        "model__strategy": "mean"
+      },
+      "cv": {
+        "rmse_mean": 115078.46337687635,
+        "rmse_std": 2182.055730910231,
+        "mae_mean": 90935.13471640859,
+        "mae_std": 1841.0584581229339,
+        "r2_mean": -0.0003646639375011862,
+        "r2_std": 0.00033814601479405796,
+        "train_rmse_mean": 115089.420114303,
+        "n_candidates": 1,
+        "search_time_s": 5.214989499999319
+      },
+      "validation": {
+        "MAE": 92479.30605116255,
+        "RMSE": 117190.26146707441,
+        "R2": -0.0001744722947540911
+      }
+    },
+    "ols": {
+      "display_name": "OLS",
+      "params": {
+        "model__fit_intercept": true
+      },
+      "cv": {
+        "rmse_mean": 71840.03887416692,
+        "rmse_std": 1769.3937935627735,
+        "mae_mean": 52711.86358411073,
+        "mae_std": 840.7115955049841,
+        "r2_mean": 0.6100017233768209,
+        "r2_std": 0.013642851510708388,
+        "train_rmse_mean": 71704.26542606302,
+        "n_candidates": 1,
+        "search_time_s": 0.21457439999994676
+      },
+      "validation": {
+        "MAE": 53333.464473816224,
+        "RMSE": 72783.79693086096,
+        "R2": 0.6142000785592435
+      }
+    },
+    "ridge": {
+      "display_name": "Ridge",
+      "params": {
+        "model__alpha": 0.5623413251903491
+      },
+      "cv": {
+        "rmse_mean": 71840.02985506871,
+        "rmse_std": 1769.2560050488767,
+        "mae_mean": 52711.33568060791,
+        "mae_std": 840.7240260164413,
+        "r2_mean": 0.6100017358140777,
+        "r2_std": 0.01364416505241072,
+        "train_rmse_mean": 71704.27091766345,
+        "n_candidates": 33,
+        "search_time_s": 1.3638068000000203
+      },
+      "validation": {
+        "MAE": 53333.15578346345,
+        "RMSE": 72783.35682902555,
+        "R2": 0.6142047441784431
+      }
+    },
+    "lasso": {
+      "display_name": "Lasso",
+      "params": {
+        "model__alpha": 0.0005623413251903491
+      },
+      "cv": {
+        "rmse_mean": 71839.41374695949,
+        "rmse_std": 1759.8211699445826,
+        "mae_mean": 52713.11483754703,
+        "mae_std": 839.1295775524995,
+        "r2_mean": 0.6100058713850014,
+        "r2_std": 0.01364185254959696,
+        "train_rmse_mean": 71705.35744024903,
+        "n_candidates": 29,
+        "search_time_s": 1.4519929999996748
+      },
+      "validation": {
+        "MAE": 53330.57758724146,
+        "RMSE": 72764.79243869118,
+        "R2": 0.6144015237896167
+      }
+    },
+    "tree": {
+      "display_name": "Decision tree",
+      "params": {
+        "model__max_depth": 20,
+        "model__min_samples_leaf": 20
+      },
+      "cv": {
+        "rmse_mean": 61897.48940090135,
+        "rmse_std": 1229.5380381647312,
+        "mae_mean": 42018.52467705928,
+        "mae_std": 1093.097825299996,
+        "r2_mean": 0.7103014768483347,
+        "r2_std": 0.013181161038678722,
+        "train_rmse_mean": 51327.28040848555,
+        "n_candidates": 60,
+        "search_time_s": 6.574720399999933
+      },
+      "validation": {
+        "MAE": 41711.336092670084,
+        "RMSE": 61753.255904443315,
+        "R2": 0.7222766212401254
+      }
+    },
+    "rf": {
+      "display_name": "Random forest",
+      "params": {
+        "model__max_depth": null,
+        "model__max_features": 0.33,
+        "model__min_samples_leaf": 1
+      },
+      "cv": {
+        "rmse_mean": 50453.44395111439,
+        "rmse_std": 1399.0077987622099,
+        "mae_mean": 34090.40838678446,
+        "mae_std": 611.6658239360341,
+        "r2_mean": 0.8077125215934731,
+        "r2_std": 0.00556156857810852,
+        "train_rmse_mean": 18832.03978295081,
+        "n_candidates": 27,
+        "search_time_s": 316.50547929999993
+      },
+      "validation": {
+        "MAE": 33735.37398013569,
+        "RMSE": 49644.952386615274,
+        "R2": 0.8205089011602962
+      }
+    }
+  },
+  "test_split_loaded_before_freeze": false
+}

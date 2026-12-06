@@ -1,0 +1,24 @@
+[Q4 ext] gb: extension best {'learning_rate': 0.05, 'max_depth': 5, 'n_estimators': 505} CV 0.8131 ± 0.0053 vs original 0.8120 → ADOPT (1776s)
+[Q4 ext] gb: cross_validate at n=505 vs staged fold Macro-F1, max |diff| = 0.00e+00
+[Q4 ext] ada: extension best {'estimator__max_depth': 3, 'learning_rate': 1.0, 'n_estimators': 778} CV 0.8055 ± 0.0082 vs original 0.7932 → ADOPT (680s)
+[Q4 ext] ada: cross_validate at n=778 vs staged fold Macro-F1, max |diff| = 0.00e+00
+[Q4 ext] rf: extension best {'max_features': 1.0, 'max_depth': 20, 'n_estimators': 200} CV 0.7926 ± 0.0082 vs original 0.7948 → keep original (333s)
+[Q4 ext] ada: val Macro-F1 0.8149, OOF t=0.49 → 0.8164 (refit 128.6s)
+[Q4 ext] gb: val Macro-F1 0.8210, OOF t=0.39 → 0.8215 (refit 101.2s)
+[Q4 ext] configs written (gb, ada updated)
+[Q4e] importance tree: top MDI marital-status, top permutation marital-status
+[Q4e] importance rf: top MDI marital-status, top permutation marital-status
+[Q4e] importance ada: top MDI capital-gain, top permutation marital-status
+[Q4e] importance gb: top MDI marital-status, top permutation marital-status
+[Q4e] noise tree: MDI rank continuous=11, binary=14
+[Q4e] noise rf: MDI rank continuous=6, binary=15
+[Q4e] noise ada: MDI rank continuous=9, binary=15
+[Q4e] noise gb: MDI rank continuous=9, binary=16
+
+Model | params | CV Macro-F1 | Val Macro-F1 @0.5 | OOF t | Val @t | train s | infer ms/1000
+Decision tree | {'ccp_alpha': 0.0003, 'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 1} | 0.7950 ± 0.0025 | 0.7987 | 0.44 | 0.7998 | 0.73 | 4.4
+Random forest | {'max_depth': 20, 'max_features': 0.5, 'n_estimators': 200} | 0.7948 ± 0.0081 | 0.8039 | 0.45 | 0.8068 | 24.73 | 151.1
+AdaBoost | {'estimator__max_depth': 3, 'learning_rate': 1.0, 'n_estimators': 778} | 0.8055 ± 0.0082 | 0.8149 | 0.49 | 0.8164 | 128.65 | 370.2
+Gradient boosting | {'learning_rate': 0.05, 'max_depth': 5, 'n_estimators': 505} | 0.8131 ± 0.0053 | 0.8210 | 0.39 | 0.8215 | 101.21 | 21.5
+Naive Bayes (Q2 reference) | {'alpha': 1e-08} | 0.7960 ± 0.0050 | 0.8021 | 0.74 | 0.8091 | 0.17 | 3.2
+Extension timings (s): extension search + re-evaluation=4105.2, extension Q4e importance=1199.3, extension total=5304.5

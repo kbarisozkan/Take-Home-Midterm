@@ -1,0 +1,4 @@
+﻿Criterion,Best params (within criterion),CV Macro-F1 (best),CV Macro-F1 @overall-best params,Train-fold Macro-F1 (best),Val Macro-F1,Val ROC-AUC,Leaves,Depth,Mean fit time (s)
+gini,"max_depth=16, min_samples_leaf=1, ccp_alpha=0.0001",0.7901 ± 0.0018,0.7873,0.8220,0.7886,0.9082,140,16,0.80
+entropy,"max_depth=None, min_samples_leaf=1, ccp_alpha=0.0003",0.7950 ± 0.0025,0.7950,0.8049,0.7987,0.9120,88,17,1.01
+log_loss,"max_depth=None, min_samples_leaf=1, ccp_alpha=0.0003",0.7950 ± 0.0025,0.7950,0.8049,0.7987,0.9120,88,17,0.88

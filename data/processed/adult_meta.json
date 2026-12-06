@@ -1,0 +1,22 @@
+{
+  "source": "OpenML",
+  "openml_id": 1590,
+  "openml_version": 2,
+  "url": "https://www.openml.org/d/1590",
+  "original": "UCI Machine Learning Repository, Adult (Census Income), https://archive.ics.uci.edu/dataset/2/adult",
+  "question_marks_workclass": 0,
+  "question_marks_education": 0,
+  "question_marks_marital-status": 0,
+  "question_marks_occupation": 0,
+  "question_marks_relationship": 0,
+  "question_marks_race": 0,
+  "question_marks_sex": 0,
+  "question_marks_native-country": 0,
+  "question_marks_class": 0,
+  "raw_target_values": [
+    "<=50K",
+    ">50K"
+  ],
+  "n_rows": 48842,
+  "sha256": "293a15cbf6f07a4b7b4da54e8a874a01133791a0aad8f23e09b4ddadc529b52d"
+}

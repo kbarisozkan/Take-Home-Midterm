@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2b Naive Bayes: best candidate for each representation (5-fold CV on the training split).}
+\label{tab:q2_nb_representations}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.27\linewidth}llll l}
+\toprule
+Representation & Model & Best smoothing & CV Macro-F1 & CV ROC-AUC & CV PR-AUC \\
+\midrule
+Categorical: binned codes, 120 bins & CategoricalNB & alpha=1e-08 & 0.7960 $\pm$ 0.0050 & 0.9175 $\pm$ 0.0031 & 0.8017 $\pm$ 0.0095 \\
+Categorical: binned codes, 80 bins & CategoricalNB & alpha=1e-08 & 0.7951 $\pm$ 0.0056 & 0.9164 $\pm$ 0.0027 & 0.7982 $\pm$ 0.0079 \\
+Categorical: binned codes, 60 bins & CategoricalNB & alpha=1e-08 & 0.7949 $\pm$ 0.0067 & 0.9159 $\pm$ 0.0029 & 0.7960 $\pm$ 0.0098 \\
+Categorical: binned codes, 40 bins & CategoricalNB & alpha=1e-08 & 0.7930 $\pm$ 0.0060 & 0.9144 $\pm$ 0.0027 & 0.7907 $\pm$ 0.0085 \\
+Categorical: binned codes, 20 bins & CategoricalNB & alpha=1e-08 & 0.7889 $\pm$ 0.0048 & 0.9110 $\pm$ 0.0025 & 0.7810 $\pm$ 0.0079 \\
+Categorical: binned codes, 10 bins & CategoricalNB & alpha=1e-08 & 0.7809 $\pm$ 0.0047 & 0.9045 $\pm$ 0.0026 & 0.7664 $\pm$ 0.0093 \\
+Bernoulli: binned one-hot, 120 bins & BernoulliNB & alpha=1e-08 & 0.7809 $\pm$ 0.0047 & 0.9120 $\pm$ 0.0027 & 0.7925 $\pm$ 0.0089 \\
+Bernoulli: binned one-hot, 80 bins & BernoulliNB & alpha=1e-08 & 0.7790 $\pm$ 0.0037 & 0.9109 $\pm$ 0.0024 & 0.7890 $\pm$ 0.0076 \\
+Categorical: binned codes, 5 bins & CategoricalNB & alpha=1.0 & 0.7789 $\pm$ 0.0046 & 0.9019 $\pm$ 0.0033 & 0.7560 $\pm$ 0.0108 \\
+Bernoulli: binned one-hot, 60 bins & BernoulliNB & alpha=1e-08 & 0.7783 $\pm$ 0.0046 & 0.9101 $\pm$ 0.0028 & 0.7862 $\pm$ 0.0091 \\
+Categorical: binned codes, 3 bins & CategoricalNB & alpha=0.1 & 0.7765 $\pm$ 0.0025 & 0.9006 $\pm$ 0.0027 & 0.7562 $\pm$ 0.0100 \\
+Bernoulli: binned one-hot, 40 bins & BernoulliNB & alpha=1e-08 & 0.7761 $\pm$ 0.0038 & 0.9084 $\pm$ 0.0028 & 0.7803 $\pm$ 0.0083 \\
+Bernoulli: binned one-hot, 20 bins & BernoulliNB & alpha=1e-08 & 0.7715 $\pm$ 0.0040 & 0.9045 $\pm$ 0.0026 & 0.7697 $\pm$ 0.0078 \\
+Bernoulli: binned one-hot, 10 bins & BernoulliNB & alpha=1e-08 & 0.7655 $\pm$ 0.0040 & 0.8974 $\pm$ 0.0028 & 0.7513 $\pm$ 0.0088 \\
+Bernoulli: binned one-hot, 5 bins & BernoulliNB & alpha=1e-08 & 0.7631 $\pm$ 0.0041 & 0.8951 $\pm$ 0.0033 & 0.7427 $\pm$ 0.0110 \\
+Gaussian: scaled numerics + one-hot (dense) & GaussianNB & var\_smoothing=0.3 & 0.7591 $\pm$ 0.0084 & 0.8826 $\pm$ 0.0063 & 0.6858 $\pm$ 0.0172 \\
+Bernoulli: binned one-hot, 3 bins & BernoulliNB & alpha=0.1 & 0.7583 $\pm$ 0.0056 & 0.8925 $\pm$ 0.0033 & 0.7389 $\pm$ 0.0102 \\
+\bottomrule
+\end{tabular}}
+\end{table}

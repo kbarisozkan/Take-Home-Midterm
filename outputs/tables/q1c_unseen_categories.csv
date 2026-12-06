@@ -1,0 +1,9 @@
+﻿Feature,Train levels,Validation levels,Unseen levels in validation,Validation rows affected,Unseen level names
+workclass,8,8,0,0,--
+education,16,16,0,0,--
+marital-status,7,7,0,0,--
+occupation,14,14,0,0,--
+relationship,6,6,0,0,--
+race,5,5,0,0,--
+sex,2,2,0,0,--
+native-country,41,40,0,0,--

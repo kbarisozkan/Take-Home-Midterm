@@ -1,0 +1,11 @@
+﻿Model,learning_rate,max_depth,Best stage (CV),CV Macro-F1 at best stage,Val Macro-F1 at best stage,CV Macro-F1 at 800,Val Macro-F1 at 800,Selected in extension,base max_depth,max_features,n_estimators,CV Macro-F1
+Gradient boosting,0.05,5,505,0.8131 ± 0.0053,0.8210,0.8115,0.8216,yes,,,,
+Gradient boosting,0.05,6,309,0.8117 ± 0.0060,0.8197,0.8068,0.8179,,,,,
+Gradient boosting,0.1,5,208,0.8118 ± 0.0048,0.8196,0.8046,0.8145,,,,,
+Gradient boosting,0.1,6,134,0.8112 ± 0.0074,0.8204,0.8021,0.8104,,,,,
+AdaBoost,1,,778,0.8055 ± 0.0082,0.8149,0.8051,0.8133,yes,3,,,
+AdaBoost,1.5,,742,0.8028 ± 0.0085,0.8106,0.8020,0.8104,,3,,,
+Random forest,,20,,,,,,,,0.75,200,0.7925 ± 0.0075
+Random forest,,20,,,,,,yes,,1,200,0.7926 ± 0.0082
+Random forest,,None,,,,,,,,0.75,200,0.7879 ± 0.0089
+Random forest,,None,,,,,,,,1,200,0.7874 ± 0.0087

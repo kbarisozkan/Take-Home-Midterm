@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+# OpenML download cache (re-created automatically; the processed snapshot is versioned)
+data/raw/
+# LaTeX build artefacts
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/*.bbl
+report/*.blg
+report/*.lof
+report/*.lot
+# submission archive
+*.zip
+# course material and private notes (not part of the submission)
+CENG463_Fall_2026_27_TakeHome2.pdf
+İnstructions.txt

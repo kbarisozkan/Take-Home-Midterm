@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1c preprocessing variants (ColumnTransformer inside a Pipeline), fitted on the training split only.}
+\label{tab:q1c_pipeline_variants}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.16\linewidth}p{0.22\linewidth}p{0.3\linewidth}rlrr}
+\toprule
+Family & Intended models & Numeric branch & Categorical branch & Output columns & Representation & Fit time train (s) & Smoke test fit+predict (s) \\
+\midrule
+linear & Logistic Regression (and other linear models) & SimpleImputer(median) $\rightarrow$ StandardScaler & SimpleImputer(most\_frequent) $\rightarrow$ OneHotEncoder(handle\_unknown='ignore') & 105 & sparse & 0.196 & 0.496 \\
+knn & k-Nearest Neighbours & SimpleImputer(median) $\rightarrow$ StandardScaler (dense) & SimpleImputer(most\_frequent) $\rightarrow$ OneHotEncoder(handle\_unknown='ignore') (dense) & 105 & dense & 0.137 & 2.273 \\
+tree & Decision Tree, Random Forest, AdaBoost, Gradient Boosting & SimpleImputer(median) (no scaling) & SimpleImputer(most\_frequent) $\rightarrow$ OneHotEncoder(handle\_unknown='ignore') & 105 & sparse & 0.139 & 0.373 \\
+nb\_gaussian & Gaussian Naive Bayes & SimpleImputer(median) $\rightarrow$ StandardScaler (dense) & SimpleImputer(most\_frequent) $\rightarrow$ OneHotEncoder(handle\_unknown='ignore') (dense) & 105 & dense & 0.132 & 0.292 \\
+nb\_discrete & Bernoulli / Multinomial / Complement Naive Bayes & SimpleImputer(median) $\rightarrow$ KBinsDiscretizer(quantile, one-hot); capital-gain/-loss: zero indicator + quantile bins of non-zero values (one-hot) & SimpleImputer(most\_frequent) $\rightarrow$ OneHotEncoder(handle\_unknown='ignore') & 129 & sparse & 0.172 & 0.190 \\
+nb\_categorical & Categorical Naive Bayes & SimpleImputer(median) $\rightarrow$ KBinsDiscretizer(quantile, ordinal); capital-gain/-loss: code 0 = zero, codes 1..k = quantile bins of non-zero values & SimpleImputer(most\_frequent) $\rightarrow$ integer codes (0 reserved for unseen levels) & 14 & dense & 0.124 & 0.170 \\
+\bottomrule
+\end{tabular}}
+\end{table}

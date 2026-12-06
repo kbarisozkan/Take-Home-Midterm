@@ -1,0 +1,38 @@
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\src\q3_audit.py:184: MatplotlibDeprecationWarning: vert: bool was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use orientation: {'vertical', 'horizontal'} instead.
+  ax.boxplot(df[col], vert=True, widths=0.5, patch_artist=True, whis=1.5,
+[Q3a] split sizes {'train': 12384, 'val': 4128, 'test': 4128}
+[Q3b] dummy: CV RMSE 115,078 USD, val RMSE 117,190 USD (5.2s)
+[Q3b] ols: CV RMSE 71,840 USD, val RMSE 72,784 USD (0.2s)
+[Q3b] ridge: CV RMSE 71,840 USD, val RMSE 72,783 USD (1.4s)
+[Q3b] lasso: CV RMSE 71,839 USD, val RMSE 72,765 USD (1.5s)
+[Q3b] tree: CV RMSE 61,897 USD, val RMSE 61,753 USD (6.6s)
+[Q3b] rf: CV RMSE 50,453 USD, val RMSE 49,645 USD (316.5s)
+[Q3c] complexity curves written
+[Q3d] regularisation analysis written
+[Q3e] residual analysis written (selected model: rf)
+[Q3f] selection frozen in outputs\models\q3_frozen_selection.json: rf
+[Q3f] test evaluation written
+
+Model | CV RMSE (USD) | CV R2 | Val RMSE (USD) | Val R2 | Test RMSE (USD) | Test R2
+Dummy (mean) | 115,078 ± 2,182 | -0.0004 | 117,190 | -0.0002 | 114,481 | -0.0001
+OLS | 71,840 ± 1,769 | 0.6100 | 72,784 | 0.6142 | 74,953 | 0.5713
+Ridge | 71,840 ± 1,769 | 0.6100 | 72,783 | 0.6142 | 74,950 | 0.5713
+Lasso | 71,839 ± 1,760 | 0.6100 | 72,765 | 0.6144 | 74,889 | 0.5720
+Decision tree | 61,897 ± 1,230 | 0.7103 | 61,753 | 0.7223 | 60,933 | 0.7167
+Random forest | 50,453 ± 1,399 | 0.8077 | 49,645 | 0.8205 | 50,433 | 0.8059
+alpha ridge=0.5623, alpha lasso=0.0005623 (non-zero 8/8)
+Timings (s): Q3a audit=5.6, Q3b tuning=332.2, Q3c curves=57.6, Q3d regularisation=24.5, Q3e residuals=8.4, Q3f test=5.8, total=434.2

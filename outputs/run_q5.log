@@ -1,0 +1,31 @@
+[Q5a] fold-wise CV written
+[Q5] fitted logreg: train 0.44s, predict 0.03s, steps 5, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted naive_bayes: train 0.17s, predict 0.03s, steps 7, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted knn: train 0.16s, predict 1.70s, steps 5, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted tree: train 0.60s, predict 0.03s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted rf: train 25.23s, predict 0.35s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted ada: train 128.52s, predict 3.26s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted gb: train 104.41s, predict 0.17s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5b] MCAR missing values 0 done
+[Q5b] MCAR missing values 0.1 done
+[Q5b] MCAR missing values 0.2 done
+[Q5b] MCAR missing values 0.3 done
+[Q5b] MCAR missing values 0.4 done
+[Q5b] Gaussian noise (numeric) 0 done
+[Q5b] Gaussian noise (numeric) 0.1 done
+[Q5b] Gaussian noise (numeric) 0.25 done
+[Q5b] Gaussian noise (numeric) 0.5 done
+[Q5b] Gaussian noise (numeric) 1 done
+[Q5c] CV ranking: gb=0.8131, ada=0.8055, naive_bayes=0.7960, tree=0.7952, rf=0.7948, logreg=0.7776, knn=0.7676; comparisons [('gb', 'ada'), ('gb', 'logreg')]
+[Q5c] validation GB−AdaBoost @OOF t: Δ=+0.0052 CI [-0.0001, +0.0103] P(Δ>0)=0.9737
+[Q5c] validation GB−AdaBoost @0.5: Δ=+0.0061 CI [+0.0003, +0.0116] P(Δ>0)=0.9808
+[Q5c] validation GB−LR @OOF t: Δ=+0.0240 CI [+0.0171, +0.0310] P(Δ>0)=1.0000
+[Q5c] validation GB−LR @0.5: Δ=+0.0392 CI [+0.0320, +0.0465] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−AdaBoost @OOF t: Δ=+0.0076 CI [+0.0043, +0.0109] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−AdaBoost @0.5: Δ=+0.0076 CI [+0.0042, +0.0111] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−LR @OOF t: Δ=+0.0290 CI [+0.0249, +0.0330] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−LR @0.5: Δ=+0.0355 CI [+0.0312, +0.0399] P(Δ>0)=1.0000
+[Q5d] base winner: naive_bayes (score 0.712); Dirichlet wins: naive_bayes=0.498, logreg=0.340, gb=0.146, rf=0.014, tree=0.002, knn=0.000, ada=0.000
+[Q5e] frozen selection: naive_bayes; SHA-256 1e6ba3ac9c1b4a7dfe65f95e95af0589474f99a0724cc9694224d2c6d7dbfbed
+[Q5e] test evaluated once (n=9769); selected naive_bayes: Macro-F1 @t 0.8049 [0.7954, 0.8142]
+Timings (s): Q5a=1.4, fit=271.3, Q5b=367.5, Q5c=21.1, Q5d=2.3, Q5e test=11.3, total=686.8

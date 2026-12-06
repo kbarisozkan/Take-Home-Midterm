@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1a dataset audit: overview of UCI Adult.}
+\label{tab:q1a_audit_overview}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.32\linewidth}p{0.62\linewidth}}
+\toprule
+Property & Value \\
+\midrule
+Domain & Socio-economic / census: 1994 US Current Population Survey extract (Kohavi \& Becker, 1996) \\
+Source & UCI ML Repository 'Adult' (id 2) via OpenML id 1590, version 2 (train+test files combined) \\
+Task & Binary classification \\
+Target & income\_gt\_50k = 1 if annual income $>$50K USD ('class' = '$>$50K'), else 0 \\
+Samples (n) & 48842 \\
+Features & 14 (6 numeric, 8 categorical) \\
+Numeric features & age, fnlwgt, education-num, capital-gain, capital-loss, hours-per-week \\
+Categorical features & workclass, education, marital-status, occupation, relationship, race, sex, native-country \\
+Class distribution & $<$=50K: 37155 (76.07\%); $>$50K: 11687 (23.93\%) \\
+Imbalance ratio (neg:pos) & 3.18 : 1 \\
+Missing values & 6465 cells in 3620 rows (7.41\%); only workclass, occupation, native-country ('?' recoded to NaN) \\
+Exact duplicate rows (features + target) & 52 redundant rows in 49 duplicate groups \\
+Duplicate feature vectors & 57 redundant rows; 5 groups (10 rows) share identical features but carry different labels \\
+\bottomrule
+\end{tabular}}
+\end{table}

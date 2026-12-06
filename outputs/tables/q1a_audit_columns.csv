@@ -1,0 +1,15 @@
+﻿Feature,Type,Unique,Missing (n),Missing (%),Min,Median,Max,Skewness,Zeros (%),IQR outliers (n),Most frequent level (%),Levels <1% (n)
+age,numeric (int),74,0,0.0,17,37,90,0.56,0.0,216,--,--
+fnlwgt,numeric (int),28523,0,0.0,12285,178144,1.4904e+06,1.44,0.0,1453,--,--
+education-num,numeric (int),16,0,0.0,1,10,16,-0.32,0.0,1794,--,--
+capital-gain,numeric (int),123,0,0.0,0,0,99999,11.89,91.74,4035,--,--
+capital-loss,numeric (int),99,0,0.0,0,0,4356,4.57,95.33,2282,--,--
+hours-per-week,numeric (int),96,0,0.0,1,40,99,0.24,0.0,13496,--,--
+workclass,categorical,8,2799,5.73,--,--,--,--,--,--,Private (73.6),2
+education,categorical,16,0,0.0,--,--,--,--,--,--,HS-grad (32.3),2
+marital-status,categorical,7,0,0.0,--,--,--,--,--,--,Married-civ-spouse (45.8),1
+occupation,categorical,14,2809,5.75,--,--,--,--,--,--,Prof-specialty (13.4),2
+relationship,categorical,6,0,0.0,--,--,--,--,--,--,Husband (40.4),0
+race,categorical,5,0,0.0,--,--,--,--,--,--,White (85.5),2
+sex,categorical,2,0,0.0,--,--,--,--,--,--,Male (66.8),0
+native-country,categorical,41,857,1.75,--,--,--,--,--,--,United-States (91.3),39

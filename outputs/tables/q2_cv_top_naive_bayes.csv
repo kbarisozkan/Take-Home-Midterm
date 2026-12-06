@@ -1,0 +1,6 @@
+﻿Rank,Representation,Parameters,Macro-F1,Accuracy,ROC-AUC
+1,"Categorical: binned codes, 120 bins","model=CategoricalNB, alpha=0.0001",0.7960 ± 0.0050,0.8385 ± 0.0042,0.9176 ± 0.0031
+1,"Categorical: binned codes, 120 bins","model=CategoricalNB, alpha=1e-08",0.7960 ± 0.0050,0.8385 ± 0.0042,0.9175 ± 0.0031
+1,"Categorical: binned codes, 120 bins","model=CategoricalNB, alpha=1e-06",0.7960 ± 0.0050,0.8385 ± 0.0042,0.9175 ± 0.0031
+4,"Categorical: binned codes, 120 bins","model=CategoricalNB, alpha=0.001",0.7958 ± 0.0050,0.8383 ± 0.0042,0.9176 ± 0.0031
+5,"Categorical: binned codes, 120 bins","model=CategoricalNB, alpha=0.01",0.7956 ± 0.0050,0.8381 ± 0.0042,0.9171 ± 0.0031

@@ -1,0 +1,7 @@
+Q3a audit: 5.6 s
+Q3b tuning: 332.2 s
+Q3c curves: 57.6 s
+Q3d regularisation: 24.5 s
+Q3e residuals: 8.4 s
+Q3f test: 5.8 s
+total: 434.2 s

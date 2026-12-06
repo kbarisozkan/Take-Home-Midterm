@@ -1,0 +1,12 @@
+﻿Statistic,Value
+n,12384
+Mean (USD),"206,808"
+Median (USD),"179,800"
+SD (USD),"115,096"
+Min (USD),"14,999"
+Max (USD),"500,001"
+Skewness,0.974
+Excess kurtosis,0.331
+"Rows at the upper cap 5.00001 (= 500,001 USD)",579 (4.68%)
+Rows with target ≥ 5.0,597 (4.82%)
+Rows at the minimum value 0.14999,3

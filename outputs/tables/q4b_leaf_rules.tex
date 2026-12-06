@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4b decision paths: all 8 leaves of the depth-3 tree and the 5 largest leaves of the selected tree (training-split counts and class distribution). Rules are the root-to-leaf tests with repeated tests on a column merged into one interval or set; the unmerged paths are in q4b\_tree\_rules.txt and q4b\_leaf\_rules.csv.}\label{tab:q4b_leaf_rules}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.11\linewidth}rrp{0.42\linewidth}rrrrl}
+\toprule
+Tree & leaf\_id & depth & Rule & n & n $<$=50K & n $>$50K & P($>$50K) & Predicted \\
+\midrule
+depth-3 tree & 3 & 3 & marital-status $\neq$ Married-civ-spouse AND capital-gain $\leq$ 7056 AND education-num $\leq$ 12.5 & 12577 & 12278 & 299 & 0.024 & $<$=50K \\
+depth-3 tree & 4 & 3 & marital-status $\neq$ Married-civ-spouse AND capital-gain $\leq$ 7056 AND education-num $>$ 12.5 & 3101 & 2641 & 460 & 0.148 & $<$=50K \\
+depth-3 tree & 6 & 3 & marital-status $\neq$ Married-civ-spouse AND capital-gain $>$ 7056 AND age $\leq$ 20.5 & 5 & 4 & 1 & 0.200 & $<$=50K \\
+depth-3 tree & 7 & 3 & marital-status $\neq$ Married-civ-spouse AND capital-gain $>$ 7056 AND age $>$ 20.5 & 263 & 7 & 256 & 0.973 & $>$50K \\
+depth-3 tree & 10 & 3 & marital-status = Married-civ-spouse AND education-num $\leq$ 11.5 AND capital-gain $\leq$ 5096 & 8500 & 6010 & 2490 & 0.293 & $<$=50K \\
+depth-3 tree & 11 & 3 & marital-status = Married-civ-spouse AND education-num $\leq$ 11.5 AND capital-gain $>$ 5096 & 415 & 8 & 407 & 0.981 & $>$50K \\
+depth-3 tree & 13 & 3 & marital-status = Married-civ-spouse AND education-num $>$ 11.5 AND capital-gain $\leq$ 5096 & 3812 & 1341 & 2471 & 0.648 & $>$50K \\
+depth-3 tree & 14 & 3 & marital-status = Married-civ-spouse AND education-num $>$ 11.5 AND capital-gain $>$ 5096 & 631 & 3 & 628 & 0.995 & $>$50K \\
+selected tree (5 largest leaves) & 7 & 7 & marital-status $\notin$ \{Married-civ-spouse, Married-AF-spouse\} AND capital-gain $\leq$ 7056 AND education-num $\leq$ 12.5 AND age $\leq$ 28.5 AND capital-loss $\leq$ 2392 AND hours-per-week $\leq$ 59 & 5443 & 5431 & 12 & 0.002 & $<$=50K \\
+selected tree (5 largest leaves) & 18 & 8 & marital-status $\neq$ Married-civ-spouse AND capital-gain $\leq$ 7056 AND education-num $\leq$ 12.5 AND age $>$ 28.5 AND hours-per-week $\leq$ 41.5 AND capital-loss $\leq$ 2218 AND occupation $\neq$ Other-service AND relationship = Not-in-family & 2244 & 2154 & 90 & 0.040 & $<$=50K \\
+selected tree (5 largest leaves) & 17 & 8 & marital-status $\neq$ Married-civ-spouse AND capital-gain $\leq$ 7056 AND education-num $\leq$ 12.5 AND age $>$ 28.5 AND hours-per-week $\leq$ 41.5 AND capital-loss $\leq$ 2218 AND occupation $\neq$ Other-service AND relationship $\neq$ Not-in-family & 2193 & 2158 & 35 & 0.016 & $<$=50K \\
+selected tree (5 largest leaves) & 101 & 17 & marital-status = Married-civ-spouse AND 8.5 $<$ education-num $\leq$ 9.5 AND capital-gain $\leq$ 2994 AND capital-loss $\leq$ 1532 AND 35.5 $<$ age $\leq$ 60.5 AND hours-per-week $>$ 34.5 AND occupation $\notin$ \{Other-service, Exec-managerial, Farming-fishing\} & 1619 & 1020 & 599 & 0.370 & $<$=50K \\
+selected tree (5 largest leaves) & 19 & 7 & marital-status $\neq$ Married-civ-spouse AND capital-gain $\leq$ 7056 AND education-num $\leq$ 12.5 AND age $>$ 28.5 AND hours-per-week $\leq$ 41.5 AND capital-loss $\leq$ 2218 AND occupation = Other-service & 971 & 966 & 5 & 0.005 & $<$=50K \\
+\bottomrule
+\end{tabular}}
+\end{table}

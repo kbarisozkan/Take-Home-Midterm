@@ -1,0 +1,6 @@
+﻿Rank,Representation,Parameters,Macro-F1,Accuracy,ROC-AUC
+1,--,"n_neighbors=51, p=2, weights=uniform",0.7676 ± 0.0074,0.8411 ± 0.0047,0.8953 ± 0.0039
+2,--,"n_neighbors=51, p=2, weights=distance",0.7669 ± 0.0081,0.8405 ± 0.0052,0.8954 ± 0.0043
+3,--,"n_neighbors=15, p=2, weights=uniform",0.7668 ± 0.0078,0.8390 ± 0.0048,0.8881 ± 0.0051
+4,--,"n_neighbors=25, p=2, weights=uniform",0.7667 ± 0.0073,0.8391 ± 0.0047,0.8925 ± 0.0043
+5,--,"n_neighbors=75, p=2, weights=distance",0.7666 ± 0.0076,0.8410 ± 0.0047,0.8958 ± 0.0043

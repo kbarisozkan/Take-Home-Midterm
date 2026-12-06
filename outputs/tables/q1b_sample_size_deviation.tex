@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1b maximum absolute deviation over the three splits vs. dataset size (500 seeds per size; random sub-samples of Adult).}
+\label{tab:q1b_sample_size_deviation}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{rlrrrr}
+\toprule
+Dataset size n & Method & Mean max-|dev| (pp) & 95th pct (pp) & Worst seed (pp) & Fewest $>$50K in any split \\
+\midrule
+200 & stratified & 0.713 & 1.500 & 1.500 & 6 \\
+200 & random & 6.697 & 13.500 & 21.000 & 2 \\
+500 & stratified & 0.275 & 0.600 & 0.600 & 19 \\
+500 & random & 4.332 & 8.200 & 12.400 & 12 \\
+1000 & stratified & 0.133 & 0.300 & 0.300 & 41 \\
+1000 & random & 2.975 & 5.600 & 7.900 & 32 \\
+2000 & stratified & 0.070 & 0.150 & 0.150 & 86 \\
+2000 & random & 2.157 & 4.200 & 6.400 & 73 \\
+5000 & stratified & 0.027 & 0.060 & 0.060 & 222 \\
+5000 & random & 1.345 & 2.782 & 4.540 & 200 \\
+10000 & stratified & 0.014 & 0.030 & 0.030 & 460 \\
+10000 & random & 0.957 & 1.861 & 3.070 & 421 \\
+48842 & stratified & 0.006 & 0.006 & 0.006 & 2337 \\
+48842 & random & 0.426 & 0.865 & 1.336 & 2207 \\
+\bottomrule
+\end{tabular}}
+\end{table}

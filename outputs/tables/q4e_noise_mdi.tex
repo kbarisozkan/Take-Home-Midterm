@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4e noise experiment: two random columns appended to the training split (N(0,1) continuous; binary 0/1), models refitted with the selected hyperparameters. MDI on the training fit; permutation importance on the validation split with independent draws of the noise columns (10 repeats).}
+\label{tab:q4e_noise_mdi}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Model & Column & Distinct train values & MDI share & MDI rank (of 16) & Real features with lower MDI (of 14) & Permutation drop (val) & Permutation SD & Permutation rank (of 16) \\
+\midrule
+Decision tree & noise\_continuous & 29304 & 0.0010 & 11.0000 & 4 & 0.0000 & 0.0000 & 12.0000 \\
+Decision tree & noise\_binary & 2 & 0.0000 & 14.0000 & 0 & 0.0000 & 0.0000 & 12.0000 \\
+Random forest & noise\_continuous & 29304 & 0.0827 & 6.0000 & 9 & 0.0007 & 0.0010 & 14.0000 \\
+Random forest & noise\_binary & 2 & 0.0102 & 15.0000 & 1 & 0.0006 & 0.0005 & 15.0000 \\
+AdaBoost & noise\_continuous & 29304 & 0.0414 & 9.0000 & 6 & -0.0012 & 0.0012 & 16.0000 \\
+AdaBoost & noise\_binary & 2 & 0.0039 & 15.0000 & 1 & 0.0001 & 0.0001 & 15.0000 \\
+Gradient boosting & noise\_continuous & 29304 & 0.0201 & 9.0000 & 6 & -0.0015 & 0.0010 & 16.0000 \\
+Gradient boosting & noise\_binary & 2 & 0.0008 & 16.0000 & 0 & -0.0005 & 0.0003 & 15.0000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

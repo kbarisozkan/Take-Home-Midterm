@@ -1,0 +1,35 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3c train, 5-fold CV and validation RMSE (USD) along the complexity curves (tree: selected depths; all depths in q3c_complexity_curves_full.csv). Train RMSE = mean over the CV training folds.}
+\label{tab:q3c_complexity_curves}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrr}
+\toprule
+Curve & Setting & Train RMSE (USD) & CV RMSE (USD) & CV RMSE SD (USD) & Validation RMSE (USD) \\
+\midrule
+OLS polynomial degree & 1 & 71,704 & 71,840 & 1,769 & 72,784 \\
+OLS polynomial degree & 2 & 64,538 & 268,680 & 262,642 & 95,463 \\
+OLS polynomial degree & 3 & 57,926 & 14,767,200 & 21,527,440 & 146,889,419 \\
+OLS polynomial degree & 4 & 52,539 & 799,313,261 & 1,101,286,025 & 5,980,946,010 \\
+RF training-set size (rows) & 990 & 13,985 & 85,602 & 1,675 & -- \\
+RF training-set size (rows) & 2264 & 14,643 & 74,377 & 1,044 & -- \\
+RF training-set size (rows) & 3538 & 16,604 & 68,877 & 1,566 & -- \\
+RF training-set size (rows) & 4811 & 17,305 & 61,805 & 1,141 & -- \\
+RF training-set size (rows) & 6085 & 17,704 & 59,976 & 1,431 & -- \\
+RF training-set size (rows) & 7359 & 17,530 & 58,464 & 1,361 & -- \\
+RF training-set size (rows) & 8633 & 18,888 & 51,351 & 1,353 & -- \\
+RF training-set size (rows) & 9907 & 18,835 & 50,447 & 1,391 & 49,645 \\
+tree max\_depth & 1 & 95,303 & 95,529 & 1,261 & 96,386 \\
+tree max\_depth & 2 & 85,274 & 85,749 & 600 & 86,577 \\
+tree max\_depth & 4 & 73,265 & 75,311 & 476 & 75,724 \\
+tree max\_depth & 6 & 64,173 & 68,415 & 951 & 67,978 \\
+tree max\_depth & 8 & 54,458 & 65,606 & 712 & 64,065 \\
+tree max\_depth & 10 & 43,975 & 66,373 & 1,513 & 63,748 \\
+tree max\_depth & 12 & 33,361 & 68,228 & 674 & 65,349 \\
+tree max\_depth & 15 & 19,183 & 72,422 & 662 & 67,951 \\
+tree max\_depth & 20 & 5,506 & 74,574 & 874 & 69,785 \\
+tree max\_depth & 25 & 882 & 74,912 & 483 & 69,767 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q5d weight sensitivity with 10,000 weight vectors drawn from Dirichlet(1,1,1,1,1) (seed 42): number and share of draws in which each candidate has the highest score; mean score and mean rank over the draws.}
+\label{tab:q5d_dirichlet}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrr}
+\toprule
+Model & Wins & Win frequency & Mean score & Mean rank \\
+\midrule
+Naive Bayes & 4984 & 0.4984 & 0.6728 & 2.4389 \\
+Logistic Regression & 3398 & 0.3398 & 0.6345 & 2.5782 \\
+Gradient boosting & 1461 & 0.1461 & 0.4919 & 3.7840 \\
+Random forest & 139 & 0.0139 & 0.4709 & 4.2065 \\
+Decision tree & 18 & 0.0018 & 0.5212 & 3.9298 \\
+k-NN & 0 & 0.0000 & 0.4188 & 5.1717 \\
+AdaBoost & 0 & 0.0000 & 0.3692 & 5.8909 \\
+\bottomrule
+\end{tabular}}
+\end{table}

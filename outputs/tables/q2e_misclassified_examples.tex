@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2e misclassified validation examples of Naive Bayes (threshold 0.5): the 12 false positives with the highest and the 12 false negatives with the lowest P(>50K). fnlwgt, race and native-country are in the CSV.}
+\label{tab:q2e_misclassified_examples}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{rllllllllllllll}
+\toprule
+row\_index & age & workclass & education & marital-status & occupation & relationship & sex & capital-gain & capital-loss & hours-per-week & true & pred & P($>$50K) & type \\
+\midrule
+30322 & 50 & Self-emp-inc & Prof-school & Married-civ-spouse & Prof-specialty & Husband & Male & 0 & 0 & 40 & $<$=50K & $>$50K & 1.000 & FP \\
+6115 & 44 & Self-emp-not-inc & Prof-school & Married-civ-spouse & Prof-specialty & Husband & Male & 0 & 0 & 60 & $<$=50K & $>$50K & 0.999 & FP \\
+46619 & 33 & State-gov & Doctorate & Married-civ-spouse & Prof-specialty & Husband & Male & 0 & 0 & 50 & $<$=50K & $>$50K & 0.999 & FP \\
+17584 & 36 & Self-emp-not-inc & Prof-school & Married-civ-spouse & Prof-specialty & Husband & Male & 0 & 0 & 50 & $<$=50K & $>$50K & 0.999 & FP \\
+45508 & 40 & State-gov & Prof-school & Married-civ-spouse & Prof-specialty & Husband & Male & 0 & 0 & 72 & $<$=50K & $>$50K & 0.999 & FP \\
+7507 & 54 & Private & Prof-school & Married-civ-spouse & Exec-managerial & Husband & Male & 0 & 0 & 40 & $<$=50K & $>$50K & 0.999 & FP \\
+5604 & 40 & Private & Doctorate & Married-civ-spouse & Prof-specialty & Husband & Male & 0 & 0 & 55 & $<$=50K & $>$50K & 0.999 & FP \\
+29724 & 41 & Private & Prof-school & Married-civ-spouse & Sales & Husband & Male & 0 & 0 & 50 & $<$=50K & $>$50K & 0.999 & FP \\
+12191 & 31 & Private & Prof-school & Married-civ-spouse & Prof-specialty & Husband & Male & 0 & 0 & 40 & $<$=50K & $>$50K & 0.998 & FP \\
+48082 & 48 & Self-emp-not-inc & Masters & Married-civ-spouse & Sales & Husband & Male & 0 & 0 & 50 & $<$=50K & $>$50K & 0.998 & FP \\
+30553 & 52 & Self-emp-inc & Bachelors & Married-civ-spouse & Exec-managerial & Husband & Male & 0 & 0 & 60 & $<$=50K & $>$50K & 0.998 & FP \\
+2571 & 41 & Self-emp-inc & Masters & Married-civ-spouse & Exec-managerial & Husband & Male & 0 & 0 & 40 & $<$=50K & $>$50K & 0.998 & FP \\
+32247 & 24 & Private & HS-grad & Separated & Other-service & Unmarried & Female & 0 & 0 & 50 & $>$50K & $<$=50K & 0.000 & FN \\
+10408 & 22 & NaN & Some-college & Never-married & NaN & Own-child & Male & 0 & 0 & 15 & $>$50K & $<$=50K & 0.000 & FN \\
+16333 & 47 & Private & Prof-school & Married-civ-spouse & Prof-specialty & Wife & Female & 0 & 1902 & 60 & $>$50K & $<$=50K & 0.000 & FN \\
+29128 & 21 & Private & HS-grad & Married-civ-spouse & Prof-specialty & Own-child & Male & 0 & 0 & 40 & $>$50K & $<$=50K & 0.000 & FN \\
+37756 & 56 & Self-emp-not-inc & 11th & Widowed & Other-service & Unmarried & Female & 0 & 0 & 65 & $>$50K & $<$=50K & 0.000 & FN \\
+3059 & 22 & Private & Some-college & Never-married & Sales & Not-in-family & Male & 0 & 0 & 25 & $>$50K & $<$=50K & 0.000 & FN \\
+34551 & 27 & Local-gov & Some-college & Never-married & Protective-serv & Own-child & Female & 0 & 0 & 40 & $>$50K & $<$=50K & 0.000 & FN \\
+15088 & 90 & Private & HS-grad & Never-married & Adm-clerical & Not-in-family & Female & 0 & 0 & 40 & $>$50K & $<$=50K & 0.000 & FN \\
+45468 & 31 & Private & HS-grad & Divorced & Other-service & Unmarried & Female & 0 & 0 & 99 & $>$50K & $<$=50K & 0.000 & FN \\
+18107 & 22 & Self-emp-not-inc & HS-grad & Never-married & Prof-specialty & Unmarried & Female & 99999 & 0 & 40 & $>$50K & $<$=50K & 0.000 & FN \\
+42773 & 26 & Private & Bachelors & Never-married & Adm-clerical & Own-child & Female & 0 & 0 & 40 & $>$50K & $<$=50K & 0.000 & FN \\
+40238 & 29 & Federal-gov & Some-college & Never-married & Other-service & Not-in-family & Female & 0 & 0 & 40 & $>$50K & $<$=50K & 0.001 & FN \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2c decision-threshold analysis: threshold maximising out-of-fold Macro-F1 on the training split (same 5 folds), then applied unchanged to the validation split.}
+\label{tab:q2c_threshold_analysis}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Model & OOF Macro-F1 @0.5 & OOF-selected threshold & OOF Macro-F1 @selected & Val Macro-F1 @0.5 & Val Macro-F1 @selected & Val Accuracy @0.5 & Val Accuracy @selected & Val R($>$50K) @0.5 & Val R($>$50K) @selected \\
+\midrule
+Logistic Regression & 0.7776 & 0.3800 & 0.7888 & 0.7818 & 0.7976 & 0.8516 & 0.8490 & 0.5982 & 0.7210 \\
+Naive Bayes & 0.7960 & 0.7400 & 0.8021 & 0.8021 & 0.8091 & 0.8447 & 0.8638 & 0.7959 & 0.6872 \\
+k-NN & 0.7676 & 0.3800 & 0.7773 & 0.7716 & 0.7804 & 0.8434 & 0.8311 & 0.5909 & 0.7326 \\
+\bottomrule
+\end{tabular}}
+\end{table}

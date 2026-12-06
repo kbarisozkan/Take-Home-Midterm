@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3c polynomial degree 1--4: original OLS curve and two diagnostic variants (Ridge with alpha chosen by an inner 5-fold CV inside each outer training fold, grid logspace(-3, 6, 19); OLS after clipping each feature to the 1\%/99\% quantiles of the training fold). RMSE in USD; train = mean over the 5 outer training folds; CV mean/SD/median over the 5 saved folds; validation = refit on the full training split. Per-fold alphas in q3c_polynomial_variants_full.csv.}
+\label{tab:q3c_polynomial_variants}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrrrrrrrll}
+\toprule
+Variant & Degree & Features & Train RMSE & CV RMSE mean & CV RMSE SD & CV RMSE median & Validation RMSE & alpha (full train) & alpha at grid edge \\
+\midrule
+OLS (original curve) & 1 & 8 & 71,704 & 71,840 & 1,769 & 71,762 & 72,784 & -- & -- \\
+OLS (original curve) & 2 & 44 & 64,538 & 268,680 & 262,642 & 80,949 & 95,463 & -- & -- \\
+OLS (original curve) & 3 & 164 & 57,926 & 14,767,200 & 21,527,440 & 170,118 & 146,889,419 & -- & -- \\
+OLS (original curve) & 4 & 494 & 52,539 & 799,313,261 & 1,101,286,025 & 1,248,953 & 5,980,946,010 & -- & -- \\
+Ridge, alpha by inner 5-fold CV & 1 & 8 & 74,429 & 74,441 & 2,717 & 74,927 & 72,781 & 3.16 & no (interior) \\
+Ridge, alpha by inner 5-fold CV & 2 & 44 & 68,063 & 161,191 & 179,877 & 72,555 & 75,326 & 100 & no (interior) \\
+Ridge, alpha by inner 5-fold CV & 3 & 164 & 64,862 & 295,081 & 433,814 & 82,992 & 537,332 & 316 & no (interior) \\
+Ridge, alpha by inner 5-fold CV & 4 & 494 & 57,875 & 4,587,594 & 5,663,198 & 185,027 & 3,302,618 & 316 & no (interior) \\
+OLS + 1\%/99\% clipping (train-fold quantiles) & 1 & 8 & 65,163 & 65,193 & 1,381 & 64,994 & 66,216 & -- & -- \\
+OLS + 1\%/99\% clipping (train-fold quantiles) & 2 & 44 & 59,123 & 59,514 & 1,744 & 59,274 & 60,841 & -- & -- \\
+OLS + 1\%/99\% clipping (train-fold quantiles) & 3 & 164 & 55,615 & 58,306 & 2,204 & 58,941 & 58,732 & -- & -- \\
+OLS + 1\%/99\% clipping (train-fold quantiles) & 4 & 494 & 50,760 & 67,876 & 12,724 & 64,741 & 74,165 & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

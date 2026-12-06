@@ -1,0 +1,5 @@
+﻿Model,Hyperparameter,Selected,Grid min,Grid max,At grid boundary
+Logistic Regression,C,10,0.001,100,no (interior)
+Naive Bayes,alpha (CategoricalNB),1e-08,1e-08,5,lower edge
+Naive Bayes,n_bins,120,3,120,upper edge
+k-NN,n_neighbors,51,5,101,no (interior)

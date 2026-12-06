@@ -1,0 +1,7 @@
+﻿Family,Numeric imputation,Numeric scaling,Numeric discretisation,Categorical imputation,Categorical encoding,Output
+linear,median,StandardScaler,none,most frequent,OneHotEncoder(handle_unknown='ignore'),sparse
+knn,median,StandardScaler,none,most frequent,OneHotEncoder(handle_unknown='ignore'),dense
+tree,median,none,none,most frequent,OneHotEncoder(handle_unknown='ignore'),sparse
+nb_gaussian,median,StandardScaler,none,most frequent,OneHotEncoder(handle_unknown='ignore'),dense
+nb_discrete,median,none,"quantile bins (5), one-hot; capital-gain/-loss: zero vs. non-zero + quantile bins of non-zero values, one-hot",most frequent,OneHotEncoder(handle_unknown='ignore'),sparse
+nb_categorical,median,none,"quantile bins (5), ordinal codes; capital-gain/-loss: zero vs. non-zero + quantile bins of non-zero values, ordinal codes",most frequent,"integer codes, 0 = unseen level",dense

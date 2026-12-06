@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q3d alpha selected by 5-fold CV RMSE (log-spaced grids) and the resulting number of non-zero coefficients.}
+\label{tab:q3d_alpha_selection}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrl}
+\toprule
+Model & Grid & Selected alpha & CV RMSE (USD) & Non-zero coefficients & At grid boundary \\
+\midrule
+Ridge & 33 values, 1e-04 … 1e+04 & 0.5623 & 71,840 & 8 & no (interior) \\
+Lasso & 29 values, 1e-06 … 1e+01 & 0.0005623 & 71,839 & 8 & no (interior) \\
+\bottomrule
+\end{tabular}}
+\end{table}

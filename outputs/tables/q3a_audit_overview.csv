@@ -1,0 +1,10 @@
+﻿Property,Value
+Domain,"Housing / census: 1990 U.S. census, one row per California block group (Pace & Barry, 1997)"
+Source,sklearn.datasets.fetch_california_housing (StatLib)
+Task,Regression
+Target,"MedHouseVal: median house value of the block group, stored in units of 100,000 USD; reported in USD (×100,000)"
+Samples,"20640 in total; split 60/20/20 (seed 42): train 12384, validation 4128, test 4128"
+Features,"8 numeric: MedInc, HouseAge, AveRooms, AveBedrms, Population, AveOccup, Latitude, Longitude"
+Audit rows,training split only (n = 12384); validation/test values are not inspected
+Missing values (train),0 cells
+Duplicate rows (train),0

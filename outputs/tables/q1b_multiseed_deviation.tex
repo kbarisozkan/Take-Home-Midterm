@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1b absolute class-proportion deviation from the full-data >50K rate over 1000 seeds (pp = percentage points).}
+\label{tab:q1b_multiseed_deviation}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{llrrrrrrr}
+\toprule
+Method & Split & Mean |dev| (pp) & SD (pp) & Median (pp) & 95th pct (pp) & Max (pp) & Seeds $>$0.5pp (\%) & Seeds $>$1pp (\%) \\
+\midrule
+stratified & train & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 & 0.000 \\
+stratified & val & 0.006 & 0.000 & 0.006 & 0.006 & 0.006 & 0.000 & 0.000 \\
+stratified & test & 0.005 & 0.000 & 0.005 & 0.005 & 0.005 & 0.000 & 0.000 \\
+stratified & max over splits & 0.006 & 0.000 & 0.006 & 0.006 & 0.006 & 0.000 & 0.000 \\
+random & train & 0.126 & 0.095 & 0.109 & 0.314 & 0.518 & 0.200 & 0.000 \\
+random & val & 0.310 & 0.232 & 0.261 & 0.752 & 1.213 & 19.800 & 1.100 \\
+random & test & 0.296 & 0.224 & 0.241 & 0.711 & 1.244 & 18.300 & 0.700 \\
+random & max over splits & 0.431 & 0.227 & 0.404 & 0.875 & 1.244 & 34.600 & 1.800 \\
+\bottomrule
+\end{tabular}}
+\end{table}

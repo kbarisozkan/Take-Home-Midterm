@@ -1,0 +1,30 @@
+[Q5a] fold-wise CV written
+[Q5] fitted logreg: train 0.68s, predict 0.04s, steps 5, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted naive_bayes: train 0.20s, predict 0.04s, steps 7, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted knn: train 0.14s, predict 2.88s, steps 5, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted tree: train 4.20s, predict 0.23s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted rf: train 26.63s, predict 0.36s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted ada: train 128.18s, predict 3.20s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5] fitted gb: train 99.55s, predict 0.18s, steps 4, max |Δp| vs saved validation proba 0.00e+00
+[Q5b] MCAR missing values 0 done
+[Q5b] MCAR missing values 0.1 done
+[Q5b] MCAR missing values 0.2 done
+[Q5b] MCAR missing values 0.3 done
+[Q5b] MCAR missing values 0.4 done
+[Q5b] Gaussian noise (numeric) 0 done
+[Q5b] Gaussian noise (numeric) 0.1 done
+[Q5b] Gaussian noise (numeric) 0.25 done
+[Q5b] Gaussian noise (numeric) 0.5 done
+[Q5b] Gaussian noise (numeric) 1 done
+[Q5c] CV ranking: gb=0.8131, ada=0.8055, naive_bayes=0.7960, tree=0.7952, rf=0.7948, logreg=0.7776, knn=0.7676; comparisons [('gb', 'ada'), ('gb', 'logreg')]
+[Q5c] validation GB−AdaBoost @OOF t: Δ=+0.0052 CI [-0.0001, +0.0103] P(Δ>0)=0.9737
+[Q5c] validation GB−AdaBoost @0.5: Δ=+0.0061 CI [+0.0003, +0.0116] P(Δ>0)=0.9808
+[Q5c] validation GB−LR @OOF t: Δ=+0.0240 CI [+0.0171, +0.0310] P(Δ>0)=1.0000
+[Q5c] validation GB−LR @0.5: Δ=+0.0392 CI [+0.0320, +0.0465] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−AdaBoost @OOF t: Δ=+0.0076 CI [+0.0043, +0.0109] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−AdaBoost @0.5: Δ=+0.0076 CI [+0.0042, +0.0111] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−LR @OOF t: Δ=+0.0290 CI [+0.0249, +0.0330] P(Δ>0)=1.0000
+[Q5c] OOF (training split) GB−LR @0.5: Δ=+0.0355 CI [+0.0312, +0.0399] P(Δ>0)=1.0000
+[Q5d] base winner: naive_bayes (score 0.712); Dirichlet wins: naive_bayes=0.514, logreg=0.324, gb=0.148, rf=0.014, knn=0.000, tree=0.000, ada=0.000
+[Q5e] --no-test: validation dry run only; selection not frozen, test split not loaded
+Timings (s): Q5a=1.4, fit=266.5, Q5b=392.5, Q5c=20.2, Q5d=2.2, total=694.5

@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4d boosting staged curves (staged_predict, threshold 0.5): per learning rate, the stage with the highest mean CV Macro-F1 (5 saved folds) and the validation Macro-F1 (model refitted on the training split); other hyperparameters fixed at the grid-search selection.}
+\label{tab:q4d_staged_summary}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lrp{0.14\linewidth}rrrrrrrl}
+\toprule
+Model & learning\_rate & Fixed params & Stage with max CV Macro-F1 & Max CV Macro-F1 & Val Macro-F1 at that stage & Stage with max val Macro-F1 & Max val Macro-F1 & CV Macro-F1 at 400 & Val Macro-F1 at 400 & Selected (grid search) \\
+\midrule
+AdaBoost & 0.0500 & base\_max\_depth=2 & 396 & 0.7671 & 0.7681 & 379 & 0.7683 & 0.7669 & 0.7681 &  \\
+AdaBoost & 0.1000 & base\_max\_depth=2 & 381 & 0.7752 & 0.7806 & 391 & 0.7817 & 0.7747 & 0.7811 &  \\
+AdaBoost & 0.5000 & base\_max\_depth=2 & 400 & 0.7855 & 0.7931 & 398 & 0.7932 & 0.7855 & 0.7931 &  \\
+AdaBoost & 1.0000 & base\_max\_depth=2 & 392 & 0.7933 & 0.8004 & 355 & 0.8023 & 0.7932 & 0.8004 & yes \\
+Gradient boosting & 0.0500 & max\_depth=4 & 383 & 0.8114 & 0.8198 & 382 & 0.8198 & 0.8111 & 0.8196 &  \\
+Gradient boosting & 0.1000 & max\_depth=4 & 364 & 0.8130 & 0.8207 & 381 & 0.8216 & 0.8120 & 0.8206 & yes \\
+Gradient boosting & 0.2000 & max\_depth=4 & 186 & 0.8125 & 0.8192 & 101 & 0.8216 & 0.8071 & 0.8169 &  \\
+\bottomrule
+\end{tabular}}
+\end{table}

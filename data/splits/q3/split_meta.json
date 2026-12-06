@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "method": "random two-stage train_test_split: 20% test, then 25% of the rest as validation",
+  "sizes": {
+    "train": 12384,
+    "val": 4128,
+    "test": 4128
+  },
+  "cv": "KFold(n_splits=5, shuffle=True, random_state=42) on the training split",
+  "dataset_file": "data/processed/california_housing.csv",
+  "dataset_sha256": "22e35693bc1326b6bc81728e267e0971ce75402ad43920ecac25bed3cecd67c8"
+}

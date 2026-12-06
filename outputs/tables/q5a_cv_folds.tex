@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q5a fold-wise Macro-F1 on the 5 saved folds of the training split (out-of-fold predictions; mean $\pm$ SD with ddof=0, as in GridSearchCV), at threshold 0.5 and at each candidate's OOF threshold. The OOF threshold was chosen on all OOF rows including the evaluated fold, so the @OOF t values are slightly optimistic. Last column: difference to the GridSearchCV mean stored in the config (here a row counts as >50K if p $\geq$ 0.5, while predict() assigns ties p = 0.5 to <=50K; only the decision tree has such ties).}
+\label{tab:q5a_cv_folds}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.2\linewidth}lllllll}
+\toprule
+Model & Hyperparameters & OOF t & CV Macro-F1 @0.5 & Folds @0.5 & CV Macro-F1 @OOF t & Folds @OOF t & $\Delta$ mean (t $-$ 0.5) & |@0.5 $-$ GridSearchCV| \\
+\midrule
+Logistic Regression & C=10.0, class\_weight=None & 0.38 & 0.7776 $\pm$ 0.0093 & 0.770 0.781 0.768 0.794 0.775 & 0.7888 $\pm$ 0.0053 & 0.786 0.787 0.785 0.799 0.786 & +0.0112 & 0.0e+00 \\
+Naive Bayes & CategoricalNB, n\_bins=120, alpha=1e-08 & 0.74 & 0.7960 $\pm$ 0.0050 & 0.793 0.803 0.792 0.801 0.791 & 0.8020 $\pm$ 0.0061 & 0.792 0.802 0.802 0.811 0.802 & +0.0060 & 0.0e+00 \\
+k-NN & n\_neighbors=51, p=2, weights=uniform & 0.38 & 0.7676 $\pm$ 0.0074 & 0.764 0.765 0.760 0.781 0.768 & 0.7773 $\pm$ 0.0044 & 0.774 0.776 0.773 0.786 0.777 & +0.0097 & 0.0e+00 \\
+Decision tree & ccp\_alpha=0.0003, criterion=entropy, max\_depth=None, min\_samples\_leaf=1 & 0.44 & 0.7952 $\pm$ 0.0022 & 0.796 0.792 0.794 0.796 0.799 & 0.8000 $\pm$ 0.0053 & 0.800 0.794 0.798 0.810 0.798 & +0.0048 & 2.3e-04 \\
+Random forest & max\_depth=20, max\_features=0.5, n\_estimators=200 & 0.45 & 0.7948 $\pm$ 0.0081 & 0.789 0.792 0.789 0.811 0.793 & 0.7986 $\pm$ 0.0079 & 0.796 0.790 0.798 0.814 0.796 & +0.0038 & 0.0e+00 \\
+AdaBoost & base\_max\_depth=3, learning\_rate=1.0, n\_estimators=778 & 0.49 & 0.8055 $\pm$ 0.0082 & 0.797 0.803 0.802 0.821 0.804 & 0.8102 $\pm$ 0.0037 & 0.812 0.814 0.810 0.813 0.803 & +0.0047 & 0.0e+00 \\
+Gradient boosting & learning\_rate=0.05, max\_depth=5, n\_estimators=505 & 0.39 & 0.8131 $\pm$ 0.0053 & 0.811 0.810 0.813 0.823 0.808 & 0.8179 $\pm$ 0.0035 & 0.819 0.812 0.819 0.823 0.817 & +0.0047 & 0.0e+00 \\
+\bottomrule
+\end{tabular}}
+\end{table}

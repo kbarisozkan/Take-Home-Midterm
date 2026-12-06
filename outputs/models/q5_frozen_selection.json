@@ -1,0 +1,373 @@
+{
+  "frozen_at": "2026-12-06T01:16:12",
+  "seed": 42,
+  "selection_rule": "Selected model = the candidate with the highest weighted multi-criteria score with the base weights (performance 0.40, robustness 0.20, interpretability 0.15, cost 0.15, implementation complexity 0.10; criteria min-max normalized across the 7 candidates as in q5d_criteria; ties broken by the higher CV Macro-F1). Every candidate keeps its finalized Q2/Q4 hyperparameters, is fitted on the training split only (no refit on training+validation) and is applied with its OOF threshold. Primary test metric: Macro-F1 at the OOF threshold. Decided before the test split is loaded; nothing is re-tuned afterwards.",
+  "primary_metric": "Macro-F1 at the candidate's OOF threshold",
+  "base_weights": {
+    "performance": 0.4,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "cost": 0.15,
+    "complexity": 0.1
+  },
+  "criteria": {
+    "performance": "mean 5-fold CV Macro-F1 at threshold 0.5 (higher better)",
+    "robustness": "relative validation Macro-F1 drop at 40% MCAR, OOF threshold (lower better)",
+    "interpretability": "fixed scale LR 5, NB 4, DT 3, kNN 2, RF/AdaBoost/GB 1 (higher better)",
+    "cost": "log10(train + validation inference seconds) (lower better)",
+    "complexity": "tuned hyperparameters + fitted pipeline components (lower better)",
+    "normalization": "min-max across the 7 candidates, 1 = best"
+  },
+  "selected_model": "naive_bayes",
+  "selected_display_name": "Naive Bayes",
+  "models": {
+    "logreg": {
+      "display_name": "Logistic Regression",
+      "source": "outputs/models/q2_final_configs.json",
+      "estimator": "LogisticRegression",
+      "params": {
+        "max_iter": 5000,
+        "random_state": 42,
+        "C": 10.0,
+        "class_weight": null
+      },
+      "prep_family": "linear",
+      "prep_kwargs": {},
+      "summary": "C=10.0, class_weight=None",
+      "threshold_oof": 0.38,
+      "threshold_rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only",
+      "cv_macro_f1_at_0.5": {
+        "mean": 0.7776207623537256,
+        "sd": 0.009270474906995544
+      },
+      "cv_macro_f1_at_oof_t": {
+        "mean": 0.788833028372202,
+        "sd": 0.00531253308993541
+      },
+      "validation_macro_f1_at_0.5": 0.7818406491487611,
+      "validation_macro_f1_at_oof_t": 0.7975872478326101,
+      "mcda_raw": {
+        "performance": 0.7776207623537256,
+        "robustness": 0.11963688047686397,
+        "interpretability": 5.0,
+        "cost": -0.3313734241126005,
+        "complexity": 7.0
+      },
+      "mcda_normalized": {
+        "performance": 0.2200046951256046,
+        "robustness": 0.0735449694992375,
+        "interpretability": 1.0,
+        "cost": 0.8693828457545186,
+        "complexity": 1.0
+      },
+      "mcda_score": 0.48311829881326707,
+      "timing_q5": {
+        "train_s": 0.4387515999987954,
+        "predict_val_s": 0.02750670000023092,
+        "total_s": 0.46625829999902635,
+        "timed_repetitions": 3,
+        "val_proba_max_abs_diff_vs_saved": 0.0,
+        "pipeline_steps": 5
+      }
+    },
+    "naive_bayes": {
+      "display_name": "Naive Bayes",
+      "source": "outputs/models/q2_final_configs.json",
+      "estimator": "CategoricalNB",
+      "params": {
+        "alpha": 1e-08
+      },
+      "prep_family": "nb_categorical",
+      "prep_kwargs": {
+        "n_bins": 120
+      },
+      "summary": "CategoricalNB, n_bins=120, alpha=1e-08",
+      "threshold_oof": 0.74,
+      "threshold_rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only",
+      "cv_macro_f1_at_0.5": {
+        "mean": 0.7960201074631523,
+        "sd": 0.005000599089132518
+      },
+      "cv_macro_f1_at_oof_t": {
+        "mean": 0.8020465113885233,
+        "sd": 0.006094881390214626
+      },
+      "validation_macro_f1_at_0.5": 0.8021269218258785,
+      "validation_macro_f1_at_oof_t": 0.8091294353969483,
+      "mcda_raw": {
+        "performance": 0.7960201074631523,
+        "robustness": 0.06196576723244154,
+        "interpretability": 4.0,
+        "cost": -0.6996454228996936,
+        "complexity": 10.0
+      },
+      "mcda_normalized": {
+        "performance": 0.6243806792081017,
+        "robustness": 1.0,
+        "interpretability": 0.75,
+        "cost": 1.0,
+        "complexity": 0.0
+      },
+      "mcda_score": 0.7122522716832407,
+      "timing_q5": {
+        "train_s": 0.1697387999993225,
+        "predict_val_s": 0.02995039999950677,
+        "total_s": 0.19968919999882928,
+        "timed_repetitions": 3,
+        "val_proba_max_abs_diff_vs_saved": 0.0,
+        "pipeline_steps": 7
+      }
+    },
+    "knn": {
+      "display_name": "k-NN",
+      "source": "outputs/models/q2_final_configs.json",
+      "estimator": "KNeighborsClassifier",
+      "params": {
+        "n_neighbors": 51,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "prep_family": "knn",
+      "prep_kwargs": {},
+      "summary": "n_neighbors=51, p=2, weights=uniform",
+      "threshold_oof": 0.38,
+      "threshold_rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only",
+      "cv_macro_f1_at_0.5": {
+        "mean": 0.7676104193297828,
+        "sd": 0.007363642465808281
+      },
+      "cv_macro_f1_at_oof_t": {
+        "mean": 0.777278120964966,
+        "sd": 0.004362518026355942
+      },
+      "validation_macro_f1_at_0.5": 0.7715843209573617,
+      "validation_macro_f1_at_oof_t": 0.7803682217778647,
+      "mcda_raw": {
+        "performance": 0.7676104193297828,
+        "robustness": 0.09183567669127139,
+        "interpretability": 2.0,
+        "cost": 0.2689702742430972,
+        "complexity": 8.0
+      },
+      "mcda_normalized": {
+        "performance": 0.0,
+        "robustness": 0.5201561696676353,
+        "interpretability": 0.25,
+        "cost": 0.6564554830804894,
+        "complexity": 0.6666666666666666
+      },
+      "mcda_score": 0.30666622306226715,
+      "timing_q5": {
+        "train_s": 0.15640480000001844,
+        "predict_val_s": 1.7012725000022328,
+        "total_s": 1.8576773000022513,
+        "timed_repetitions": 3,
+        "val_proba_max_abs_diff_vs_saved": 0.0,
+        "pipeline_steps": 5
+      }
+    },
+    "tree": {
+      "display_name": "Decision tree",
+      "source": "outputs/models/q4_final_configs.json",
+      "estimator": "DecisionTreeClassifier",
+      "params": {
+        "ccp_alpha": 0.0003,
+        "criterion": "entropy",
+        "max_depth": null,
+        "min_samples_leaf": 1
+      },
+      "prep_family": "tree",
+      "prep_kwargs": {
+        "dense": true
+      },
+      "summary": "ccp_alpha=0.0003, criterion=entropy, max_depth=None, min_samples_leaf=1",
+      "threshold_oof": 0.44,
+      "threshold_rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only",
+      "cv_macro_f1_at_0.5": {
+        "mean": 0.7952157524689424,
+        "sd": 0.0022055551595666517
+      },
+      "cv_macro_f1_at_oof_t": {
+        "mean": 0.8000420706381359,
+        "sd": 0.00526137507230912
+      },
+      "validation_macro_f1_at_0.5": 0.7987151229128571,
+      "validation_macro_f1_at_oof_t": 0.7998069060663702,
+      "mcda_raw": {
+        "performance": 0.7952157524689424,
+        "robustness": 0.12421499827525896,
+        "interpretability": 3.0,
+        "cost": -0.1995811205053972,
+        "complexity": 8.0
+      },
+      "mcda_normalized": {
+        "performance": 0.6067027759783464,
+        "robustness": 0.0,
+        "interpretability": 0.5,
+        "cost": 0.8226393091692636,
+        "complexity": 0.6666666666666666
+      },
+      "mcda_score": 0.5077436734333948,
+      "timing_q5": {
+        "train_s": 0.598733099999663,
+        "predict_val_s": 0.03283309999824269,
+        "total_s": 0.6315661999979056,
+        "timed_repetitions": 3,
+        "val_proba_max_abs_diff_vs_saved": 0.0,
+        "pipeline_steps": 4
+      }
+    },
+    "rf": {
+      "display_name": "Random forest",
+      "source": "outputs/models/q4_final_configs.json",
+      "estimator": "RandomForestClassifier",
+      "params": {
+        "max_depth": 20,
+        "max_features": 0.5,
+        "n_estimators": 200
+      },
+      "prep_family": "tree",
+      "prep_kwargs": {
+        "dense": true
+      },
+      "summary": "max_depth=20, max_features=0.5, n_estimators=200",
+      "threshold_oof": 0.45,
+      "threshold_rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only",
+      "cv_macro_f1_at_0.5": {
+        "mean": 0.7947947554651261,
+        "sd": 0.008074501606766772
+      },
+      "cv_macro_f1_at_oof_t": {
+        "mean": 0.79863072134794,
+        "sd": 0.007856686724453202
+      },
+      "validation_macro_f1_at_0.5": 0.8038727551973017,
+      "validation_macro_f1_at_oof_t": 0.8068000531047521,
+      "mcda_raw": {
+        "performance": 0.7947947554651261,
+        "robustness": 0.09318511957128849,
+        "interpretability": 1.0,
+        "cost": 1.4079099780503461,
+        "complexity": 7.0
+      },
+      "mcda_normalized": {
+        "performance": 0.5974502141778311,
+        "robustness": 0.49847810461509046,
+        "interpretability": 0.0,
+        "cost": 0.2525011681761434,
+        "complexity": 1.0
+      },
+      "mcda_score": 0.47655088182057204,
+      "timing_q5": {
+        "train_s": 25.226097599999775,
+        "predict_val_s": 0.35445830000026035,
+        "total_s": 25.580555900000036,
+        "timed_repetitions": 1,
+        "val_proba_max_abs_diff_vs_saved": 0.0,
+        "pipeline_steps": 4
+      }
+    },
+    "ada": {
+      "display_name": "AdaBoost",
+      "source": "outputs/models/q4_final_configs.json",
+      "estimator": "AdaBoostClassifier",
+      "params": {
+        "estimator__max_depth": 3,
+        "learning_rate": 1.0,
+        "n_estimators": 778
+      },
+      "prep_family": "tree",
+      "prep_kwargs": {
+        "dense": true
+      },
+      "summary": "base_max_depth=3, learning_rate=1.0, n_estimators=778",
+      "threshold_oof": 0.49,
+      "threshold_rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only",
+      "cv_macro_f1_at_0.5": {
+        "mean": 0.8054708173291235,
+        "sd": 0.008214194586942844
+      },
+      "cv_macro_f1_at_oof_t": {
+        "mean": 0.8101852057775372,
+        "sd": 0.003712281161179487
+      },
+      "validation_macro_f1_at_0.5": 0.8149002158450283,
+      "validation_macro_f1_at_oof_t": 0.8163692295105838,
+      "mcda_raw": {
+        "performance": 0.8054708173291235,
+        "robustness": 0.12415487480258232,
+        "interpretability": 1.0,
+        "cost": 2.1198310916089897,
+        "complexity": 7.0
+      },
+      "mcda_normalized": {
+        "performance": 0.8320859034756913,
+        "robustness": 0.0009658508493910205,
+        "interpretability": 0.0,
+        "cost": 0.0,
+        "complexity": 1.0
+      },
+      "mcda_score": 0.4330275315601547,
+      "timing_q5": {
+        "train_s": 128.51690860000235,
+        "predict_val_s": 3.2575047999998787,
+        "total_s": 131.77441340000223,
+        "timed_repetitions": 1,
+        "val_proba_max_abs_diff_vs_saved": 0.0,
+        "pipeline_steps": 4
+      }
+    },
+    "gb": {
+      "display_name": "Gradient boosting",
+      "source": "outputs/models/q4_final_configs.json",
+      "estimator": "GradientBoostingClassifier",
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "n_estimators": 505
+      },
+      "prep_family": "tree",
+      "prep_kwargs": {
+        "dense": true
+      },
+      "summary": "learning_rate=0.05, max_depth=5, n_estimators=505",
+      "threshold_oof": 0.39,
+      "threshold_rule": "argmax of OOF Macro-F1 over thresholds 0.05..0.95 (step 0.01), training split only",
+      "cv_macro_f1_at_0.5": {
+        "mean": 0.8131110074796297,
+        "sd": 0.005266144107950549
+      },
+      "cv_macro_f1_at_oof_t": {
+        "mean": 0.817854324781979,
+        "sd": 0.00348869134237455
+      },
+      "validation_macro_f1_at_0.5": 0.8210303814871529,
+      "validation_macro_f1_at_oof_t": 0.8215420961676385,
+      "mcda_raw": {
+        "performance": 0.8131110074796297,
+        "robustness": 0.09832950133731067,
+        "interpretability": 1.0,
+        "cost": 2.0194512611924913,
+        "complexity": 7.0
+      },
+      "mcda_normalized": {
+        "performance": 1.0,
+        "robustness": 0.4158364128248147,
+        "interpretability": 0.0,
+        "cost": 0.03560229351085425,
+        "complexity": 1.0
+      },
+      "mcda_score": 0.5885076265915912,
+      "timing_q5": {
+        "train_s": 104.40763810000135,
+        "predict_val_s": 0.17299370000182535,
+        "total_s": 104.58063180000318,
+        "timed_repetitions": 1,
+        "val_proba_max_abs_diff_vs_saved": 0.0,
+        "pipeline_steps": 4
+      }
+    }
+  },
+  "fit_data": "training split (29,304 rows); no refit on training+validation",
+  "test_split_loaded_before_freeze": false
+}

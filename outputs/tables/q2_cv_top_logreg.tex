@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q2b top-5 candidates for Logistic Regression (5-fold CV on the training split, mean $\pm$ SD).}
+\label{tab:q2_cv_top_logreg}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{rp{0.2\linewidth}p{0.28\linewidth}lll}
+\toprule
+Rank & Representation & Parameters & Macro-F1 & Accuracy & ROC-AUC \\
+\midrule
+1 & -- & C=10.0, class\_weight=None & 0.7776 $\pm$ 0.0093 & 0.8493 $\pm$ 0.0068 & 0.9041 $\pm$ 0.0048 \\
+2 & -- & C=1.0, class\_weight=None & 0.7776 $\pm$ 0.0091 & 0.8494 $\pm$ 0.0067 & 0.9042 $\pm$ 0.0048 \\
+3 & -- & C=100.0, class\_weight=None & 0.7771 $\pm$ 0.0090 & 0.8490 $\pm$ 0.0066 & 0.9040 $\pm$ 0.0048 \\
+4 & -- & C=0.1, class\_weight=None & 0.7757 $\pm$ 0.0090 & 0.8486 $\pm$ 0.0067 & 0.9043 $\pm$ 0.0049 \\
+5 & -- & C=0.01, class\_weight=None & 0.7684 $\pm$ 0.0082 & 0.8467 $\pm$ 0.0056 & 0.9020 $\pm$ 0.0049 \\
+\bottomrule
+\end{tabular}}
+\end{table}

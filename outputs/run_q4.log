@@ -1,0 +1,36 @@
+D:\Masaüstü\CENG463\CENG463 Take Home Midterm\.venv\Lib\site-packages\sklearn\ensemble\_forest.py:589: UserWarning: Some inputs do not have OOB scores. This probably means too few trees were used to compute any reliable OOB estimates.
+  warn(
+[Q4a] tree: 504 candidates, CV Macro-F1 0.7950 ± 0.0025, params {'ccp_alpha': 0.0003, 'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 1} (760.7s)
+[Q4a] rf: 36 candidates, CV Macro-F1 0.7948 ± 0.0081, params {'max_depth': 20, 'max_features': 0.5, 'n_estimators': 200} (1127.6s)
+[Q4a] ada: 32 candidates, CV Macro-F1 0.7932 ± 0.0044, params {'estimator__max_depth': 2, 'learning_rate': 1.0, 'n_estimators': 400} (1221.8s)
+[Q4a] gb: 27 candidates, CV Macro-F1 0.8120 ± 0.0043, params {'learning_rate': 0.1, 'max_depth': 4, 'n_estimators': 400} (1625.5s)
+[Q4a] ref: 1 candidates, CV Macro-F1 0.7960 ± 0.0050, params {'alpha': 1e-08} (0.9s)
+[Q4f] tree: val Macro-F1 0.7987, OOF t=0.44 → 0.7998
+[Q4f] rf: val Macro-F1 0.8039, OOF t=0.45 → 0.8068
+[Q4f] ada: val Macro-F1 0.8004, OOF t=0.49 → 0.8106
+[Q4f] gb: val Macro-F1 0.8206, OOF t=0.41 → 0.8230
+[Q4f] ref: val Macro-F1 0.8021, OOF t=0.74 → 0.8091
+[Q4f] configs written to outputs\models\q4_final_configs.json
+[Q4b] tree analysis written
+[Q4c] max_features=sqrt: corr 0.651, tree err 0.1701, ensemble err 0.1334
+[Q4c] max_features=0.25: corr 0.641, tree err 0.1701, ensemble err 0.1339
+[Q4c] max_features=0.5: corr 0.626, tree err 0.1719, ensemble err 0.1327
+[Q4c] max_features=1.0: corr 0.625, tree err 0.1728, ensemble err 0.1335
+[Q4c] random-forest curves and tree correlation written
+[Q4d] staged boosting curves written
+[Q4e] importance tree: top MDI marital-status, top permutation marital-status
+[Q4e] importance rf: top MDI marital-status, top permutation marital-status
+[Q4e] importance ada: top MDI capital-gain, top permutation marital-status
+[Q4e] importance gb: top MDI marital-status, top permutation marital-status
+[Q4e] noise tree: MDI rank continuous=11, binary=14
+[Q4e] noise rf: MDI rank continuous=6, binary=15
+[Q4e] noise gb: MDI rank continuous=9, binary=16
+[Q4e] importance analyses written
+
+Model | params | CV Macro-F1 | Val Macro-F1 @0.5 | OOF t | Val @t | train s | infer ms/1000
+Decision tree | {'ccp_alpha': 0.0003, 'criterion': 'entropy', 'max_depth': None, 'min_samples_leaf': 1} | 0.7950 ± 0.0025 | 0.7987 | 0.44 | 0.7998 | 0.73 | 4.4
+Random forest | {'max_depth': 20, 'max_features': 0.5, 'n_estimators': 200} | 0.7948 ± 0.0081 | 0.8039 | 0.45 | 0.8068 | 24.73 | 151.1
+AdaBoost | {'estimator__max_depth': 2, 'learning_rate': 1.0, 'n_estimators': 400} | 0.7932 ± 0.0044 | 0.8004 | 0.49 | 0.8106 | 47.57 | 180.5
+Gradient boosting | {'learning_rate': 0.1, 'max_depth': 4, 'n_estimators': 400} | 0.8120 ± 0.0043 | 0.8206 | 0.41 | 0.8230 | 64.92 | 13.1
+Naive Bayes (Q2 reference) | {'alpha': 1e-08} | 0.7960 ± 0.0050 | 0.8021 | 0.74 | 0.8091 | 0.17 | 3.2
+Timings (s): Q4a tuning=4736.8, Q4f validation+OOF=335.1, Q4b tree=6.7, Q4c random forest=266.8, Q4d staged=1014.9, Q4e importance=500.4, total=6860.6

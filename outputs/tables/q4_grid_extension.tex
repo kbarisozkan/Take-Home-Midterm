@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q4 targeted grid extension in the direction of the grid edges (same 5 saved folds, Macro-F1). Boosting: number of stages chosen by staged CV (argmax of the mean fold Macro-F1 over combinations $\times$ stages). Adopted = the extension candidate has a higher mean CV Macro-F1 than the original-grid selection.}
+\label{tab:q4_grid_extension}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{lp{0.2\linewidth}rp{0.22\linewidth}llll}
+\toprule
+Model & Extension grid & Candidates (combos $\times$ stages) & Best extension candidate & Extension CV Macro-F1 & Original-grid CV Macro-F1 & Adopted & Search time (s) \\
+\midrule
+Gradient boosting & learning\_rate $\in$ \{0.05, 0.1\}; max\_depth $\in$ \{5, 6\}; n\_estimators: staged 1--800 & 3200 & learning\_rate=0.05, max\_depth=5, n\_estimators=505 & 0.8131 $\pm$ 0.0053 & 0.8120 $\pm$ 0.0043 & yes & 1776 \\
+AdaBoost & base tree max\_depth $\in$ \{3\}; learning\_rate $\in$ \{1, 1.5\}; n\_estimators: staged 1--800 & 1600 & base\_max\_depth=3, learning\_rate=1, n\_estimators=778 & 0.8055 $\pm$ 0.0082 & 0.7932 $\pm$ 0.0044 & yes & 680 \\
+Random forest & max\_features $\in$ \{0.75, 1\}; max\_depth $\in$ \{20, None\}; n\_estimators $\in$ \{200\} & 4 & max\_features=1, max\_depth=20, n\_estimators=200 & 0.7926 $\pm$ 0.0082 & 0.7948 $\pm$ 0.0081 & no & 333 \\
+\bottomrule
+\end{tabular}}
+\end{table}

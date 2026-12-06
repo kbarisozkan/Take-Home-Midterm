@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Q1d leakage demonstration: set-up details and diagnostics.}
+\label{tab:q1d_leakage_details}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{p{0.6\linewidth}l}
+\toprule
+Quantity & Value \\
+\midrule
+Training rows used for CV & 29304 \\
+CV folds (StratifiedKFold, shuffle, seed 42) & 5 \\
+Held-out fold sizes & 5861, 5861, 5861, 5861, 5860 \\
+A: encoded columns before selection & 105 \\
+A: size of symmetric difference between all-rows selection and in-fold selection (per fold) & 2, 0, 0, 0, 0 \\
+B: noise features / kept by SelectKBest & 2000 / 20 \\
+C: distinct fnlwgt values in training split & 20141 \\
+C: rows whose fnlwgt value occurs only once in the training split & 49.81\% \\
+C: rows whose leaky feature equals their own label exactly (0 or 1) & 76.87\% \\
+\bottomrule
+\end{tabular}}
+\end{table}

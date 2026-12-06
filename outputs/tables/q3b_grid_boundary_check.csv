@@ -1,0 +1,8 @@
+﻿Model,Hyperparameter,Selected,Grid min,Grid max,At grid boundary
+Ridge,alpha,0.5623,0.0001,1e+04,no (interior)
+Lasso,alpha,0.0005623,1e-06,10,no (interior)
+Decision tree,max_depth,20,3,None (unlimited),no (interior)
+Decision tree,min_samples_leaf,20,1,100,no (interior)
+Random forest,max_depth,None (unlimited),10,None (unlimited),upper edge
+Random forest,max_features,0.33,0.33,1,lower edge
+Random forest,min_samples_leaf,1,1,5,lower edge

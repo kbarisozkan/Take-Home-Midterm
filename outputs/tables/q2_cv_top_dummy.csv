@@ -1,0 +1,2 @@
+﻿Rank,Representation,Parameters,Macro-F1,Accuracy,ROC-AUC
+1,--,strategy=most_frequent,0.4320 ± 0.0000,0.7607 ± 0.0001,0.5000 ± 0.0000

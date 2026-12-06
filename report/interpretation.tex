@@ -1,0 +1,628 @@
+% =====================================================================
+% interpretation.tex -- interpretation, error analysis and model-selection rationale
+% Usage: \input{interpretation.tex} in the preamble of main.tex (after the generated
+% number files); replace each "% TODO-INTERPRETATION" by the macro named in the
+% comment above its definition. All numbers quoted here are taken from the tables in
+% outputs/tables/ (file names given in brackets where useful).
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% main.tex line ~97  (Section 2.1, after Figure q1a_numeric)
+\newcommand{\InterpQoneA}{%
+\paragraph{Interpretation (Q1a).}
+The audit identifies five properties that shape every later design decision.
+(i) \emph{Imbalance}: with 23.93\,\% positives a constant ``$\leq$50K'' predictor already reaches 76.1\,\% accuracy,
+so accuracy alone cannot separate useful from useless models; Macro-F1 (primary) and PR-AUC (threshold-free,
+chance level 0.239) are used instead.
+(ii) \emph{Informative missingness}: missing values occur only in \texttt{workclass}, \texttt{occupation} and
+\texttt{native-country}, and rows with a missing \texttt{workclass}/\texttt{occupation} have a $>$50K rate of 9.4\,\%
+versus 24.8\,\% when observed. The data are therefore not missing completely at random; most-frequent imputation
+(our default) discards this signal, and an explicit ``missing'' level is a better-founded alternative
+(listed as an improvement in Section~6).
+(iii) \emph{Top-coding and redundancy}: \texttt{capital-gain}$=$99{,}999 is a sentinel/top-code (next value
+41{,}310) with a 100\,\% $>$50K rate, i.e.\ a near-deterministic but censored predictor; \texttt{education} and
+\texttt{education-num} are an exact 1:1 recoding of the same variable, which violates the independence assumption
+of Naive Bayes (evidence counted twice) and splits importance arbitrarily between the two columns (confirmed in Q4e).
+(iv) \emph{Survey artefacts}: \texttt{fnlwgt} is a CPS sampling weight, not a personal attribute; it has 58.4\,\%
+unique values and essentially zero association with the target (Spearman $-0.006$). Its high cardinality makes it a
+natural vehicle for target leakage (Q1d, scenario C) and for impurity-importance bias (Q4e).
+(v) \emph{Duplicates and conflicts}: the 52 exact duplicates were kept, because 14 coarse census attributes can
+coincide for different people and removing them would alter the sampled distribution; only 13 validation and
+15 test rows share a feature vector with a training row (0.13--0.15\,\%), so the resulting optimism is negligible.
+The 5 groups of identical feature vectors with different labels show that the Bayes error is strictly positive.
+Finally, \texttt{sex} and \texttt{race} are sensitive attributes with large outcome disparities
+($>$50K: 10.9\,\% of women vs.\ 30.4\,\% of men); models will reproduce these disparities, and fairness is not
+evaluated in this study (Section~6, limitations).
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~120  (Section 2.2, after Table q1c_fit_checks)
+\newcommand{\InterpQoneC}{%
+\paragraph{Interpretation (Q1c): which transformations matter for which family.}
+\emph{Logistic Regression}: standardisation matters because the $\ell_2$ penalty acts on all coefficients with the same
+strength; unscaled \texttt{fnlwgt} (range $>10^6$) and \texttt{capital-gain} would be penalised very differently from
+age. One-hot encoding is required because the model is linear in its inputs; an unseen category becomes an all-zero
+block, i.e.\ it is scored like the reference level.
+\emph{$k$-NN}: scaling is essential, since without it Euclidean distance would be dominated almost entirely by
+\texttt{fnlwgt} and \texttt{capital-gain}; even after scaling, each mismatching categorical variable contributes a
+fixed distance of $\sqrt{2}$, so the relative weight of categorical and numeric information is an implicit design
+choice.
+\emph{Naive Bayes}: the representation is the key decision. Gaussian NB assumes normal class-conditional densities,
+which is badly violated by the zero-inflated capital variables and by binary one-hot columns; this is why it is the
+weakest NB variant (CV Macro-F1 0.759, Table~\ref{tab:q2_nb_representations}). Discretisation removes the
+distributional assumption, and the zero/non-zero code is necessary because plain quantile binning puts $>$90\,\% of the
+rows (the zeros) and all positive values into one bin.
+\emph{Trees and ensembles}: splits are invariant to monotone transformations, so scaling is unnecessary; imputation
+is still needed because scikit-learn's classic tree ensembles are fitted on a complete matrix.
+For all families, Table~\ref{tab:q1c_fit_checks} verifies the leakage-safety claim empirically: the fitted medians,
+means and category sets equal the training-split statistics exactly, while the scaled validation columns are
+\emph{not} centred (max $|$mean$|$ = 0.024), which is the expected signature of a transformation that has not seen
+the validation data.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~147  (Section 2.3, after Figure q1d)
+\newcommand{\InterpQoneD}{%
+\paragraph{Interpretation (Q1d): why the apparent improvements are untrustworthy.}
+The three scenarios show that the damage done by leakage depends on how much \emph{label} information the leaked step
+can absorb relative to the sample size.
+\emph{Scenario A} (unsupervised scaling plus univariate selection on all rows) has no measurable effect
+($\Delta$ROC-AUC $=-0.0004\pm0.0008$): with 29{,}304 rows and 105 columns, means, standard deviations and the
+univariate selection scores barely change when one fold is added (the selected sets have a symmetric difference of 2 columns in one
+fold and are identical in the other four). This is a property of this data set, not a licence to fit preprocessing on all
+rows.
+\emph{Scenario B} is a null control in which the correct answer is known: pure-noise features cannot predict the label,
+and the valid pipeline indeed gives chance-level ROC-AUC (0.498). Selecting 20 of 2{,}000 noise columns on all rows
+raises ROC-AUC to $0.544\pm0.009$ on \emph{every} fold, because the selection step picks the columns that happen to
+correlate with the held-out labels. The ``signal'' exists only in the evaluation rows and would vanish on new data.
+\emph{Scenario C} copies the label into a feature: half of the training rows have a unique \texttt{fnlwgt} value, so the
+all-rows mean target of their value is their own label (76.9\,\% of rows have a leaky feature exactly equal to the
+label). ROC-AUC jumps from 0.905 to 0.988 and Macro-F1 from 0.778 to 0.925, although the in-fold
+\texttt{TargetEncoder} (C1, 0.9048) shows that \texttt{fnlwgt} carries no real information (A0: 0.9042). At deployment
+the label is unknown, so the feature cannot be computed and the performance would fall back to the C1 level.
+In all INVALID procedures the evaluation no longer simulates prediction on unseen rows: the score measures how well
+the model reproduces information that was taken from the evaluation rows themselves. Supervised steps
+(feature selection, target encoding) are far more dangerous than unsupervised ones (scaling), and the danger grows
+with the ratio of candidate features (or levels) to rows.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~175  (Section 3.1, after Figure q1b)
+\newcommand{\InterpQoneB}{%
+\paragraph{Interpretation (Q1b): stratified vs.\ ordinary random sampling.}
+Stratification fixes the class proportion of every partition up to integer rounding (maximum deviation 0.006\,pp
+over all 1{,}000 seeds). Ordinary random sampling is unbiased on average but adds variance: on the full data the
+largest split deviation averages 0.43\,pp, exceeds 0.5\,pp for 34.6\,\% of seeds and reaches 1.24\,pp. At
+$n=48{,}842$ this is practically harmless, but the sample-size study shows how quickly it becomes harmful: at $n=200$ the
+mean deviation is 6.7\,pp, the worst seed 21\,pp, and a split can contain only 2 positives, which makes recall,
+per-class F1 and PR-AUC on that split almost meaningless. Since stratification costs nothing, it is used for the split
+and for the CV folds.
+\emph{When each approach fails.} Random sampling fails for small samples and rare classes (above). Stratification
+fails, or gives false confidence, when (a) observations are not independent: stratifying on the label does not
+keep duplicates, households or repeated individuals in one partition, so grouped splitting (e.g.\ \texttt{GroupKFold})
+would be needed; (b) the important imbalance is in a covariate or subgroup (e.g.\ rare \texttt{native-country}
+levels, the 99{,}999 capital-gain group), which label stratification does not balance; (c) there is temporal or
+population drift: a random or stratified split of data collected at one time cannot reveal performance under drift
+(Adult merges the original 1994 train and test files, so any difference between them is hidden); (d) a class has fewer
+members than folds, or the target is continuous (Q3), where stratification requires binning the target.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~242  (Section 3.4, Q3 audit, after the Q3a figures)
+\newcommand{\InterpQthreeA}{%
+\paragraph{Interpretation (Q3a).}
+The target is right-skewed (skewness 0.97) and \emph{censored}: 4.68\,\% of training targets equal the cap of
+500{,}001 USD, so their true values are unknown and larger. A squared-error model therefore cannot be unbiased for
+these rows, and residual patterns near the cap are expected (Q3e). \texttt{HouseAge} has a second cap at 52
+(6.3\,\% of rows). Two correlated pairs matter: \texttt{Latitude}--\texttt{Longitude} ($r=-0.925$, VIF 9.5/9.1)
+encodes position along California's north-west/south-east coastline, so the two coordinates act jointly as a location
+variable; \texttt{AveRooms}--\texttt{AveBedrms} has Pearson $r=0.78$ but Spearman $\rho=0.08$, i.e.\ the linear
+correlation is produced almost entirely by a few extreme block groups (\texttt{AveRooms} up to 61.8,
+\texttt{AveOccup} up to 599.7). These are ratios with very small denominators (few households: vacation homes,
+institutional quarters) and act as high-leverage points for linear and especially polynomial models (Q3c). There are no
+missing values or duplicates, so the main data-quality risks are censoring and leverage, not missingness.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~350  (Section 5.1, Q2 CV results)
+\newcommand{\InterpQtwoCV}{%
+\paragraph{Interpretation (Q2a/b).}
+All three classifiers are far above the majority baseline (CV Macro-F1 0.432). Categorical NB is the best family in CV
+(0.796), followed by Logistic Regression (0.778) and $k$-NN (0.768); the gaps (0.018 and 0.010) are larger than the
+fold standard deviations (0.005--0.009), although the folds share most of their training data, so this is only an
+informal comparison (formal paired comparisons in Q5c).
+The representation matters more than the smoothing parameter for NB: moving from Gaussian NB (0.759) to binned
+Categorical NB (0.796) is a larger gain than any hyperparameter change. Finer bins help monotonically but with clearly
+diminishing returns (40 bins 0.793, 120 bins 0.796), and CategoricalNB beats BernoulliNB at every bin count because the
+Bernoulli variant scores each one-hot indicator, including the \emph{absence} of every other level, as independent
+evidence. The selected $\alpha=10^{-8}$ (grid edge) means that Macro-F1 prefers almost no smoothing; this is a warning
+sign rather than an optimum, because levels never seen with one class then receive a likelihood of practically zero
+(see Q2e). For Logistic Regression, $C=10$ (weak regularisation) is expected with 29{,}304 rows and 105 columns: the
+variance that regularisation would reduce is already small. For $k$-NN, a large neighbourhood ($k=51$) and uniform
+weights are preferred, indicating a noisy, overlapping class boundary in which local averaging over many neighbours
+helps more than locality.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~377  (Section 5.2, Q2 validation results)
+\newcommand{\InterpQtwoVal}{%
+\paragraph{Interpretation (Q2c): which measure is most useful.}
+The validation ranking reproduces the CV ranking (NB 0.802 $>$ LR 0.782 $>$ $k$-NN 0.772), and every validation
+score is within about 0.006 of its CV mean, so there is no sign that tuning overfitted the folds. The table also shows
+why accuracy is the wrong headline metric here: Logistic Regression has the \emph{highest} accuracy (0.852) but a lower
+Macro-F1 than Naive Bayes (accuracy 0.845), because it detects only 59.8\,\% of the $>$50K class versus 79.6\,\% for NB;
+the dummy model reaches 76.1\,\% accuracy with zero recall of that class. ROC-AUC is threshold-free but dominated by the
+large negative class, so all models look similar (0.897--0.922), while PR-AUC, whose chance level is the positive
+rate 0.239, separates them more (0.735--0.811). We therefore use \textbf{Macro-F1} as the primary metric: the task
+requires a hard decision, Macro-F1 weights both classes equally and penalises both missed high earners and false
+alarms. PR-AUC is reported as the threshold-free complement. If the application had explicit, unequal error costs, a
+cost-weighted metric at a cost-optimal threshold would be preferable to either.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~391  (Section 5.3, Q2 thresholds)
+\newcommand{\InterpQtwoThr}{%
+\paragraph{Interpretation (Q2c): decision thresholds.}
+The default threshold 0.5 is optimal for Macro-F1 only if the probabilities are calibrated and the classes balanced.
+For Logistic Regression and $k$-NN the OOF-optimal threshold is lower (0.38): their probabilities follow the 24\,\%
+prior, so a lower cut-off trades some precision for much higher minority recall (LR: 0.598 $\to$ 0.721) and raises
+validation Macro-F1 by 0.016 and 0.009. For Naive Bayes the optimum is \emph{higher} (0.74): the independence
+assumption multiplies correlated pieces of evidence (education/education-num, marital-status/relationship/sex) and
+pushes posteriors towards 0 or 1, so NB over-predicts the positive class at 0.5. Raising the threshold lowers recall
+(0.796 $\to$ 0.687) but improves precision and Macro-F1 (+0.007). Because the thresholds were selected on training OOF
+probabilities only, the validation gains are honest estimates; the threshold is treated as part of each model in Q5.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~404  (Section 5.4, Q2 class imbalance)
+\newcommand{\InterpQtwoImb}{%
+\paragraph{Interpretation (Q2d).}
+Both interventions do what they are designed to do: they move errors from the minority to the majority class. With
+\texttt{class\_weight='balanced'}, the validation recall of $>$50K rises from 0.598 to 0.850 (LR), from 0.796 to 0.884
+(NB) and, with oversampling, from 0.591 to 0.873 ($k$-NN), while precision of $>$50K falls (LR 0.732 $\to$ 0.568),
+accuracy falls by 3--6\,pp and Macro-F1 falls by 0.01--0.02. ROC-AUC is unchanged (LR 0.9041 vs.\ 0.9040; NB identical):
+re-weighting changes the intercept/prior, i.e.\ it acts like a threshold shift and does not improve the ranking of the
+examples. Random oversampling and class weighting give nearly identical results because duplicating rows is equivalent
+to integer sample weights. As a consequence, the OOF-tuned threshold (LR 0.798 Macro-F1) beats both interventions:
+it chooses the operating point that is optimal for Macro-F1, whereas balanced weighting implicitly optimises balanced
+accuracy.
+\emph{Does accuracy conceal important failures?} Yes. At 0.5 the LR model has 85.2\,\% accuracy but misses 40.2\,\% of
+all high earners (FNR) while misclassifying only 6.9\,\% of the majority class (FPR). Within subgroups the failure is
+much larger: the NB model misses 80\,\% of positives in \texttt{Other-service}, 61\,\% among \texttt{Never-married} and
+60\,\% among 17--25-year-olds (Table~\ref{tab:q2e_subgroup_errors}). None of this is visible in a single accuracy figure.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~417  (Section 5.5, Q3 model comparison)
+\newcommand{\InterpQthreeModels}{%
+\paragraph{Interpretation (Q3b/e: metrics).}
+The mean predictor explains nothing ($R^2\approx0$, RMSE 117{,}190 USD on validation). The three linear models are
+practically identical (validation RMSE 72{,}765--72{,}784 USD, $R^2=0.614$): with 12{,}384 rows and 8 features, the OLS
+estimates already have low variance, so regularisation has nothing to correct. The large improvements come from
+non-linearity: the tuned tree reduces RMSE to 61{,}753 USD ($R^2=0.722$) and the random forest to 49{,}645 USD
+($R^2=0.821$). The linear models' error is therefore dominated by \emph{bias} (non-linear income effects, location
+interactions, the cap), not by variance. The differences between model families (10--23k USD) are an order of
+magnitude larger than the fold standard deviations (1.2--1.8k USD), so the ranking is reliable.
+In USD terms, the forest's typical absolute error is 33{,}735 USD on a median house value of 179{,}800 USD (1990
+prices), i.e.\ roughly 19\,\% of a typical value. The ratio RMSE/MAE $=1.47$ is larger than the 1.25 expected for
+Gaussian errors, indicating a heavy tail of large residuals; Q3e shows that it is caused mainly by the censored
+targets. $R^2$ is a relative measure (share of variance explained in this sample) and should not be compared across
+data sets with different target variance; MAE and RMSE carry the units that matter for a user.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~428  (Section 5.6, Q3 complexity curves)
+\newcommand{\InterpQthreeCurves}{%
+\paragraph{Interpretation (Q3c): bias--variance.}
+\emph{Tree depth} shows the textbook pattern. At depth 1--4, training and CV RMSE are almost equal and high
+(95.5k at depth 1): the model is too simple (high bias, underfitting). Training RMSE then falls monotonically to
+0.9k USD at depth 25 (memorisation), whereas CV RMSE reaches its minimum at depth 8 (65.6k) and rises again to
+74.9k: beyond that point each extra level fits noise in small leaves (high variance, overfitting), and the
+train--CV gap grows to 74k USD. The tuned tree (depth 20 but \texttt{min\_samples\_leaf}$=$20, CV 61.9k) is better
+than every depth-only setting, showing that a leaf-size constraint controls variance more effectively than depth.
+\emph{The forest learning curve} decreases steadily from 85.6k (990 rows) to 50.4k (9{,}907 rows) without flattening,
+so the model is still variance-limited and would benefit from more data; its training error stays low (14--19k)
+because the individual trees are deep, and averaging, not shallowness, is what controls its variance.
+\emph{Polynomial OLS} is an extreme case: training RMSE decreases with degree (71.7k $\to$ 52.5k), but CV RMSE explodes
+(mean 0.27M at degree 2, 0.8 billion at degree 4) and the fold SD exceeds the mean. This is variance of a specific
+kind: products and powers of the extreme ratios (\texttt{AveRooms} 61.8, \texttt{AveOccup} 599.7,
+\texttt{Population} 35{,}682) create a few points with enormous leverage, and any fold containing them is predicted by
+an extrapolating polynomial. The diagnostic variants below separate this effect from ordinary complexity.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~446  (Section 5.6, after Figure q3c_polynomial_variants)
+\newcommand{\InterpQthreePoly}{%
+\paragraph{Interpretation (Q3c: diagnostic variants).}
+Clipping each feature to its training-fold 1\,\%/99\,\% quantiles removes the leverage problem, and the
+polynomial curve becomes a clean U-shape: CV RMSE 65.2k (degree 1) $\to$ 59.5k (2) $\to$ 58.3k (3) $\to$ 67.9k
+(4, SD 12.7k). Degree 1 underfits (bias), degrees 2--3 capture the curvature of the income and location effects, and
+degree 4 (494 features for $\approx$9{,}900 training rows per fold) overfits, as shown by the jump in fold variability.
+Ridge with inner-CV $\alpha$ behaves as regularisation theory predicts: the selected $\alpha$ grows with the degree
+(3.16 $\to$ 100 $\to$ 316), and the CV \emph{median} stays reasonable at degree 2 (72.6k). It nevertheless cannot
+rescue the mean (161k at degree 2, 4.6M at degree 4): an $\ell_2$ penalty shrinks coefficients but does not bound the
+features themselves, so a single input far outside the training range still produces an extreme prediction. The
+lesson is that the variance in the original curve came from the inputs (leverage), and robust input handling was a more
+effective remedy than coefficient regularisation. Note also that clipping alone improves the degree-1 model
+(65.2k vs.\ 71.8k), i.e.\ the outliers harm even the plain linear fit.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~473  (Section 5.7, Q3 regularisation)
+\newcommand{\InterpQthreeReg}{%
+\paragraph{Interpretation (Q3d): shrinkage, sparsity and correlated predictors.}
+The CV-optimal penalties are tiny (Ridge $\alpha=0.56$, Lasso $\alpha=5.6\cdot10^{-4}$); the CV curves are flat for
+small $\alpha$ and rise once the penalty starts to remove signal, and Ridge changes no coefficient by more than 59 USD
+per standard deviation. With $n/p\approx1{,}500$ the OLS estimates are stable, so the bias introduced by shrinkage is not
+compensated by a variance reduction. The paths still show the qualitative difference between the penalties: Ridge
+shrinks all coefficients smoothly and never sets one exactly to zero (at $\alpha=10^4$ all eight are still non-zero),
+while Lasso soft-thresholds and removes features one by one (7 non-zero at $\alpha=0.01$, 4 at 0.056, 1 at 0.316,
+none at 1), giving an ordering of the features by their contribution conditional on the others.
+The correlated pairs illustrate the effect of collinearity. OLS assigns \texttt{AveRooms} $-28.0$k and
+\texttt{AveBedrms} $+31.2$k USD per SD: opposite signs and larger magnitudes than either variable's marginal relation,
+because the model effectively uses their contrast (rooms per bedroom). The bootstrap shows that the two coefficients
+trade off against each other (correlation of the bootstrap estimates $-0.92$; $+0.89$ for
+\texttt{Latitude}/\texttt{Longitude}): their \emph{combination} is well determined, the individual values much less so.
+Here the sample is large enough that the 95\,\% bootstrap intervals exclude zero and no sign flips occur, but the
+interpretation ``more bedrooms increase the price'' would still be wrong, because each coefficient is conditional on its
+partner. As $\alpha$ grows, Ridge shrinks correlated partners together (grouping effect; e.g.\ \texttt{Latitude}/
+\texttt{Longitude} $-65.9$k/$-62.9$k at $\alpha=316$), whereas Lasso can drop one member of a correlated pair; at very
+large $\alpha$ Ridge even reverses the signs of \texttt{AveRooms}/\texttt{AveBedrms}, showing that individual signs
+under strong shrinkage are not interpretable either.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~498  (Section 5.8, Q4 model comparison)
+\newcommand{\InterpQfourComp}{%
+\paragraph{Interpretation (Q4a/e: comparison).}
+Gradient boosting is the strongest model (CV Macro-F1 $0.813\pm0.005$, validation 0.821, ROC-AUC 0.931, PR-AUC 0.834),
+followed by AdaBoost (0.806/0.815). The pruned single tree (0.795/0.799), the random forest (0.795/0.804) and the
+Naive Bayes reference (0.796/0.802) form a second group that cannot be separated by CV. The forest's advantage over the
+single tree is in ranking quality (validation PR-AUC 0.808 vs.\ 0.788) rather than in Macro-F1 at a fixed threshold.
+The predictive gain of boosting is modest relative to its cost: GB needs 101\,s to train versus 0.17\,s for NB
+(about $600\times$), and AdaBoost's 778 sequential depth-3 trees make it the slowest model at inference
+(370\,ms per 1{,}000 rows vs.\ 21.5\,ms for GB and 3.2\,ms for NB). Whether $+0.017$ CV Macro-F1 is worth this depends on
+the deployment constraints, which is the motivation for the multi-criteria analysis in Q5d.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~517  (Section 5.9, Q4b single tree)
+\newcommand{\InterpQfourTree}{%
+\paragraph{Interpretation (Q4b).}
+Entropy and log-loss are the same criterion in scikit-learn and give identical trees. Entropy is slightly better than
+Gini (0.7950 vs.\ 0.7901), but both are concave impurity measures that usually choose similar splits; the larger
+difference is in tree size (88 vs.\ 140 leaves), which comes from the different selected \texttt{ccp\_alpha}
+(0.0003 vs.\ 0.0001). Complexity is therefore controlled by cost-complexity pruning: the selected
+\texttt{max\_depth}$=$None and \texttt{min\_samples\_leaf}$=$1 are not under-explored grid edges but ``unconstrained''
+settings that let pruning decide. The small train--CV gap (0.805 vs.\ 0.795) confirms that the pruned tree is well
+regularised.
+\emph{Decision paths} (depth-3 tree, Table~\ref{tab:q4b_leaf_rules}):
+(1) \emph{not} married-civ-spouse, capital-gain $\leq$7{,}056, education-num $\leq$12.5: 12{,}577 training rows with
+only 2.4\,\% $>$50K, the largest and purest leaf (single, divorced or widowed people without capital income or a
+college degree);
+(2) married-civ-spouse, education-num $>$11.5, capital-gain $\leq$5{,}096: 3{,}812 rows with 64.8\,\% $>$50K, predicted
+$>$50K but impure; this is exactly the region where the confident false positives of Q2e lie (married, highly educated
+men labelled $\leq$50K);
+(3) married-civ-spouse and capital-gain $>$5{,}096 (two leaves, 98.1\,\% and 99.5\,\% $>$50K), and not married with
+capital-gain $>$7{,}056 and age $>$20.5 (97.3\,\%): substantial capital income almost determines the class regardless of
+education.
+The tree first splits on household structure and then uses \emph{different} capital-gain thresholds in the two
+branches (5{,}096 vs.\ 7{,}056), an interaction that a linear model would need explicit terms for. Even in the full
+pruned tree, large leaves remain impure (e.g.\ 1{,}619 married high-school graduates with 37\,\% $>$50K), which marks
+the part of the error that the available features cannot explain.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~529  (Section 5.10, Q4c random forest)
+\newcommand{\InterpQfourRF}{%
+\paragraph{Interpretation (Q4c): bagging, feature randomisation and tree correlation.}
+CV Macro-F1 increases from 0.783 (10 trees) to 0.795 (200 trees) and then stays flat; the OOB estimate follows the CV
+curve closely (0.794 at 300 trees) and is a free validation estimate. The training-fold Macro-F1 is much higher
+(0.946), i.e.\ each depth-20 tree overfits, but adding trees never increases overfitting: the variance of an average of
+$B$ trees with pairwise correlation $\rho$ and single-tree variance $\sigma^2$ is
+$\rho\sigma^2+(1-\rho)\sigma^2/B$, so more trees only remove the second term and the curve plateaus at $\rho\sigma^2$.
+Bagging is clearly effective: the ensemble error (0.133) is about 22\,\% lower than the mean single-tree error (0.170)
+for every \texttt{max\_features} setting.
+The role of feature randomisation is weaker than textbook theory suggests. Theory predicts that fewer candidate
+features per split decorrelate the trees; here the measured correlation of tree probabilities \emph{decreases} slightly
+with more features (0.651 for \texttt{sqrt} $\to$ 0.625 for all features), while the ensemble error is practically
+the same (0.1327--0.1339). Two properties of this data explain it: the dominant signal is encoded redundantly
+(\texttt{marital-status} and \texttt{relationship} one-hot columns, \texttt{education}/\texttt{education-num}), so almost
+every random subset still contains a strong proxy and the trees agree on the main structure; and deep trees grown on
+all features fit bootstrap-specific noise in their lower levels, which itself creates diversity. In short, on Adult the
+variance reduction comes mainly from bootstrap averaging, and \texttt{max\_features} acts more as a bias--variance
+control of individual trees than as a decorrelation device. (These correlations come from one forest per setting on the
+validation split and are descriptive.)
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~544  (Section 5.11, Q4d boosting)
+\newcommand{\InterpQfourBoost}{%
+\paragraph{Interpretation (Q4d): sequential error correction vs.\ independent bagged learners.}
+The staged curves show the trade-off between learning rate and number of stages. For AdaBoost with depth-2 learners,
+small learning rates are far from converged after 400 stages (lr 0.05: 0.767 and still rising), whereas lr 1.0 reaches
+0.793; the extension to depth-3 learners raised AdaBoost to 0.806. Gradient boosting reaches about the same plateau
+(0.811--0.813) for all learning rates, but the number of stages needed scales inversely with the rate, and at lr 0.2 the
+CV curve peaks at 186 stages and then declines (0.8125 $\to$ 0.8071 at 400): with a large step size, additional stages fit
+noise, which is the boosting form of overfitting. The validation peaks lie close to the CV peaks (e.g.\ lr 0.1: 364 vs.\
+381 stages), so choosing the number of stages by staged CV transfers to new data.
+The two ensemble families work differently. Boosting builds learners \emph{sequentially}: AdaBoost increases the
+weights of misclassified examples, and gradient boosting fits each new tree to the negative gradient of the log-loss
+(the residuals $y-p$) of the current ensemble. Each learner is weak (depth 1--5) and the ensemble mainly reduces
+\emph{bias}; the learners depend on each other, training cannot be parallelised across stages, and too many stages or
+a large step size overfit. AdaBoost's exponential loss is also sensitive to label noise, because persistently
+misclassified (possibly mislabelled) examples receive ever larger weights. Bagging trains low-bias, high-variance deep
+trees \emph{independently} and averages them, which reduces \emph{variance}; adding trees does not overfit and training
+is parallel. On Adult, the boosted models outperform the forest (0.813 vs.\ 0.795) although the forest fits the
+training data far better (training-fold 0.946), which indicates that the remaining error of the tree models is mainly
+a bias problem (smooth additive effects and many weak interactions) that sequential correction addresses better than
+averaging.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~563  (Section 5.12, Q4e feature importance)
+\newcommand{\InterpQfourImp}{%
+\paragraph{Interpretation (Q4e): when feature importance misleads.}
+Both importance types agree on the main drivers (\texttt{marital-status}, \texttt{capital-gain},
+\texttt{education-num}, \texttt{age}), but several disagreements show how importance can mislead.
+\emph{(1) Cardinality bias of MDI.} In the random forest, \texttt{fnlwgt} receives the fourth-largest MDI (0.110, ahead of \texttt{age}) but
+almost no permutation importance on validation (0.001). The noise experiment confirms the mechanism: a random
+continuous column with 29{,}304 distinct values gets an MDI share of 0.083 in the forest, ranks 6th and is placed above
+9 real features, while its permutation importance is essentially zero (rank 14), and a random \emph{binary} column gets
+almost no MDI. MDI is computed on the training data and rewards every split that reduces impurity there; a continuous
+or high-cardinality column offers many candidate thresholds and is used deep in the trees to fit noise. The effect is
+weaker for the pruned tree and for boosting with shallow trees.
+\emph{(2) Correlated and redundant features.} \texttt{relationship}, \texttt{marital-status} and \texttt{sex} share
+the ``married household'' information (Cramér's V 0.49 and 0.65). Permuting \texttt{relationship} alone barely hurts the
+forest (0.012) because \texttt{marital-status} substitutes for it, whereas permuting the whole group costs 0.111, more
+than the sum of the individual drops (0.097). In the single tree and the boosted models, the redundant pair
+\texttt{education}/\texttt{education-num} is resolved by using one member almost exclusively (tree: 0.065 vs.\ 0.006),
+so ``\texttt{education} is unimportant'' would be a wrong conclusion: it is \emph{redundant}, not uninformative.
+\emph{(3) Proxies and causality.} \texttt{sex} has low importance in every model, but this does not mean that the models
+ignore sex: \texttt{relationship} (Husband/Wife) is a near-perfect proxy. Importance describes how a fitted model uses
+its inputs, not causal effects, and dropping a sensitive column does not remove its information.
+Permutation importance on held-out data is the more trustworthy of the two measures, but with correlated features
+it also has a weakness: permuting one column creates unrealistic combinations (e.g.\ Husband and Female).
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~577  (Section 5.13, Q5a fold-wise CV)
+\newcommand{\InterpQfiveCV}{%
+\paragraph{Interpretation (Q5a).}
+Gradient boosting has the highest mean (0.813) and is better than AdaBoost on every one of the five folds; NB, the
+pruned tree and the random forest are within one fold-SD of each other (0.795--0.796) and cannot be ranked from these
+numbers; LR and $k$-NN are clearly lower. The fold-to-fold variation is largely shared: five of the seven models have their
+best result on the same fold (fold 4), so the difficulty of a fold is a common effect and \emph{paired} comparisons (Q5c)
+are more informative than comparing standard deviations. The five fold scores are not independent (each pair of
+training sets shares 75\,\% of its rows), so the reported SD understates the uncertainty of a mean CV score.
+Applying the OOF thresholds raises every model by 0.004--0.011 (most for LR and $k$-NN, whose probabilities are most
+affected by the class prior) without changing the ranking at the top; since these thresholds were chosen on the same
+OOF rows, these values are slightly optimistic.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~595  (Section 5.14, Q5d multi-criteria analysis)
+\newcommand{\InterpQfiveMCDA}{%
+\paragraph{Justification of the weights and interpretation (Q5d).}
+\emph{Performance} receives the largest weight (0.40) because predictive quality is the purpose of the model.
+\emph{Robustness} (0.20) is the second criterion because missing values are a real property of this data (7.4\,\% of
+rows already have one) and would be more frequent in operational survey data. \emph{Interpretability} (0.15) matters
+because the predictions concern people and the data contain sensitive attributes, so decisions should be explainable
+and auditable. \emph{Cost} (0.15) and \emph{implementation complexity} (0.10) represent training/inference resources
+and maintenance effort; they receive lower weights because all candidates are affordable at this data size.
+With these weights Naive Bayes wins clearly (0.712 vs.\ 0.589 for GB). It has a mid-to-high CV Macro-F1, the smallest
+drop under 40\,\% MCAR (6.2\,\%), the lowest cost and good interpretability (per-feature likelihood tables), and it
+loses only on complexity (its binning pipeline has the most steps). The choice is stable under the one-at-a-time
+analysis (the winner never changes; the smallest margin, 0.041, occurs when the performance weight is raised by 50\,\%)
+and NB is the most frequent winner under 10{,}000 random Dirichlet weightings (49.8\,\%), followed by LR (34.0\,\%) and
+GB (14.6\,\%). Thus a simple, interpretable model wins for most weightings, and GB wins only when performance dominates.
+\emph{Limitations.} Min-max normalisation maps a performance range of only 0.045 Macro-F1 onto the same $[0,1]$ scale as
+a cost range of three orders of magnitude, so small differences in performance are amplified as much as large
+differences in cost. The interpretability scale is a fixed, subjective judgement. Most importantly, the robustness
+criterion uses only the MCAR scenario. Recomputing the base-weight scores from Tables~\ref{tab:q5d_criteria} and
+\ref{tab:q5b_noise} with the Gaussian-noise drop as the robustness criterion (same normalisation) gives approximately
+DT 0.57, LR 0.56, GB 0.51 and NB 0.51 (GB 0.514 vs.\ NB 0.512; Table~\ref{tab:q5d_posthoc_noise_robustness}), i.e.\ the winner would change. This post-hoc calculation was made after the test
+evaluation and does not alter the frozen selection, but it shows that the decision depends on which corruption is
+considered realistic (Q5b).
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~601  (Section 6.1, failure modes, Q1e)
+\newcommand{\InterpFailureModes}{%
+The following failure modes can invalidate reported results even when every script runs without error; the
+protocol in Figure~\ref{fig:q1e} contains a specific safeguard for each.
+\begin{enumerate}
+  \item \emph{Leakage through fitted steps.} Any transformation that sees the evaluation rows, especially supervised
+  ones (feature selection, target encoding), inflates scores without changing the code's behaviour; Q1d measured up
+  to $+0.083$ ROC-AUC. Safeguard: every fitted step lives inside a \texttt{Pipeline} that is refitted in each fold, and
+  fitted statistics are checked against training-only statistics (Table~\ref{tab:q1c_fit_checks}).
+  \item \emph{Adaptive reuse of evaluation data.} Choosing models, thresholds or even analysis directions after looking
+  at test results turns the test set into a validation set and biases the final estimate upwards. Safeguard: selection
+  rules and thresholds were frozen and hashed before the single test load (a marker file prevents a second load). The
+  validation split, in contrast, was used repeatedly (Q2--Q5), so validation-based scores are mildly optimistic.
+  \item \emph{Dependent observations across partitions.} Duplicates, members of the same household or, in Q3,
+  neighbouring block groups that share local price levels can appear in training and evaluation data, so the model is
+  partly evaluated on near-copies. Here duplicate overlap is negligible (0.13--0.15\,\%), but spatial autocorrelation
+  in California Housing is not controlled by a random split and makes the Q3 estimates optimistic for new regions.
+  \item \emph{Inappropriate metric or threshold.} Under 3.18:1 imbalance, accuracy rewards ignoring the minority class
+  (dummy: 76\,\%), and a threshold tuned on evaluation labels overstates performance. Safeguard: Macro-F1 as the selection
+  metric, per-class errors, and thresholds chosen only from training OOF predictions.
+  \item \emph{Distribution shift and non-reproducibility.} A random split assumes that deployment data come from the same
+  distribution as the 1994 census sample; temporal drift (inflation of the 50K threshold, changes in the labour market)
+  would invalidate the estimates. Hidden randomness has the same effect on reproducibility: an unseeded internal CV in
+  \texttt{TargetEncoder} was found and fixed by re-running the pipeline and comparing outputs byte by byte.
+\end{enumerate}
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~610  (Section 6.2, Q2e error analysis)
+\newcommand{\InterpQtwoErr}{%
+\paragraph{Error patterns (Q2e).}
+Of the 1{,}517 validation errors of the finalized Naive Bayes model (threshold 0.5), 1{,}040 are false positives and 477
+false negatives. Five patterns explain most of them.
+\begin{enumerate}
+  \item \emph{Over-confident false positives in a strongly positive profile.} All 12 listed false positives are married
+  men (\texttt{Husband}) with Prof-school, Doctorate, Masters or Bachelors degrees in professional or managerial
+  occupations, scored with $P(>50K)>0.997$. In the training split, 83.6\,\% of married Prof-school/Doctorate holders
+  (526 of 629) earn $>$50K, so these rows are the minority of an otherwise positive group and cannot be separated with
+  the available attributes (actual earnings are not observed; several work in \texttt{State-gov} or as
+  \texttt{Self-emp-not-inc}). The subgroup table shows the same pattern at scale: FPR 39.8\,\% for
+  \texttt{Married-civ-spouse} and 39.9\,\% for $>$50 hours per week. The extreme probabilities are an NB artefact:
+  correlated attributes (education/education-num, marital-status/relationship/sex) are multiplied as independent
+  evidence.
+  \item \emph{Confident false negatives in low-base-rate groups.} The listed false negatives are mostly young,
+  never-married or unmarried people in low-paid occupations with $P(>50K)<0.001$. Their groups have only 2--4\,\%
+  positives, and the model misses most of the positives there (FNR 80\,\% in \texttt{Other-service}, 61\,\% among
+  \texttt{Never-married}, 60\,\% at age 17--25).
+  \item \emph{Zero-frequency vetoes from rare levels.} Five of the twelve listed false negatives come from rare
+  \texttt{native-country} levels. In the training split, Honduras has 14 rows and none $>$50K, Dominican-Republic 1 of
+  60 and Portugal 2 of 37. With the selected $\alpha=10^{-8}$, $P(\text{Honduras}\mid>50K)\approx0$, so row 16333, a
+  married Prof-school graduate with \texttt{capital-loss}$=$1{,}902 (186 of 198 training rows with this value are
+  $>$50K), receives $P(>50K)=2.8\cdot10^{-5}$: a single rare level overrides all other evidence. Row 18107 has
+  \texttt{capital-gain}$=$99{,}999 (141 of 141 training rows $>$50K) and is still scored $P(>50K)=0.0004$, because many
+  correlated weak negative factors (age 22, never married, unmarried, female) outweigh it.
+  \item \emph{Suspicious records.} Some errors are probably label or coding noise: row 10408 (age 22, 15 hours/week,
+  three attributes missing, \texttt{Own-child}) is labelled $>$50K; row 29128 combines \texttt{Married-civ-spouse} with
+  \texttt{Own-child}, a combination of only 89 training rows; row 15088 has the top-coded age 90.
+  \item \emph{Where the model is reliable.} Rows with \texttt{capital-gain}$>$0 have an error rate of only 2.4\,\%;
+  98.7\,\% of all errors (1{,}498 of 1{,}517) occur among rows with zero capital gain, where the decision rests on
+  demographic proxies.
+\end{enumerate}
+\paragraph{Proposed improvements (validated by CV/validation only).}
+(a) Use stronger smoothing and merge rare levels (e.g.\ countries with $<$30 rows into ``Other''), and select $\alpha$
+with a probabilistic criterion (log-loss) in addition to Macro-F1, which drove $\alpha$ to the grid edge.
+(b) Reduce double counting: drop \texttt{education} (keep \texttt{education-num}), combine
+\texttt{marital-status}/\texttt{relationship}, and calibrate probabilities (isotonic regression on OOF predictions).
+(c) Encode missing \texttt{workclass}/\texttt{occupation} as an explicit level, since missingness is informative.
+(d) Add an explicit indicator for the 99{,}999 top-code and for non-zero capital income.
+(e) Choose the operating threshold from explicit error costs rather than per-group thresholds, which would raise
+fairness concerns. The married-professional false positives are largely irreducible with these features; reducing them
+would require additional information (e.g.\ actual wages), not a different classifier.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~621  (Section 6.3, Q3e residuals)
+\newcommand{\InterpQthreeResid}{%
+\paragraph{Interpretation (Q3e).}
+\emph{Censoring.} The clearest structure in the residual plots is the straight diagonal band from about
+(330k, $+$170k) to (500k, 0) in the random-forest panel: these are the 207 validation rows at the 500{,}001 USD cap,
+for which residual $=$ 500{,}001 $-$ prediction. They have a mean residual of $+$69.2k (forest) and $+$92.5k (OLS),
+compared with $-$4.1k for uncapped rows. Averaging models such as the forest cannot predict above the training range,
+and similar neighbours are cheaper, so capped values are systematically underpredicted. Eight of the 15 largest
+residuals are capped targets and five more have actual values $\geq$450k: almost all large errors are
+underpredictions at the top of the price scale.
+\emph{Misspecification and heteroscedasticity (OLS).} The OLS residuals show a curved trend (positive at low
+predictions, negative in the middle, strongly positive for capped rows), a spread that grows with the prediction and
+impossible predictions below 0 and above 700k USD. The linear form is wrong (non-linear income and location effects),
+and the error is multiplicative rather than additive. For both models the MAE increases with median income
+(forest: 25.5k in the lowest to 45.2k in the second-highest income bin).
+\emph{Local anomalies.} The two largest \emph{over}predictions are cheap block groups inside expensive areas (row 15705:
+actual 87.5k, predicted 368.7k in San Francisco; row 61: 75k vs.\ 300k in Oakland). The forest relies strongly on
+location, so it assigns neighbourhood-level prices and misses block-level exceptions (e.g.\ public or institutional
+housing). Row 1914 (\texttt{AveRooms} 141.9, population 30, Lake Tahoe area) is a vacation-home block where income-based
+features describe the few residents, not the value of the houses. Regional errors are largest in the Bay Area cell
+(MAE 46.6k) and smallest in the rural north (16.1k).
+\emph{Suggested remedies}: model $\log$(value) to handle multiplicative errors; treat the cap as censoring (Tobit-type
+model, or exclude and flag capped rows); add spatial features (distance to the coast and to major cities, neighbourhood
+clusters); and use robust handling of extreme ratio features.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~638  (Section 6.4, Q5b robustness)
+\newcommand{\InterpQfiveRobust}{%
+\paragraph{Interpretation (Q5b).}
+\emph{MCAR missing values.} All models degrade almost linearly with the missing rate, but at different speeds. Naive
+Bayes is the most robust (relative drop 6.2\,\% at 40\,\%): an imputed value is usually the class-independent mode, so
+it contributes a likelihood ratio close to one and the evidence of that feature simply disappears from the product. The
+pruned tree, AdaBoost and LR lose the most ($\approx$12\,\%). For trees, imputation can be actively misleading: the mode of
+\texttt{marital-status} is \texttt{Married-civ-spouse}, the most positive branch of the tree, so imputing it sends
+rows into the wrong subtree. Averaging over many trees softens this (RF 9.3\,\%, GB 9.8\,\%). Because of the different
+slopes the ranking changes: GB is best without corruption, but NB is better from 20\,\% missingness upwards
+(0.789 vs.\ 0.786 at 20\,\%, 0.759 vs.\ 0.741 at 40\,\%).
+\emph{Gaussian noise on numeric features.} The picture is almost reversed. $k$-NN is the most robust (4.1\,\% drop at
+$1\sigma$): its distance is dominated by the unchanged one-hot columns and averages over 51 neighbours. Naive Bayes
+collapses already at the smallest level (0.809 $\to$ 0.624 at $0.1\sigma$) and then stays flat. The cause is its
+representation: even small noise moves every zero \texttt{capital-gain}/\texttt{capital-loss} value out of the
+zero code, and with 120 quantile bins it changes the bin of most numeric values, so the strongest piece of evidence
+(``no capital income'') is destroyed at once. Tree ensembles degrade gradually (GB 22.6\,\%, RF 19.8\,\% at $1\sigma$)
+as noise starts to cross learned thresholds such as capital-gain $>$5{,}096.
+\emph{Conclusion.} Robustness is not a single property of a model: NB is the most robust model under missing values and
+the least robust under small numeric noise. Since our perturbations are synthetic (real missingness is rarely MCAR, and
+additive Gaussian noise on zero-inflated, integer-valued variables is harsh), a deployment decision should be based on
+the corruption expected in the target environment. This directly affects the multi-criteria selection (Q5d).
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~653  (Section 6.5, Q5c paired bootstrap)
+\newcommand{\InterpQfiveBoot}{%
+\paragraph{Interpretation (Q5c).}
+\emph{Design.} The sampling unit is a single row (one person); each of the $B=10{,}000$ resamples draws rows with
+replacement and evaluates \emph{both} models on the same rows, so the shared difficulty of individual rows cancels out
+in the difference. GB minus Logistic Regression is clearly positive: on validation $\Delta=+0.024$ (95\,\% CI
+$[0.017, 0.031]$), on OOF predictions $+0.029$ ($[0.025, 0.033]$). GB minus AdaBoost (the second-best CV candidate) is
+small: on validation $\Delta=+0.005$ with CI $[-0.0001, 0.010]$, which just includes zero ($P(\Delta>0)=0.974$); on the
+larger OOF sample (29{,}304 rows) the interval $[0.004, 0.011]$ excludes zero.
+\emph{What the interval permits.} For these \emph{fitted} models and rows drawn from the same distribution as the
+validation data, we can conclude that GB has a higher Macro-F1 than LR by roughly 0.02--0.03, and that its advantage
+over AdaBoost is at most about 0.01.
+\emph{What it does not permit.} (i) It conditions on the trained models, so it ignores the variability that a different
+training sample or seed would cause; it is not a confidence interval for ``algorithm A vs.\ algorithm B''. (ii) It says
+nothing about other populations or later years. (iii) Statistical detectability is not practical importance: a 0.005
+difference may be irrelevant compared with cost or interpretability. (iv) The OOF interval mixes predictions of five
+different fold models, and AdaBoost was chosen as the comparator because it was second in CV, so the comparisons are
+not pre-registered and no multiple-comparison correction was applied.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~670  (Section 7.1, Q3 test)
+\newcommand{\InterpQthreeTest}{%
+\paragraph{Interpretation (Q3f).}
+The selected random forest generalises as estimated: test RMSE 50{,}433 USD and $R^2=0.806$ versus 49{,}645 USD and
+0.821 on validation. Because the selection compared only six models with large gaps, the optimism from selecting on
+validation (``winner's curse'') is small. The linear models lose more on test (OLS $R^2$ 0.614 $\to$ 0.571), consistent
+with their sensitivity to extreme inputs. The model ranking is the same on validation and test.
+\emph{Threats to validity for Q3}: a single random split; spatial autocorrelation between neighbouring block groups in
+training and test (optimistic for unseen regions); a censored target; 1990 prices; and the diagnostic polynomial
+variants were added after the test evaluation (they did not change the frozen selection, which was verified by
+comparing hashes). The forest's \texttt{max\_features}$=$0.33 lay on the lower edge of its grid; widening the grid after
+the test evaluation would have been test-informed tuning and was deliberately not done.
+}
+
+% ---------------------------------------------------------------------
+% main.tex line ~692  (Section 7.2, Q5e test)
+\newcommand{\InterpQfiveTest}{%
+\paragraph{Final model-selection rationale and test results (Q5e).}
+Under the frozen rule, Naive Bayes (CategoricalNB, 120 bins, OOF threshold 0.74) is the selected model. Its test
+Macro-F1 is 0.805 (95\,\% CI $[0.795, 0.814]$), close to its validation value 0.809, so the development estimates were
+not optimistic. The test ranking of the frozen candidates (GB 0.822 $>$ AdaBoost 0.813 $>$ RF 0.808 $>$ NB 0.805 $>$
+DT 0.799 $>$ LR 0.796 $>$ $k$-NN 0.780) closely matches the CV ranking.
+The selected model is \emph{not} the most accurate one. Gradient boosting is better by 0.017 Macro-F1 and 0.008 ROC-AUC on
+test, and this is the price of the chosen weights: NB is about $600\times$ cheaper to train, transparent, and the most
+robust model under missing values. The decision is defensible for a setting in which explainability, cost and missing
+inputs matter and moderate performance losses are acceptable. If performance dominates and inputs are reliable, GB is
+the better choice. Two weaknesses of the selected model must be stated clearly: it is the least robust model under
+small numeric noise (Q5b), and with $\alpha=10^{-8}$ it vetoes predictions for rare categorical levels (Q2e). Before any
+deployment, both issues should be addressed with stronger smoothing, rare-level merging and a noise-tolerant encoding,
+validated on new data rather than on this test set. On test, the OOF threshold did not help NB (0.805 vs.\ 0.806 at
+0.5); it moved the operating point towards precision ($>$50K precision 0.725, recall 0.677; at 0.5: precision 0.646, recall
+0.803), so the threshold should finally be set by the relative costs of the two error types.
+\paragraph{Limitations and threats to validity of the full study.}
+\begin{itemize}
+  \item \emph{One split, one test set.} All final numbers come from one stratified split; the test CI ($\pm$0.01) covers
+  row sampling but not split or seed variability. The validation split was reused for error analysis, thresholds,
+  robustness and the bootstrap, so validation-based numbers are slightly optimistic.
+  \item \emph{Adaptive search.} Several grids were extended after their optima were found on an edge (NB in Q2, the
+  Q4 ensembles), which adds a mild optimism to CV scores; some edges remain (NB $\alpha$ and bins, AdaBoost base depth,
+  GB learning rate 0.05), although the staged curves indicate plateaus.
+  \item \emph{Data validity.} Adult is a 1994 sample with a nominal 50K threshold; \texttt{fnlwgt} sampling weights were
+  not used, so metrics describe the sample, not the US population; temporal drift is untested.
+  \item \emph{Fairness.} Error rates differ strongly between groups (e.g.\ FPR 39.8\,\% for married vs.\ 0.7\,\% for
+  never-married people), and sensitive attributes and their proxies are used by all models; no fairness criterion was
+  evaluated.
+  \item \emph{Selection design.} The MCDA weights, the interpretability scale and the min-max normalisation are subjective,
+  and the winner depends on the corruption scenario used for robustness (Q5d). Robustness was tested only with synthetic
+  MCAR and Gaussian perturbations.
+  \item \emph{Measurement noise.} Training and inference times were measured once on a 4-core laptop CPU for the
+  large ensembles and vary between runs; they are reliable as orders of magnitude only.
+\end{itemize}
+}
